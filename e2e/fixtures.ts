@@ -207,7 +207,7 @@ export async function login(
   page: Page,
   email: string,
   password: string,
-  destination = "/dashboard",
+  destination = "/lobby",
 ) {
   await page.goto("/login");
   await page.getByRole("textbox", { name: /email/i }).fill(email);

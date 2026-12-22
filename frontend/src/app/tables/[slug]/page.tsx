@@ -16,7 +16,7 @@ import { ParticipationPanel } from "@/features/tables/participation-flow";
 import { formatDate } from "@/lib/format";
 import { categoryLabels, feeOf, roomOf } from "@/lib/rooms";
 import { ApiError } from "@/services/api-error";
-import { getCurrentUser } from "@/services/auth";
+import { currentUser } from "@/services/session";
 import { getTable, getTableParticipants } from "@/services/tables";
 import { credits } from "@/types/finance";
 
@@ -65,7 +65,7 @@ function When({ label, children }: { label: string; children: ReactNode }) {
 
 export default async function TableDetailPage({ params }: Props) {
   const { slug } = await params;
-  const [data, user] = await Promise.all([details(slug), getCurrentUser()]);
+  const [data, user] = await Promise.all([details(slug), currentUser()]);
   const { table, latestDraw, recentDraws, participantCount, isJoined, economyStats, membership, allocations } = data;
   const participants = await getTableParticipants(slug, 60).catch(() => null);
   const economy = table.economy?.enabled ? table.economy : null;

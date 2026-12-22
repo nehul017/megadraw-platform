@@ -25,7 +25,7 @@ export function AuthShell({ title, subtitle, children }: {
         <header className="flex min-h-18 items-center justify-between gap-3">
           <Logo />
           <Link href="/" className="flex min-h-11 items-center gap-2 font-semibold text-mist hover:text-paper">
-            <ArrowLeft className="size-4.5" aria-hidden /> Lobby
+            <ArrowLeft className="size-4.5" aria-hidden /> Home
           </Link>
         </header>
         <section className="my-auto w-full max-w-xl py-6 lg:mx-auto">

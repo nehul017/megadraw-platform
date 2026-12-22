@@ -98,7 +98,7 @@ export async function apiRequest<T>(path: string, init?: ApiRequestInit): Promis
       if (renewed.ok) response = await send();
       else if (renewed.status !== 401) response = renewed.clone();
     }
-    if (/^\/(dashboard|admin)(\/|$)/.test(window.location.pathname)) {
+    if (/^\/(lobby|dashboard|admin)(\/|$)/.test(window.location.pathname)) {
       if (response.status === 401) window.location.replace("/session-expired");
       if (response.status === 423) window.location.replace("/account-locked");
     }

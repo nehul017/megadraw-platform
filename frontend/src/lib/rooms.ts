@@ -41,6 +41,12 @@ export function isJoinable(table: PublicTable) {
   return table.registrationOpen && (table.status === "open" || table.status === "almost_full") && !isFull(table);
 }
 
+/** Tables you can sit at come first, then the featured ones. */
+export function floorOrder(tables: PublicTable[]) {
+  return [...tables].sort((a, b) =>
+    Number(isJoinable(b)) - Number(isJoinable(a)) || Number(b.featured ?? false) - Number(a.featured ?? false));
+}
+
 /** The one call to action a table card should show for its current state. */
 export function tableAction(table: PublicTable) {
   if (isJoinable(table)) return { label: "Join table", primary: true };

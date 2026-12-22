@@ -6,13 +6,13 @@ import { memberData, memberPreferences } from "@/features/dashboard/member";
 import { ProfileForm } from "@/features/dashboard/profile-form";
 import { ProfilePhoto } from "@/features/dashboard/profile-photo";
 import { ResendVerificationButton } from "@/features/auth/resend-verification-button";
-import { getCurrentUser } from "@/services/auth";
+import { currentUser } from "@/services/session";
 
 export const metadata = { title: "Profile" };
 export const dynamic = "force-dynamic";
 
 export default async function ProfilePage() {
-  const user = await getCurrentUser();
+  const user = await currentUser();
   if (!user) redirect("/login?next=/dashboard/profile");
   const preferences = await memberData("/dashboard/profile", memberPreferences());
 

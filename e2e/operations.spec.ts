@@ -2,6 +2,7 @@ import { expect, login, test } from "./fixtures";
 
 test("an editor reviews and publishes an announcement on the public homepage", async ({
   page,
+  browser,
   app,
 }) => {
   await login(page, "admin@aether.local", app.password, "/admin");
@@ -20,7 +21,16 @@ test("an editor reviews and publishes an announcement on the public homepage", a
     .getByRole("button", { name: "Confirm" })
     .click();
   await expect(page.getByRole("button", { name: /Registration notice/ })).toBeVisible();
+  // Visitors read it on the homepage, members in the lobby.
+  const visitor = await browser.newPage();
+  try {
+    await visitor.goto("/");
+    await expect(visitor.getByRole("heading", { name: title })).toBeVisible();
+  } finally {
+    await visitor.close();
+  }
   await page.goto("/");
+  await expect(page).toHaveURL("/lobby");
   await expect(page.getByRole("heading", { name: title })).toBeVisible();
 });
 

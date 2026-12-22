@@ -3,13 +3,13 @@ import { redirect } from "next/navigation";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { dashboardSidebarItems } from "@/features/dashboard/dashboard-sidebar";
 import { NotificationsPanel } from "@/features/dashboard/notifications-panel";
-import { getCurrentUser } from "@/services/auth";
+import { currentUser } from "@/services/session";
 
 export const metadata = { title: "Notifications" };
 export const dynamic = "force-dynamic";
 
 export default async function NotificationsPage() {
-  const user = await getCurrentUser();
+  const user = await currentUser();
   if (!user) redirect("/login?next=/dashboard/notifications");
 
   return (

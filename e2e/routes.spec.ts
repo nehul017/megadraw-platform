@@ -49,6 +49,7 @@ test("public pages render on the server", async ({ page }) => {
 test("member workspace pages render with a server session", async ({ page, app }) => {
   test.setTimeout(300_000);
   await login(page, "player@example.test", app.password);
+  await checkRoutes(page, ["/lobby"]);
   await checkRoutes(
     page,
     [

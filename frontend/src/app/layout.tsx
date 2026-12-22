@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 import "@fontsource-variable/hanken-grotesk";
 import "@fontsource/limelight";
 import { SiteShell } from "@/components/layout/site-shell";
 import { getContent } from "@/services/content";
+import { entranceHeader, memberDestination } from "@/services/entrance";
+import { currentUser } from "@/services/session";
 import { site } from "@/lib/site";
 import "@/styles/globals.css";
 
@@ -23,7 +27,10 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const content = await getContent();
+  const [content, user, request] = await Promise.all([getContent(), currentUser(), headers()]);
+  // Redirecting here, before any HTML is sent, spares members a flash of the visitors' page.
+  const entrance = request.get(entranceHeader);
+  if (user && entrance) redirect(memberDestination(user, entrance));
   return (
     <html lang="en" data-scroll-behavior="smooth">
       <body className="min-h-screen bg-ink font-sans text-paper antialiased">
@@ -34,6 +41,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           }}
           maintenance={content?.maintenanceMode ?? false}
           unavailable={!content}
+          signedIn={Boolean(user)}
         >
           {children}
         </SiteShell>

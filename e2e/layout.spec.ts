@@ -26,9 +26,6 @@ async function checkLayout(page: Page, path: string) {
         else
           await expect(page.getByRole("navigation", { name: "Primary" })).toBeVisible();
         if (process.env.E2E_PREVIEW === "1" && width === 1440) {
-          await page
-            .getByAltText(/numbered draw balls/i)
-            .evaluate((img: HTMLImageElement) => img.decode());
           await page.screenshot({
             path: "e2e/.app/megadraw.png",
             animations: "disabled",
@@ -44,9 +41,11 @@ test("public, member and staff layouts fit phone through desktop", async ({
   app,
   browser,
 }) => {
-  for (const path of ["/", "/tables", "/tables/discovery-circle", "/signup"])
+  for (const path of ["/", "/tables", "/tables/discovery-circle", "/draws", "/winners", "/signup"])
     await checkLayout(page, path);
   await login(page, "player@example.test", app.password);
+  await checkLayout(page, "/lobby");
+  await checkLayout(page, "/tables");
   await checkLayout(page, "/dashboard");
   await checkLayout(page, "/dashboard/settings");
   const staff = await browser.newPage();

@@ -123,7 +123,7 @@ export function TopBar() {
   return (
     <header className="sticky top-0 z-30 border-b border-gold/20 bg-[#080d0a]/95">
       <div className="wrap flex h-(--topbar) items-center gap-3">
-        <Logo className="mr-auto lg:hidden" />
+        <Logo href="/lobby" className="mr-auto lg:hidden" />
         <div className="mr-auto hidden min-w-0 lg:block"><NextDraw /></div>
         {!ready ? (
           <div className="h-11 w-40 animate-pulse rounded-full bg-white/5" aria-hidden />
@@ -131,13 +131,11 @@ export function TopBar() {
           <>
             <BalancePill available={balance?.available} />
             <NotificationCenter />
-            <div className="hidden lg:block"><ProfileMenu user={user} /></div>
+            <div className="hidden sm:block"><ProfileMenu user={user} /></div>
           </>
         ) : (
-          <>
-            <ButtonLink href="/login" variant="ghost" className="max-sm:px-3">Login</ButtonLink>
-            <ButtonLink href="/signup" variant="gold" className="max-sm:px-4">Sign Up</ButtonLink>
-          </>
+          // Members only, so this means the session ended while the page was open.
+          <ButtonLink href="/login" variant="gold">Sign in again</ButtonLink>
         )}
       </div>
     </header>

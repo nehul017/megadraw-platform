@@ -9,6 +9,14 @@ const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   devIndicators: false,
   poweredByHeader: false,
+  // Friendly addresses for routes that already live elsewhere. The API links to the originals.
+  async redirects() {
+    return [
+      { source: "/register", destination: "/signup", permanent: false },
+      { source: "/draw-room/:path*", destination: "/draws/:path*", permanent: false },
+      { source: "/wallet/:path*", destination: "/dashboard/wallet/:path*", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       {

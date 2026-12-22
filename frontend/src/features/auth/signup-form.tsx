@@ -45,7 +45,7 @@ export function SignupForm({ policy, countries }: {
         confirmedMinAge: policy.minAge,
         jurisdiction: String(form.get("jurisdiction") ?? ""),
       });
-      window.location.replace(policy.requireEmailVerification ? "/verify-email" : "/dashboard");
+      window.location.replace(policy.requireEmailVerification ? "/verify-email" : "/lobby");
     } catch (caught) {
       setError(caught instanceof ApiError ? caught.message : "Unable to create the account.");
     } finally {

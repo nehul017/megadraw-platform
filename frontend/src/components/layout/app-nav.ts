@@ -14,7 +14,7 @@ export const appNav: Array<{ title: string; items: AppNavItem[] }> = [
   {
     title: "The floor",
     items: [
-      { href: "/", label: "Lobby", icon: DoorOpen },
+      { href: "/lobby", label: "Lobby", icon: DoorOpen },
       { href: "/tables", label: "Play Tables", icon: Clover, also: ["/dashboard/tables"] },
       { href: "/draws", label: "Draw Room", icon: Tv },
       { href: "/winners", label: "Winners", icon: Trophy },
@@ -40,12 +40,12 @@ export const appNav: Array<{ title: string; items: AppNavItem[] }> = [
 
 export function isActive(item: AppNavItem, path: string) {
   const within = (base: string) => path === base || path.startsWith(`${base}/`);
-  if (item.href === "/" || item.href === "/dashboard") return path === item.href || Boolean(item.also?.some(within));
+  if (item.href === "/dashboard") return path === item.href || Boolean(item.also?.some(within));
   return within(item.href) || Boolean(item.also?.some(within));
 }
 
 export const dockNav: AppNavItem[] = [
-  { href: "/", label: "Lobby", icon: DoorOpen },
+  { href: "/lobby", label: "Lobby", icon: DoorOpen },
   { href: "/draws", label: "Draws", icon: Tv },
   { href: "/tables", label: "Play", icon: Clover, also: ["/dashboard/tables"] },
   { href: "/dashboard/my-tables", label: "My seats", icon: Armchair },

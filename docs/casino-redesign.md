@@ -4,9 +4,33 @@
 - New design: `feature/megadraw-casino-redesign`
 - Screenshots: `docs/screenshots/casino-redesign/customer` and `/admin`
 
+## Public homepage and member lobby
+
+The site has two layouts. The server picks one from the session before it sends any HTML.
+
+| Who | Layout | Start page |
+| --- | --- | --- |
+| Visitor | Website header and footer, Login and Sign Up | `/` |
+| Member | Casino rail, top bar with balance, notifications and account menu, phone dock | `/lobby` |
+
+| Address | Result |
+| --- | --- |
+| `/` | Homepage. Members are redirected to `/lobby` |
+| `/login`, `/signup` | Forms. Members are redirected to `/lobby`, staff to `/admin` |
+| `/register` | Forwards to `/signup` |
+| `/lobby` | Casino lobby. Visitors are redirected to `/login?next=/lobby` |
+| `/tables`, `/draws`, `/winners` | Open to everyone, in the visitor or member layout |
+| `/draw-room` | Forwards to `/draws` |
+| `/wallet` | Forwards to `/dashboard/wallet`, which needs a sign-in |
+| `/logout` | Confirms, ends the session and returns to `/` |
+
+The existing addresses stay the main ones because emails and notifications link to them. The seven sign-in journeys are tested in `e2e/journey.spec.ts`. With them the end-to-end suite has 20 tests, all passing.
+
+The file lists below describe the first redesign step only.
+
 ## Kept as it was
 
-- No files changed in `backend/`, `e2e/` or `scripts/`. APIs, database schemas, authentication and draw logic are untouched.
+- No files changed in `backend/` or `scripts/`. APIs, database schemas, authentication and draw logic are untouched.
 - Every page route still exists at the same address.
 - Pages read live backend data. Nothing on screen is a mock-up.
 - Real-money play, crypto play, deposits and withdrawals stay disabled.

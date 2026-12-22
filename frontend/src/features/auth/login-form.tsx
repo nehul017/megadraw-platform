@@ -30,8 +30,8 @@ export function LoginForm() {
         password: String(form.get("password") ?? ""),
         rememberMe: form.get("rememberMe") === "on",
       });
-      const fallback = user.role === "user" ? "/dashboard" : "/admin";
-      const destination = /^\/(dashboard|admin|tables|draws|verify-email)([/?#]|$)/.test(next) && !next.includes("\\")
+      const fallback = user.role === "user" ? "/lobby" : "/admin";
+      const destination = /^\/(lobby|dashboard|admin|tables|draws|winners|verify-email)([/?#]|$)/.test(next) && !next.includes("\\")
         ? next : fallback;
       window.location.replace(destination);
     } catch (caught) {

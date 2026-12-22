@@ -34,7 +34,7 @@ export function MobileDock() {
         { href: "/dashboard/profile", label: "Profile and settings", icon: UserRound },
         { href: "/logout", label: "Log out", icon: LogOut },
       ]
-    : [{ href: "/login", label: "Login or sign up", icon: LogIn }];
+    : [{ href: "/login", label: "Sign in again", icon: LogIn }];
 
   return (
     <div className="lg:hidden">

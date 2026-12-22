@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import { AuthShell } from "@/features/auth/auth-shell";
 import { VerifyPanel } from "@/features/auth/verify-panel";
-import { getCurrentUser } from "@/services/auth";
+import { currentUser } from "@/services/session";
 
 export const metadata = {
   title: "Verify email",
@@ -12,7 +12,7 @@ export const metadata = {
 type Props = { searchParams: Promise<{ token?: string }> };
 
 async function Verification({ searchParams }: Props) {
-  const [{ token }, user] = await Promise.all([searchParams, getCurrentUser()]);
+  const [{ token }, user] = await Promise.all([searchParams, currentUser()]);
   return <VerifyPanel token={typeof token === "string" ? token : ""} signedIn={Boolean(user)} verified={Boolean(user?.emailVerified)} />;
 }
 

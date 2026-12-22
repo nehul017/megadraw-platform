@@ -57,7 +57,7 @@ function PitDesk({ title, description, items, action, children }: ShellProps) {
             <Logo className="lg:hidden" />
             <p className="hidden font-marquee text-xl text-gold lg:block">Pit desk</p>
             <div className="ml-auto flex items-center gap-1 sm:gap-3">
-              <Link href="/" className="hidden min-h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold text-mist hover:text-paper sm:flex">
+              <Link href="/lobby" className="hidden min-h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold text-mist hover:text-paper sm:flex">
                 <SquareArrowOutUpRight className="size-4" aria-hidden /> Casino floor
               </Link>
               <NotificationCenter />

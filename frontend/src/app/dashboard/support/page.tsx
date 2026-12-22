@@ -4,13 +4,13 @@ import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { ButtonLink } from "@/components/ui/button";
 import { dashboardSidebarItems } from "@/features/dashboard/dashboard-sidebar";
 import { TicketInbox, type InboxParams } from "@/features/support/ticket-inbox";
-import { getCurrentUser } from "@/services/auth";
+import { currentUser } from "@/services/session";
 
 export const metadata = { title: "Support" };
 export const dynamic = "force-dynamic";
 
 export default async function SupportPage({ searchParams }: { searchParams: Promise<InboxParams> }) {
-  const user = await getCurrentUser();
+  const user = await currentUser();
   if (!user) redirect("/login?next=/dashboard/support");
 
   return (

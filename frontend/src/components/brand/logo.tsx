@@ -22,11 +22,11 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
+export function Logo({ className, compact = false, href = "/" }: { className?: string; compact?: boolean; href?: string }) {
   const { name, logoUrl } = useContext(Brand);
   const [failed, setFailed] = useState(false);
   return (
-    <Link href="/" aria-label={`${name} home`} className={cn("flex min-w-0 items-center gap-2.5", className)}>
+    <Link href={href} aria-label={`${name} home`} className={cn("flex min-w-0 items-center gap-2.5", className)}>
       {logoUrl && !failed ? (
         <Image unoptimized src={logoUrl} width={40} height={40} alt="" referrerPolicy="no-referrer" className="size-10 object-contain" onError={() => setFailed(true)} />
       ) : <LogoMark />}

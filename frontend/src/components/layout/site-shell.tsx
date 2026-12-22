@@ -4,6 +4,8 @@ import { CloudOff, Construction } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useSyncExternalStore, type ReactNode } from "react";
 import { Brand } from "@/components/brand/logo";
+import { PublicFooter } from "@/components/public/public-footer";
+import { PublicHeader } from "@/components/public/public-header";
 import { ButtonLink } from "@/components/ui/button";
 import { AppFooter } from "./app-footer";
 import { AppRail } from "./app-rail";
@@ -29,11 +31,14 @@ export function SiteShell({
   maintenance,
   unavailable,
   brand,
+  signedIn,
 }: {
   children: ReactNode;
   maintenance: boolean;
   unavailable: boolean;
   brand: { name: string; logoUrl: string };
+  /** Decided on the server. Signing in and out always reloads the page. */
+  signedIn: boolean;
 }) {
   const path = usePathname();
   const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
@@ -51,6 +56,30 @@ export function SiteShell({
     return <Brand.Provider value={brand}>{alert}{children}</Brand.Provider>;
   }
 
+  const page = paused ? (
+    <main className="m-auto max-w-xl px-6 py-20 text-center">
+      <Construction className="mx-auto mb-6 text-gold" size={44} aria-hidden />
+      <h1 className="type-page">Scheduled maintenance</h1>
+      <p className="my-5 text-lg text-mist">Tables are temporarily paused. Check back shortly.</p>
+      <ButtonLink href="/login" variant="outline">Staff sign in</ButtonLink>
+    </main>
+  ) : <div className="flex-1">{children}</div>;
+
+  // Visitors get a website; members get the casino.
+  if (!signedIn) {
+    return (
+      <Brand.Provider value={brand}>
+        <div aria-hidden className="house-floor fixed inset-0" />
+        <div className="relative flex min-h-dvh flex-col">
+          <PublicHeader />
+          {alert}
+          {page}
+          <PublicFooter />
+        </div>
+      </Brand.Provider>
+    );
+  }
+
   return (
     <Brand.Provider value={brand}>
       <SessionSync />
@@ -59,14 +88,7 @@ export function SiteShell({
       <div className="relative flex min-h-dvh flex-col pb-(--dock) lg:pb-0 lg:pl-(--rail)">
         <TopBar />
         {alert}
-        {paused ? (
-          <main className="m-auto max-w-xl px-6 py-20 text-center">
-            <Construction className="mx-auto mb-6 text-gold" size={44} aria-hidden />
-            <h1 className="type-page">Scheduled maintenance</h1>
-            <p className="my-5 text-lg text-mist">Tables are temporarily paused. Check back shortly.</p>
-            <ButtonLink href="/login" variant="outline">Staff sign in</ButtonLink>
-          </main>
-        ) : <div className="flex-1">{children}</div>}
+        {page}
         <AppFooter />
       </div>
       <MobileDock />

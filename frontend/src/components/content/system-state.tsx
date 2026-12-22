@@ -23,7 +23,7 @@ export function SystemState({code,children}:{code:keyof typeof states;children?:
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             {children}
             {code === "401" && <ButtonLink href="/login" variant="gold">Sign in</ButtonLink>}
-            <ButtonLink href="/" variant="outline">Back to the lobby</ButtonLink>
+            <ButtonLink href="/" variant="outline">Back to home</ButtonLink>
             {code === "403" && <ButtonLink href="/contact" variant="outline">Message us</ButtonLink>}
           </div>
         </div>

@@ -29,8 +29,10 @@ The Next.js frontend and Express/Socket.IO API run as separate processes. Only t
 
 ### Frontend (Next.js 16 App Router, React 19, Tailwind v4)
 
-- `/` homepage — original vector artwork, featured tables, upcoming draws
-  strip, "how it works" walkthrough, live stats, floating glass cards.
+- `/` public homepage for visitors: featured tables, how it works, upcoming draws,
+  recent winners and questions. Signed-in members are redirected to `/lobby`.
+- `/lobby` casino lobby, members only.
+- `/register`, `/draw-room` and `/wallet` forward to `/signup`, `/draws` and `/dashboard/wallet`.
 - `/tables` — paginated list with search/filter/sort, status badges and countdowns.
 - `/tables/[slug]` — table detail with live occupancy via Socket.IO, countdown,
   participant preview avatars, latest draw card, recent draws list, join CTA.
