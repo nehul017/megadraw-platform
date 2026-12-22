@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import "@fontsource-variable/geist";
-import "@fontsource-variable/nunito";
-import "@fontsource-variable/fredoka";
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource/limelight";
 import { SiteShell } from "@/components/layout/site-shell";
 import { getContent } from "@/services/content";
 import { site } from "@/lib/site";
@@ -12,8 +11,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} · ${site.tagline}`,
-    template: `%s · ${site.name}`,
+    default: `${site.name} | ${site.tagline}`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   openGraph: {
@@ -27,7 +26,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const content = await getContent();
   return (
     <html lang="en" data-scroll-behavior="smooth">
-      <body className="min-h-screen bg-transparent font-sans text-paper antialiased">
+      <body className="min-h-screen bg-ink font-sans text-paper antialiased">
         <SiteShell
           brand={{
             name: content?.platformName || site.name,

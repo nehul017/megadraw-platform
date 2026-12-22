@@ -20,16 +20,16 @@ export const tableGeometry: Record<TableShape, { rx: number; rz: number; stadium
   themed: { rx: 2.8, rz: 2.8, stadium: false },
 };
 
-export const themeColors: Record<TableTheme, { felt: string; feltDeep: string; glow: string; chip: string }> = {
-  emerald: { felt: "#087c54", feltDeep: "#04412d", glow: "#18d69a", chip: "#18d69a" },
-  royal: { felt: "#4a2a8c", feltDeep: "#1d0f3d", glow: "#8555ef", chip: "#8555ef" },
-  midnight: { felt: "#12406b", feltDeep: "#071a2e", glow: "#27d8dc", chip: "#27d8dc" },
-  gold: { felt: "#0b6b4c", feltDeep: "#033324", glow: "#d9b46a", chip: "#d9b46a" },
-  crimson: { felt: "#7d1a2b", feltDeep: "#350810", glow: "#f87171", chip: "#f87171" },
+export const themeColors: Record<TableTheme, { felt: string; feltDeep: string; glow: string; chip: string; leather: string }> = {
+  emerald: { felt: "#0f7a50", feltDeep: "#053a25", glow: "#4bcf96", chip: "#1f9d6a", leather: "#1c2a22" },
+  royal: { felt: "#4a2a8c", feltDeep: "#1d0f3d", glow: "#ad8bff", chip: "#6b41dd", leather: "#24183f" },
+  midnight: { felt: "#1a468f", feltDeep: "#081a3c", glow: "#7fb0f5", chip: "#2f68c4", leather: "#141f38" },
+  gold: { felt: "#15543c", feltDeep: "#07251a", glow: "#e9bf69", chip: "#c3923c", leather: "#2b2013" },
+  crimson: { felt: "#8f1d31", feltDeep: "#3d0912", glow: "#f0705f", chip: "#b92f3f", leather: "#3d1016" },
 };
 
 export const avatarColors: Record<string, string> = {
-  emerald: "#18d69a", violet: "#8555ef", gold: "#d9b46a", slate: "#94a3b8", sky: "#27d8dc",
+  emerald: "#4bcf96", violet: "#a283ff", gold: "#e9bf69", slate: "#aab3a6", sky: "#7fb0f5",
 };
 
 export function visibleSeatCount(capacity: number, compact: boolean) {

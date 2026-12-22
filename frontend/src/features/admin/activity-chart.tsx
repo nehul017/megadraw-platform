@@ -8,9 +8,9 @@ import type { AdminDashboardData } from "@/types/admin";
 type Day = AdminDashboardData["dailyActivity"][number];
 
 const series = [
-  { key: "registrations", name: "Registrations", color: "#8B5CF6" },
-  { key: "joins", name: "Table joins", color: "#18D69A" },
-  { key: "published", name: "Published draws", color: "#F5C76A" },
+  { key: "registrations", name: "Registrations", color: "#a98bfa" },
+  { key: "joins", name: "Table joins", color: "#4bcf96" },
+  { key: "published", name: "Published draws", color: "#f5d998" },
 ] as const;
 
 function dayNumber(iso: string) {
@@ -18,14 +18,14 @@ function dayNumber(iso: string) {
 }
 
 function rangeLabel(days: Day[]) {
-  if (!days.length) return "Last 14 days · UTC";
+  if (!days.length) return "Last 14 days, UTC";
   const format = (iso: string) =>
     new Intl.DateTimeFormat("en-GB", {
       day: "numeric",
       month: "short",
       timeZone: "UTC",
     }).format(new Date(`${iso}T00:00:00Z`));
-  return `${format(days[0].date)} – ${format(days[days.length - 1].date)} · UTC`;
+  return `${format(days[0].date)} – ${format(days[days.length - 1].date)}, UTC`;
 }
 
 export function ActivityChart({ days }: { days: Day[] }) {
@@ -44,18 +44,18 @@ export function ActivityChart({ days }: { days: Day[] }) {
   const mid = Math.round(max / 2);
 
   return (
-    <section className="card-elevated overflow-hidden rounded-2xl p-4 sm:p-5">
+    <section className="card-elevated overflow-hidden rounded-xl p-4 sm:p-5">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="flex items-center gap-2 font-display text-base font-semibold text-paper">
+          <h2 className="flex items-center gap-2 text-lg font-bold">
             <Activity className="size-4 text-accent-2" aria-hidden />
             Recent activity
           </h2>
-          <p className="mt-1 text-xs text-mist">
-            Registrations, table joins and published draws · {rangeLabel(days)}
+          <p className="mt-1 text-[0.8125rem] text-mist">
+            Registrations, table joins and published draws, {rangeLabel(days)}
           </p>
         </div>
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-mist">
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[0.8125rem] text-mist">
           {series.map((item) => (
             <li key={item.key} className="flex items-center gap-1.5">
               <span
@@ -79,7 +79,7 @@ export function ActivityChart({ days }: { days: Day[] }) {
       ) : (
         <div className="relative mt-4">
           <div className="flex gap-2">
-            <div className="flex h-44 w-7 shrink-0 flex-col justify-between text-right text-[11px] text-mist sm:h-52">
+            <div className="flex h-44 w-7 shrink-0 flex-col justify-between text-right text-[0.8125rem] text-mist sm:h-52">
               <span>{formatNumber(max)}</span>
               {max > 1 ? <span>{formatNumber(mid)}</span> : <span />}
               <span>0</span>
@@ -95,7 +95,7 @@ export function ActivityChart({ days }: { days: Day[] }) {
                   key={day.date}
                   type="button"
                   className={`relative h-44 cursor-crosshair rounded-md sm:h-52 ${
-                    hover === index ? "bg-[#172235]" : ""
+                    hover === index ? "bg-white/6" : ""
                   }`}
                   aria-label={`${day.date}: ${day.registrations} registrations, ${day.joins} table joins, ${day.published} published draws`}
                   onMouseEnter={() => setHover(index)}
@@ -127,7 +127,7 @@ export function ActivityChart({ days }: { days: Day[] }) {
             </div>
           </div>
           <div
-            className="mt-1.5 grid pl-9 text-[10px] text-mist sm:text-[11px]"
+            className="mt-1.5 grid pl-9 text-[0.8125rem] text-mist sm:text-[0.8125rem]"
             style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}
           >
             {days.map((day, index) => (
@@ -141,7 +141,7 @@ export function ActivityChart({ days }: { days: Day[] }) {
           </div>
           {active && hover !== null && (
             <div
-              className="pointer-events-none absolute z-10 w-44 -translate-x-1/2 rounded-xl border border-white/10 bg-[#080B12] px-3 py-2 text-xs shadow-xl"
+              className="pointer-events-none absolute z-10 w-44 -translate-x-1/2 rounded-xl border border-gold/40 bg-ink px-3 py-2 text-[0.8125rem] shadow-xl"
               style={{
                 left: `${Math.min(78, Math.max(28, 8 + ((hover + 0.5) / days.length) * 84))}%`,
                 top: 0,

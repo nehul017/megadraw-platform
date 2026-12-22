@@ -38,8 +38,8 @@ export function AdminPagination({
   }
   return (
     <nav aria-label={label} className="mt-4 flex flex-wrap items-center gap-2">
-      <span className="mr-auto text-xs text-mist">
-        {total.toLocaleString()} total · Page {page} of {Math.max(1, pages)}
+      <span className="mr-auto text-[0.8125rem] text-mist">
+        {total.toLocaleString()} total, page {page} of {Math.max(1, pages)}
       </span>
       {page > 1 && (
         <ButtonLink

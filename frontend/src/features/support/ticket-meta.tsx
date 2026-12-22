@@ -9,7 +9,7 @@ const dateTime = new Intl.DateTimeFormat("en-GB", {
 });
 
 export function TicketTime({ date }: { date: string }) {
-  return <time dateTime={date} className="text-xs text-mist">{dateTime.format(new Date(date))} UTC</time>;
+  return <time dateTime={date} className="text-sm text-mist">{dateTime.format(new Date(date))} UTC</time>;
 }
 
 export function TicketBadge({ status }: { status: TicketStatus }) {

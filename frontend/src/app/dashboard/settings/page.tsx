@@ -16,16 +16,16 @@ export default async function SettingsPage() {
   const preferences = await memberData("/dashboard/settings", memberPreferences());
   return (
     <DashboardShell title="Settings" icon={Settings} badge="Preferences" items={dashboardSidebarItems}>
-      <div className="space-y-5">
-        <section className="divide-y rounded-xl border border-line bg-surface px-5 sm:px-6">
+      <div className="grid items-start gap-4 lg:grid-cols-2">
+        <section className="grid gap-4 sm:grid-cols-3 lg:col-span-2">
           {links.map(({ label, description, href, icon: Icon }) => (
-            <Link key={href} href={href} className="flex items-center gap-4 py-5 hover:text-accent">
-              <Icon size={19} className="shrink-0 text-mist" />
+            <Link key={href} href={href} className="casino-panel flex items-center gap-4 rounded-xl p-5 transition hover:-translate-y-0.5 hover:border-gold-bright">
+              <Icon className="size-6 shrink-0 text-gold" aria-hidden />
               <div className="flex-1">
-                <h2 className="font-semibold">{label}</h2>
-                <p className="mt-1 text-sm text-mist">{description}</p>
+                <h2 className="type-section">{label}</h2>
+                <p className="mt-1 text-mist">{description}</p>
               </div>
-              <ChevronRight size={18} className="shrink-0 text-mist" />
+              <ChevronRight className="size-5 shrink-0 text-gold" aria-hidden />
             </Link>
           ))}
         </section>

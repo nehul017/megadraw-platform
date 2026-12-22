@@ -1,7 +1,10 @@
+import { DigitalChip } from "@/components/casino/digital-chip";
+
 export default function Loading() {
   return (
-    <div className="mx-auto flex min-h-[50vh] w-full max-w-6xl items-center justify-center px-5">
-      <div className="h-10 w-10 animate-spin rounded-full border-2 border-white/10 border-t-accent" />
+    <div role="status" className="grid min-h-[60vh] place-items-center">
+      <DigitalChip size={64} className="animate-spin [animation-duration:1.6s]" />
+      <span className="sr-only">Loading…</span>
     </div>
   );
 }

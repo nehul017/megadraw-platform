@@ -3,32 +3,24 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 const variants = {
-  primary:
-    "bg-accent text-[#041812] hover:bg-accent-soft shadow-[0_4px_22px_rgba(24,214,154,0.14),inset_0_1px_0_rgba(255,255,255,0.32)]",
-  secondary:
-    "bg-surface-2 text-paper border border-white/10 hover:border-accent/40 hover:bg-[#1c2a40]",
-  ghost: "text-paper/80 hover:text-paper hover:bg-white/5",
-  outline:
-    "bg-transparent text-paper border border-white/15 hover:border-accent/50 hover:text-accent",
-  goldOutline:
-    "bg-black/20 text-paper border-2 border-gold/45 hover:border-gold hover:text-gold-bright hover:bg-gold/10",
-  danger:
-    "bg-[#2a1418] text-[#ffb4b4] border border-[#ff8a8a]/25 hover:bg-[#3a1a20] hover:border-[#ff8a8a]/40",
-  gold:
-    "bg-[linear-gradient(180deg,#ffe9a8_0%,#f2c75a_45%,#c99532_100%)] text-[#2a1703] hover:brightness-110 shadow-[0_8px_24px_rgba(245,199,106,0.28),inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-2px_0_rgba(120,70,10,0.35)]",
-  emerald:
-    "bg-[linear-gradient(180deg,#3cf0b4_0%,#14c487_50%,#0a8a5d_100%)] text-[#03150e] hover:brightness-110 shadow-[0_8px_24px_rgba(24,214,154,0.28),inset_0_1px_0_rgba(255,255,255,0.55),inset_0_-2px_0_rgba(0,60,40,0.35)]",
-  violet:
-    "bg-gradient-to-br from-accent-2 to-[#6a3fe0] text-white hover:brightness-110 shadow-[0_8px_24px_rgba(139,92,246,0.25)]",
+  primary: "action",
+  gold: "brass shadow-[inset_0_1px_0_rgb(255_255_255/60%),inset_0_-2px_0_rgb(90_50_0/35%),0_8px_22px_rgb(0_0_0/40%)] hover:brightness-110",
+  secondary: "border border-line bg-surface-2 text-paper hover:border-gold/50",
+  ghost: "text-paper/85 hover:bg-white/6 hover:text-paper",
+  outline: "border border-gold/35 bg-black/20 text-paper hover:border-gold hover:text-gold-bright",
+  goldOutline: "border border-gold/55 bg-black/30 text-gold-bright hover:border-gold-bright hover:bg-gold/10",
+  danger: "border border-rose/40 bg-[#35141a] text-[#ffc9c4] hover:border-rose hover:bg-[#481a22]",
+  emerald: "bg-[linear-gradient(180deg,#6fe3b2,#2ea873)] text-[#03150e] shadow-[inset_0_1px_0_rgb(255_255_255/45%),0_8px_22px_rgb(0_0_0/40%)] hover:brightness-110",
+  violet: "bg-[linear-gradient(180deg,#a283ff,#6b41dd)] text-white shadow-[inset_0_1px_0_rgb(255_255_255/30%),0_8px_22px_rgb(0_0_0/40%)] hover:brightness-110",
 } as const;
 
 const sizes = {
   xs: "h-8 px-3 text-xs",
-  sm: "h-9 px-4 text-sm",
+  sm: "h-9 px-3.5 text-sm",
   md: "h-11 px-5 text-sm",
-  lg: "h-12 px-7 text-base",
+  lg: "h-12 px-6 text-base",
   xl: "h-13 px-7 text-base",
-  "2xl": "h-14 px-8 text-lg sm:h-16 sm:px-10 sm:text-xl font-display font-semibold tracking-wide uppercase rounded-2xl",
+  "2xl": "h-14 px-8 text-lg font-extrabold",
 } as const;
 
 type Variant = keyof typeof variants;
@@ -41,14 +33,9 @@ interface SharedProps {
   children: ReactNode;
 }
 
-export function buttonClassName({
-  variant = "primary",
-  size = "md",
-  className,
-}: SharedProps) {
+export function buttonClassName({ variant = "primary", size = "md", className }: SharedProps) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold tracking-tight transition-all duration-200 ease-out active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap",
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-ink",
+    "inline-flex items-center justify-center gap-2 rounded-lg font-bold whitespace-nowrap transition duration-200 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50",
     variants[variant],
     sizes[size],
     className,
@@ -79,12 +66,7 @@ export function ButtonLink({
   rel,
 }: SharedProps & { href: string; target?: string; rel?: string }) {
   return (
-    <Link
-      href={href}
-      target={target}
-      rel={rel}
-      className={buttonClassName({ variant, size, className, children })}
-    >
+    <Link href={href} target={target} rel={rel} className={buttonClassName({ variant, size, className, children })}>
       {children}
     </Link>
   );

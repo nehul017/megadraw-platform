@@ -54,7 +54,7 @@ export function JoinTableButton({ table, joined, signedIn }: {
         onClose={()=>setConfirmJoin(false)} onConfirm={()=>startTransition(changeMembership)}>
         <p className="text-base leading-relaxed text-mist">Take one free seat. This table has {table.maxParticipants} seats and {table.winnerCount} winners. It costs nothing and there are no cash prizes.</p>
         {table.rules && <p className="mt-3 whitespace-pre-line text-sm">{table.rules}</p>}
-        <p className="mt-4 text-base font-bold text-accent">Draw: {formatDateTime(table.drawScheduledAt)}</p>
+        <p className="mt-4 text-lg font-bold text-gold-bright">Draw: {formatDateTime(table.drawScheduledAt)}</p>
       </ConfirmDialog>}
       {joined && (
         <p className="text-base font-bold text-accent">
@@ -70,7 +70,7 @@ export function JoinTableButton({ table, joined, signedIn }: {
           variant={joined ? confirmLeave ? "danger" : "outline" : "gold"}
           onClick={!joined ? ()=>setConfirmJoin(true) : !confirmLeave ? () => setConfirmLeave(true) : () => startTransition(changeMembership)}
         >
-          {pending ? "Updating…" : joined ? confirmLeave ? "Confirm leave" : "Leave table" : "Join Table · Free"}
+          {pending ? "Updating…" : joined ? confirmLeave ? "Confirm leave" : "Leave table" : "Join table for free"}
         </Button>
       </div>
     </div>

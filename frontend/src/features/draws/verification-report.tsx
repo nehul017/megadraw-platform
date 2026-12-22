@@ -35,41 +35,44 @@ export function VerificationBlock({ draw, results }: { draw: PublicDraw; results
 
   const verified = check?.local && check.report.verified;
   return (
-    <section id="verify" className="card-elevated scroll-mt-24 space-y-4 rounded-xl p-5 sm:p-6">
-      <h2 className="flex items-center gap-2 text-lg font-semibold">
-        <ShieldCheck className="size-5 text-accent" /> Verify this draw
+    <section id="verify" className="casino-panel scroll-mt-24 space-y-4 rounded-xl p-5 sm:p-6">
+      <h2 className="flex items-center gap-2 type-section">
+        <ShieldCheck className="size-6 text-accent" aria-hidden /> Check this draw yourself
       </h2>
-      <p className="text-sm leading-6 text-mist">
-        Your browser checks the seed commitment, hashes the ordered entries and replays each placement using HMAC-SHA256.
+      <p className="max-w-prose leading-7 text-mist">
+        Your own browser repeats the draw from the published record and compares every winner. It uses SHA-256 and HMAC-SHA256.
       </p>
-      <div role="status" className="text-sm">
+      <div role="status" className="rounded-lg border bg-black/30 px-4 py-3.5 text-base">
         {error ? <p className="text-rose">Verification unavailable. Try again.</p>
           : !check ? "Checking the published proof…"
           : check.local === null ? <p className="text-gold">Local verification requires HTTPS or localhost.</p>
-          : verified ? <p className="font-medium text-accent">Verified in your browser · All {draw.winnerCount} placements match.</p>
-          : <p className="text-rose">Unverified · {check.report.verified ? "The local replay did not match." : check.report.reason}</p>}
+          : verified ? <p className="font-bold text-accent">Verified in your browser. All {draw.winnerCount} {draw.winnerCount === 1 ? "placement matches" : "placements match"}.</p>
+          : <p className="text-rose">Not verified. {check.report.verified ? "The local replay did not match." : check.report.reason}</p>}
       </div>
       {check && (
         <>
-          <div className="rounded-xl border border-line bg-ink-2 p-4 text-xs">
-            <p className="text-mist">Snapshot hash · {check.report.participantsSnapshotCount} entries</p>
+          <details className="rounded-lg border bg-black/25 px-4">
+            <summary className="flex min-h-12 items-center font-semibold">Technical record</summary>
+            <div className="pb-4 text-sm">
+            <p className="text-mist">Snapshot hash for {check.report.participantsSnapshotCount} entries</p>
             <p className="mt-1 break-all font-mono">{check.report.participantsSnapshotHash}</p>
-            <p className="mt-4 text-mist">Published indices · starting at zero</p>
+            <p className="mt-4 text-mist">Published indices, starting at zero</p>
             <p className="mt-1 max-h-28 overflow-auto font-mono">{check.report.storedWinners.join(", ")}</p>
-          </div>
-          <details className="text-sm">
-            <summary className="text-mist">View anonymous snapshot</summary>
-            <ol start={0} className="mt-3 max-h-64 list-inside list-decimal space-y-2 overflow-auto font-mono text-xs">
+            </div>
+          </details>
+          <details className="rounded-lg border bg-black/25 px-4">
+            <summary className="flex min-h-12 items-center font-semibold">Anonymous entry list</summary>
+            <ol start={0} className="mb-4 max-h-64 list-inside list-decimal space-y-2 overflow-auto font-mono text-xs">
               {check.report.snapshot.map((token, i) => <li className="break-all" key={i}>{token}</li>)}
             </ol>
           </details>
         </>
       )}
       <div className="flex flex-wrap gap-2">
-        <Button size="sm" variant="secondary" disabled={!check && !error} onClick={() => {
+        <Button variant="secondary" disabled={!check && !error} onClick={() => {
           setCheck(null); setError(false); setAttempt(value => value + 1);
         }}><RefreshCw className="size-4" /> Check again</Button>
-        {check && <Button size="sm" variant="outline" onClick={download}>
+        {check && <Button variant="outline" onClick={download}>
           <Download className="size-4" /> Download proof
         </Button>}
       </div>

@@ -4,7 +4,7 @@ export const metadata = { title: "Privacy Policy" };
 
 export default function PrivacyPage() {
   return (
-    <PageIntro placement="privacy" kicker="Legal" title="Privacy Policy">
+    <PageIntro placement="privacy" title="Privacy Policy">
       <p>
         We store the name, email, mobile number, and hashed password you provide at
         registration. Sessions are kept in HTTP-only cookies and a server-side session

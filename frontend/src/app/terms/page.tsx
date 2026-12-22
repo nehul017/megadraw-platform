@@ -4,14 +4,14 @@ export const metadata = { title: "Terms and Conditions" };
 
 export default function TermsPage() {
   return (
-    <PageIntro placement="terms" kicker="Legal" title="Terms and Conditions">
+    <PageIntro placement="terms" title="Terms and Conditions">
       <p>
         These terms apply to the MegaDraw demo. By creating an account you
         agree to use the service for demonstration and evaluation only.
       </p>
       <p>
         Tables, occupancy figures, and winner lists may include sample data. They do not
-        create a right to any prize, credit, or payment.
+        create a right to any payment. Demo credits have no cash value.
       </p>
       <p>
         You are responsible for keeping your password private. MegaDraw may suspend accounts

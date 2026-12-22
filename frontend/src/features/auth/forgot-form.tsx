@@ -38,10 +38,10 @@ export function ForgotForm() {
       <Field label="Email address" htmlFor="email">
         <TextInput id="email" name="email" type="email" autoComplete="email" required />
       </Field>
-      <Button type="submit" className="w-full" disabled={pending}>
+      <Button type="submit" size="xl" className="w-full" disabled={pending}>
         {pending ? "Sending…" : "Send reset link"}
       </Button>
-      <p className="text-center text-sm text-mist">
+      <p className="text-center text-[0.9375rem] text-mist">
         <Link href="/login" className="text-paper hover:text-accent">
           Back to login
         </Link>

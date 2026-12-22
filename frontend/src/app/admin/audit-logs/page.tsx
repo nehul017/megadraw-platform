@@ -13,7 +13,7 @@ import {
 } from "@/features/admin/pagination";
 import { listAdminAuditLogs } from "@/services/admin";
 
-export const metadata = { title: "Admin · Audit log" };
+export const metadata = { title: "Audit log" };
 export const dynamic = "force-dynamic";
 
 function idParam(value: SearchParams[string]) {
@@ -84,7 +84,7 @@ export default async function AdminAuditLogs({
           </Field>
         ))}
         <div className="flex gap-2">
-          <Button type="submit" variant="violet">
+          <Button type="submit">
             Filter
           </Button>
           <ButtonLink href="/admin/audit-logs" variant="ghost">
@@ -92,7 +92,7 @@ export default async function AdminAuditLogs({
           </ButtonLink>
         </div>
       </form>
-      <section className="card-elevated rounded-2xl px-5">
+      <section className="casino-panel rounded-xl px-5">
         <AuditEvents entries={data.items} />
       </section>
       <AdminPagination

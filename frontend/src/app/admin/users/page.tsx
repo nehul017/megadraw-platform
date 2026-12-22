@@ -18,7 +18,7 @@ import type { UserRole } from "@/types/auth";
 
 const roles: UserRole[] = ["user", "support", "moderator", "admin", "super_admin"];
 
-export const metadata = { title: "Admin · Users" };
+export const metadata = { title: "Users" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminUsersPage({
@@ -84,7 +84,7 @@ export default async function AdminUsersPage({
           <option value="unverified">Unverified</option>
         </SelectInput>
         <div className="flex gap-2">
-          <Button variant="violet" type="submit">
+          <Button type="submit">
             Filter
           </Button>
           <ButtonLink variant="ghost" href="/admin/users">
@@ -93,15 +93,15 @@ export default async function AdminUsersPage({
         </div>
       </form>
 
-      <div className="overflow-hidden rounded-2xl border border-white/8 bg-surface/50">
+      <div className="desk-table casino-panel overflow-x-auto rounded-xl">
         <table className="block w-full text-sm xl:table">
-          <thead className="hidden bg-ink-2/80 text-[11px] uppercase tracking-[0.14em] text-mist xl:table-header-group">
+          <thead className="hidden xl:table-header-group">
             <tr>
-              <th className="px-4 py-3 text-left">Name</th>
-              <th className="px-4 py-3 text-left">Role</th>
-              <th className="px-4 py-3 text-left">Status</th>
-              <th className="px-4 py-3 text-left">Last login</th>
-              <th className="px-4 py-3 text-left">Joined</th>
+              <th>Name</th>
+              <th>Role</th>
+              <th>Status</th>
+              <th>Last login</th>
+              <th>Joined</th>
             </tr>
           </thead>
           <tbody className="block divide-y divide-line xl:table-row-group">
@@ -125,9 +125,9 @@ export default async function AdminUsersPage({
                       {user.fullName}
                     </Link>
                     {user.username ? (
-                      <p className="text-xs text-mist">@{user.username}</p>
+                      <p className="text-[0.8125rem] text-mist">@{user.username}</p>
                     ) : null}
-                    <p className="text-xs text-mist">{user.email}</p>
+                    <p className="text-[0.8125rem] text-mist">{user.email}</p>
                   </td>
                   <td className="px-4 py-3 capitalize">
                     <Badge
@@ -142,7 +142,7 @@ export default async function AdminUsersPage({
                       {user.role.replace("_", " ")}
                     </Badge>
                   </td>
-                  <td className="flex flex-wrap gap-1 px-4 py-3">
+                  <td className="space-x-1.5 px-4 py-3">
                     {user.isActive ? (
                       <Badge tone="emerald">Active</Badge>
                     ) : (
@@ -155,11 +155,11 @@ export default async function AdminUsersPage({
                     )}
                   </td>
                   <td className="px-4 py-3 text-mist">
-                    <span className="block text-xs xl:hidden">Last login</span>
+                    <span className="block text-[0.8125rem] xl:hidden">Last login</span>
                     {user.lastLoginAt ? formatDateTime(user.lastLoginAt) : "—"}
                   </td>
                   <td className="px-4 py-3 text-mist">
-                    <span className="block text-xs xl:hidden">Joined</span>
+                    <span className="block text-[0.8125rem] xl:hidden">Joined</span>
                     {formatDateTime(user.createdAt)}
                   </td>
                 </tr>

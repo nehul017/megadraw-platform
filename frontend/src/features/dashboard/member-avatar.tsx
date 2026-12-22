@@ -1,18 +1,16 @@
 import Image from "next/image";
+import { avatarColors } from "@/components/casino/seats";
 import { initials } from "@/lib/format";
 import type { PublicUser } from "@/types/auth";
 
-const accents: Record<string, string> = {
-  emerald: "bg-accent/15 text-accent",
-  violet: "bg-accent-2/20 text-violet-300",
-  gold: "bg-gold/15 text-gold",
-  sky: "bg-cyan/15 text-cyan",
-  slate: "bg-surface-2 text-paper",
-};
-
 export function MemberAvatar({ user, photo }: { user: PublicUser; photo: string | null }) {
-  const color = accents[user.avatarColor ?? "emerald"] ?? accents.emerald;
+  const color = avatarColors[user.avatarColor ?? "emerald"] ?? avatarColors.emerald;
   return photo
-    ? <Image unoptimized src={photo} width={64} height={64} alt="" className="size-16 shrink-0 rounded-xl object-cover ring-1 ring-white/15" />
-    : <span aria-hidden className={`grid size-16 shrink-0 place-items-center rounded-xl text-xl font-semibold ring-1 ring-white/10 ${color}`}>{initials(user.fullName)}</span>;
+    ? <Image unoptimized src={photo} width={72} height={72} alt="" className="size-18 shrink-0 rounded-full border-2 border-gold-bright object-cover" />
+    : (
+      <span aria-hidden className="grid size-18 shrink-0 place-items-center rounded-full border-2 border-gold-bright text-2xl font-extrabold text-[#0b0f0c]"
+        style={{ background: `radial-gradient(circle at 32% 26%, #fff 0 6%, ${color} 42%, color-mix(in srgb, ${color} 52%, #000))` }}>
+        {initials(user.fullName)}
+      </span>
+    );
 }

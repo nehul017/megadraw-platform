@@ -30,7 +30,7 @@ function bidDeadline(table: PublicTable, economy: TableEconomy) {
 
 function Row({ label, value, strong }: { label: string; value: React.ReactNode; strong?: boolean }) {
   return (
-    <div className={cn("flex items-center justify-between gap-4 py-2 text-base", strong && "border-t border-line-soft pt-2.5 font-semibold")}>
+    <div className={cn("flex items-center justify-between gap-4 py-2.5 text-base", strong && "text-lg font-bold")}>
       <dt className="text-mist">{label}</dt>
       <dd className="text-right tabular-nums">{value}</dd>
     </div>
@@ -81,7 +81,7 @@ export function ParticipationPanel({
   return (
     <div className="space-y-4" aria-live="polite">
       {joined && membership ? (
-        <div className="rounded-2xl border border-accent/30 bg-accent/8 p-4">
+        <div className="rounded-lg border border-accent/40 bg-[#0d3524]/60 p-4">
           <p className="flex items-center gap-2 text-base font-bold text-accent"><CheckCircle2 className="size-5" /> Your seat is reserved</p>
           <dl className="mt-3">
             <Row label="Entry fee held" value={credits(membership.joiningFee)} />
@@ -106,7 +106,7 @@ export function ParticipationPanel({
           {!registration && <p className="text-base text-mist">Joining has closed. Your seat is locked in for the draw. Good luck!</p>}
         </div>
       ) : registration && !full ? (
-        <Button variant="gold" size="2xl" className="btn-shine glow-pulse w-full" onClick={() => setFlowOpen(true)} data-testid="take-seat">
+        <Button variant="gold" size="2xl" className="btn-shine w-full" onClick={() => setFlowOpen(true)} data-testid="take-seat">
           <DigitalChip size={30} tone="emerald" /> Join Table
         </Button>
       ) : (
@@ -145,11 +145,11 @@ function WalletOption({
       "flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition",
       disabled ? "cursor-not-allowed border-line-soft opacity-55" : selected ? "border-gold bg-gold/8" : "border-line hover:border-gold/40",
     )}>
-      <input type="radio" name="wallet" className="sr-only" checked={selected} disabled={disabled} onChange={onSelect} />
+      <input type="radio" name="wallet" className="sr-only" checked={selected} disabled={disabled} readOnly={!onSelect} onChange={onSelect} />
       <span className="grid size-10 place-items-center rounded-xl bg-white/5">{icon}</span>
       <span className="min-w-0 flex-1">
         <span className="block font-semibold">{title}</span>
-        <span className="block text-xs text-mist">{reason ?? detail}</span>
+        <span className="block text-sm text-mist">{reason ?? detail}</span>
       </span>
       <span className="text-right">
         <span className="block type-money">{balance}</span>
@@ -231,14 +231,15 @@ function JoinFlow({ table, economy, onClose, onJoined }: {
       <PremiumModal title="Seat confirmed" eyebrow={table.name} onClose={onClose}
         footer={<Button variant="gold" onClick={onClose}>Back to the table</Button>}>
         <div className="flex flex-col items-center py-4 text-center">
-          <div className="relative">
-            <DigitalChip size={84} tone="gold" value="✓" />
+          <div className="relative grid place-items-center py-4">
+            <div aria-hidden className="sunburst absolute -inset-x-28 bottom-1/2 h-32" />
+            <DigitalChip size={112} tone="gold" value="✓" className="rise relative" />
           </div>
-          <p className="font-display mt-4 text-2xl font-semibold">You’re in! Good luck at {table.name}</p>
+          <p className="mt-5 type-table-title">You’re in! Good luck at {table.name}</p>
           <p className="mt-2 max-w-sm text-base text-mist">
             {credits(fromMinor(total))} demo credits are held for your seat. They go into the prize pot after the draw, or come back to you if you leave before joining closes or the table is cancelled.
           </p>
-          <p className="mt-4 text-base font-bold text-accent">Draw: <FriendlyDate value={table.drawScheduledAt} /></p>
+          <p className="mt-4 text-lg font-bold text-gold-bright">Draw: <FriendlyDate value={table.drawScheduledAt} /></p>
           <div className="mt-4 flex flex-wrap justify-center gap-4 text-sm">
             <Link href="/dashboard/my-tables" className="font-bold text-gold underline underline-offset-4 hover:text-gold-bright">Go to My Tables</Link>
             <Link href="/dashboard/transactions" className="text-mist underline underline-offset-4 hover:text-paper">See my credit history</Link>
@@ -269,7 +270,7 @@ function JoinFlow({ table, economy, onClose, onJoined }: {
       {loadError && <FormStatus tone="error" message={loadError} />}
       {name === "Table" && (
         <div className="space-y-4">
-          <dl className="rounded-2xl border border-line-soft bg-ink-2/60 px-4 py-2">
+          <dl className="divide-y rounded-lg border bg-ink-2/60 px-4 py-1">
             <Row label="Players" value={`${table.currentParticipants} / ${table.maxParticipants}`} />
             <Row label="Winners" value={table.winnerCount} />
             <Row label="Joining closes" value={<FriendlyDate value={table.registrationClosesAt ?? table.drawScheduledAt} />} />
@@ -288,10 +289,10 @@ function JoinFlow({ table, economy, onClose, onJoined }: {
           {wallets && (
             <>
               <WalletOption selected icon={<Wallet className="size-5 text-accent" />} title="Internal credit wallet"
-                detail="Demo credits · no cash value" balance={credits(wallets.internal.available)} />
+                detail="Demo credits, no cash value" balance={credits(wallets.internal.available)} />
               {wallets.crypto.map(({ asset, account }) => (
                 <WalletOption key={asset.key} selected={false} disabled icon={<Bitcoin className="size-5 text-accent-2" />}
-                  title={`${asset.symbol} · ${asset.network}`} detail={asset.name}
+                  title={`${asset.symbol} on ${asset.network}`} detail={asset.name}
                   balance={assetAmount(account.available, asset.symbol)}
                   reason="Crypto participation is disabled until legal and provider approvals are verified" />
               ))}
@@ -302,14 +303,14 @@ function JoinFlow({ table, economy, onClose, onJoined }: {
       )}
       {name === "Entry fee" && wallets && (
         <div className="space-y-4">
-          <div className="flex items-center gap-4 rounded-2xl border border-gold/30 bg-gold/8 p-4">
-            <DigitalChip size={52} tone="gold" />
+          <div className="flex items-center gap-4 room-felt rounded-xl border border-gold/45 p-5">
+            <DigitalChip size={68} tone={fee ? "gold" : "emerald"} />
             <div>
-              <p className="type-label text-gold">Entry fee</p>
-              <p className="type-stat">{fee ? credits(economy.joiningFee) : "Free"}</p>
+              <p className="font-semibold text-paper/80">Entry fee</p>
+              <p className="text-4xl font-extrabold tracking-tight text-gold-bright">{fee ? credits(economy.joiningFee) : "Free"}</p>
             </div>
           </div>
-          <dl className="rounded-2xl border border-line-soft bg-ink-2/60 px-4 py-2">
+          <dl className="divide-y rounded-lg border bg-ink-2/60 px-4 py-1">
             <Row label="Available now" value={credits(wallets.internal.available)} />
             <Row label="Held for this seat" value={`−${credits(economy.joiningFee)}`} />
             <Row label="Available after joining" value={credits(fromMinor(available - fee))} strong />
@@ -317,7 +318,7 @@ function JoinFlow({ table, economy, onClose, onJoined }: {
           <p className="text-sm text-mist">The fee is held, not spent yet. You get it back if you leave before joining closes or the table is cancelled.</p>
           {available < fee && (
             <div className="rounded-2xl border border-rose/30 bg-rose/8 p-4 text-sm">
-              <p className="text-[#fca5a5]">You need {credits(fromMinor(fee - available))} more demo credits.</p>
+              <p className="text-[#ffc2bc]">You need {credits(fromMinor(fee - available))} more demo credits.</p>
               {wallets.policy.demoCreditsEnabled && (
                 <Button className="mt-3" size="sm" variant="secondary" disabled={claiming} onClick={claim}>
                   <Gift className="size-4" /> {claiming ? "Adding…" : `Claim ${credits(wallets.policy.demoGrantAmount)} daily demo credits`}
@@ -329,18 +330,18 @@ function JoinFlow({ table, economy, onClose, onJoined }: {
       )}
       {name === "Bid" && wallets && (
         <div className="space-y-4">
-          <label className="flex items-center gap-3 rounded-2xl border border-line-soft p-4 text-sm">
-            <input type="checkbox" className="size-4 accent-[#d9b46a]" checked={withBid} onChange={(e) => setWithBid(e.target.checked)} />
+          <label className="flex items-center gap-3 rounded-2xl border border-line-soft p-4 font-semibold">
+            <input type="checkbox" className="size-5 accent-gold" checked={withBid} onChange={(e) => setWithBid(e.target.checked)} />
             Add a bid to make the prize pot bigger
           </label>
           {withBid && <BidPanel bidding={economy.bidding} value={bid} onChange={setBid} available={fromMinor(available - fee)} />}
           <p className="flex gap-2 rounded-xl bg-white/4 p-3 text-sm text-mist"><Trophy className="size-5 shrink-0 text-gold" />Bids make the prize pot bigger. They do not improve your odds; every seat has an equal chance.</p>
-          {!enough && <p className="text-sm text-[#fca5a5]">Not enough available demo credits for the fee and this bid.</p>}
+          {!enough && <p className="text-sm text-[#ffc2bc]">Not enough available demo credits for the fee and this bid.</p>}
         </div>
       )}
       {name === "Confirm" && (
         <div className="space-y-4">
-          <dl className="rounded-2xl border border-line-soft bg-ink-2/60 px-4 py-2">
+          <dl className="divide-y rounded-lg border bg-ink-2/60 px-4 py-1">
             <Row label="Paying with" value="Demo credits" />
             <Row label="Entry fee" value={credits(economy.joiningFee)} />
             {economy.bidding.enabled && <Row label="Bid" value={withBid ? credits(bid) : "None"} />}
@@ -351,8 +352,8 @@ function JoinFlow({ table, economy, onClose, onJoined }: {
             ["odds", "I understand bids make the prize pot bigger and do not change my chance of winning."],
             ["rules", "I have read the table rules and how the prizes are shared."],
           ].filter(([key]) => key !== "odds" || economy.bidding.enabled).map(([key, text]) => (
-            <label key={key} className="flex items-start gap-3 rounded-xl border border-line-soft p-3 text-base">
-              <input type="checkbox" className="mt-1 size-5 shrink-0 accent-[#18d69a]"
+            <label key={key} className="flex items-start cursor-pointer gap-3 rounded-lg border p-3.5 transition hover:border-gold/50 has-checked:border-gold/60 has-checked:bg-gold/8">
+              <input type="checkbox" className="mt-1 size-5 shrink-0 accent-gold"
                 checked={accept[key as keyof typeof accept]}
                 onChange={(e) => setAccept((prev) => ({ ...prev, [key]: e.target.checked }))} />
               <span className="text-mist">{text}</span>

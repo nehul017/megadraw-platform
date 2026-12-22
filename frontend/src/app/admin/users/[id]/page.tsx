@@ -12,7 +12,7 @@ import { formatDateTime, initials } from "@/lib/format";
 import { getAdminUser } from "@/services/admin";
 import { ApiError } from "@/services/api-error";
 
-export const metadata = { title: "Admin · User" };
+export const metadata = { title: "User" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminUserDetail({
@@ -53,15 +53,15 @@ export default async function AdminUserDetail({
       items={adminSidebarFor(actor.role)}
       action={
         <Link href="/admin/users" className="text-sm hover:underline">
-          ← All users
+          All users
         </Link>
       }
       variant="admin"
     >
       <div className="grid gap-5 xl:grid-cols-2">
-        <section className="card-elevated rounded-2xl p-5 [overflow-wrap:anywhere]">
+        <section className="casino-panel rounded-xl p-5 [overflow-wrap:anywhere]">
           <div className="flex flex-wrap items-center gap-4">
-            <div className="font-display flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-2/15 text-lg text-paper">
+            <div className="font-display flex h-14 w-14 items-center justify-center rounded-xl bg-accent-2/15 text-lg text-paper">
               {initials(user.fullName)}
             </div>
             <div>
@@ -90,7 +90,7 @@ export default async function AdminUserDetail({
               )}
             </div>
           </div>
-          <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-xs text-mist">
+          <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-[0.8125rem] text-mist">
             <div>
               <dt>Mobile</dt>
               <dd className="text-paper">{user.mobileNumber}</dd>
@@ -131,44 +131,44 @@ export default async function AdminUserDetail({
             verified={user.emailVerified}
           />
         ) : (
-          <p className="rounded-2xl border border-line bg-surface/50 p-5 text-sm text-mist">
+          <p className="casino-panel rounded-xl p-5 text-sm text-mist">
             This account is read-only for your role. Staff cannot modify themselves or
             super admins.
           </p>
         )}
       </div>
 
-      <section className="card-elevated mt-6 rounded-2xl p-5">
+      <section className="casino-panel mt-6 rounded-xl p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="font-semibold">Audit history</h2>
+          <h2 className="text-lg font-bold">Audit history</h2>
           <Link
             href={`/admin/audit-logs?userId=${user.id}`}
-            className="text-xs hover:underline"
+            className="text-[0.8125rem] hover:underline"
           >
-            All {auditHistory.pagination.total} events →
+            All {auditHistory.pagination.total} events
           </Link>
         </div>
         <AuditEvents entries={auditHistory.items} />
       </section>
 
-      <section id="participation" className="mt-6 card-elevated rounded-2xl p-6">
-        <h3 className="font-display text-base text-paper">
+      <section id="participation" className="mt-6 casino-panel rounded-xl p-5">
+        <h3 className="text-lg font-bold">
           Participation history
         </h3>
         {participations.length === 0 ? (
           <p className="mt-3 text-sm text-mist">{participationPage > 1 ? "No entries on this page." : "No tables joined."}</p>
         ) : (
-          <ul className="mt-3 divide-y divide-white/8">
+          <ul className="mt-3 divide-y divide-line-soft">
             {participations.map((p) => (
               <li key={p.id} className="flex items-center justify-between gap-3 py-3">
                 <div>
                   <Link
                     href={`/admin/tables/${p.tableId}`}
-                    className="text-sm text-paper hover:text-accent"
+                    className="text-sm text-paper hover:text-accent-soft"
                   >
                     {p.tableName}
                   </Link>
-                  <p className="text-xs text-mist">Joined {formatDateTime(p.joinedAt)}</p>
+                  <p className="text-[0.8125rem] text-mist">Joined {formatDateTime(p.joinedAt)}</p>
                 </div>
                 <Badge tone={p.status === "active" ? "emerald" : "slate"}>
                   {p.status}
@@ -182,12 +182,12 @@ export default async function AdminUserDetail({
           filters={{ winsPage: String(winsPage) }} />
       </section>
 
-      <section id="wins" className="mt-6 card-elevated rounded-2xl p-6">
-        <h3 className="font-display text-base text-paper">Winning history</h3>
+      <section id="wins" className="mt-6 casino-panel rounded-xl p-5">
+        <h3 className="text-lg font-bold">Winning history</h3>
         {wins.length === 0 ? (
           <p className="mt-3 text-sm text-mist">{winsPage > 1 ? "No wins on this page." : "No wins."}</p>
         ) : (
-          <ul className="mt-3 divide-y divide-white/8">
+          <ul className="mt-3 divide-y divide-line-soft">
             {wins.map((w) => (
               <li key={w.id} className="flex items-center justify-between gap-3 py-3">
                 <div>
@@ -196,12 +196,12 @@ export default async function AdminUserDetail({
                   </p>
                   <Link
                     href={`/draws/${w.drawId}`}
-                    className="font-mono text-xs text-accent hover:underline"
+                    className="font-mono text-[0.8125rem] text-accent hover:underline"
                   >
                     {w.drawIdentifier}
                   </Link>
                 </div>
-                <p className="text-xs text-mist">{formatDateTime(w.publishedAt)}</p>
+                <p className="text-[0.8125rem] text-mist">{formatDateTime(w.publishedAt)}</p>
               </li>
             ))}
           </ul>

@@ -45,17 +45,17 @@ export function TicketThread({ initial, staff = false, receipt }: {
         <div className="flex flex-wrap items-center gap-3">
           <span className="text-sm font-semibold text-mist">{reference}</span>
           <TicketBadge status={ticket.status} />
-          <Button variant="ghost" size="sm" className="ml-auto" disabled={!!pending} onClick={() => perform("refresh")}>
+          <Button variant="ghost" className="ml-auto" disabled={!!pending} onClick={() => perform("refresh")}>
             <RefreshCw className={`size-4 ${pending === "refresh" ? "animate-spin" : ""}`} aria-hidden />
             Refresh
           </Button>
         </div>
-        <h2 className="font-display text-2xl font-semibold text-paper">{ticket.subject}</h2>
-        <p className="text-sm text-mist">{topics[ticket.topic]} · Updated <TicketTime date={ticket.updatedAt} /></p>
+        <h2 className="type-table-title">{ticket.subject}</h2>
+        <p className="text-sm text-mist">{topics[ticket.topic]}, updated <TicketTime date={ticket.updatedAt} /></p>
         {staff && (
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-line bg-ink-2 p-4">
             <div className="min-w-0 text-sm">
-              <p className="mb-1 text-xs font-medium text-gold">{ticket.source === "guest" ? "Guest · Unverified email" : "Member"}</p>
+              <p className="mb-1 text-xs font-medium text-gold">{ticket.source === "guest" ? "Guest, unverified email" : "Member"}</p>
               <p>{requester?.name ?? "Unavailable account"}</p>
               <p className="text-mist">{requester?.email}</p>
             </div>
@@ -77,16 +77,16 @@ export function TicketThread({ initial, staff = false, receipt }: {
           const Icon = fromStaff ? Headset : UserRound;
           return (
             <li key={`${entry.createdAt}-${index}`} className={fromStaff
-              ? "rounded-xl border border-accent/20 bg-accent/5 p-4"
+              ? "rounded-xl border border-gold/40 bg-[#33260d]/60 p-4"
               : "rounded-xl border border-line bg-ink-2 p-4"}>
               <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                <span className={`flex items-center gap-2 text-sm font-semibold ${fromStaff ? "text-accent" : "text-paper"}`}>
+                <span className={`flex items-center gap-2 text-sm font-semibold ${fromStaff ? "text-gold-bright" : "text-paper"}`}>
                   <Icon className="size-4" aria-hidden />
                   {fromStaff ? "MegaDraw Support" : staff ? requester?.name ?? "Requester" : "You"}
                 </span>
                 <TicketTime date={entry.createdAt} />
               </div>
-              <p className="text-sm leading-6 whitespace-pre-wrap text-paper/90">{entry.message}</p>
+              <p className="text-base leading-7 whitespace-pre-wrap text-paper/90">{entry.message}</p>
             </li>
           );
         })}

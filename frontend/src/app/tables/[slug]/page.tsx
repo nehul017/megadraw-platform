@@ -1,15 +1,20 @@
-import { ArrowLeft, CalendarClock, ShieldCheck, Trophy, Users } from "lucide-react";
+import { ArrowLeft, CalendarClock, ShieldCheck, Trophy, Tv } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { cache } from "react";
+import { cache, type ReactNode } from "react";
+import { DigitalChip } from "@/components/casino/digital-chip";
 import { DemoCreditNotice, JoiningFeeCard, PrizePoolCard, WinnerDistribution } from "@/components/casino/finance-cards";
 import { PlayerAvatar } from "@/components/casino/player-avatar";
+import { RoomImage } from "@/components/casino/table-poster";
+import { StatusBadge } from "@/components/tables/status-badge";
 import { Badge } from "@/components/ui/badge";
+import { ButtonLink } from "@/components/ui/button";
 import { FriendlyDate } from "@/components/ui/friendly-date";
 import { LiveCasinoTable } from "@/features/tables/live-casino-table";
 import { LiveParticipants } from "@/features/tables/live-participants";
 import { ParticipationPanel } from "@/features/tables/participation-flow";
 import { formatDate } from "@/lib/format";
+import { categoryLabels, feeOf, roomOf } from "@/lib/rooms";
 import { ApiError } from "@/services/api-error";
 import { getCurrentUser } from "@/services/auth";
 import { getTable, getTableParticipants } from "@/services/tables";
@@ -41,9 +46,22 @@ function utc(value: string) {
   });
 }
 
-const categoryLabel: Record<string, string> = {
-  classic: "Classic", high_roller: "High roller", vip: "VIP", community: "Community", special: "Special event",
-};
+function Fact({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="min-w-0 px-4 py-3 sm:px-5">
+      <dt className="text-sm text-paper/70">{label}</dt>
+      <dd className="mt-0.5 text-lg leading-tight font-extrabold text-paper sm:text-xl">{children}</dd>
+    </div>
+  );
+}
+
+function When({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-2.5">
+      <dt className="text-mist">{label}</dt><dd className="font-semibold">{children}</dd>
+    </div>
+  );
+}
 
 export default async function TableDetailPage({ params }: Props) {
   const { slug } = await params;
@@ -54,41 +72,31 @@ export default async function TableDetailPage({ params }: Props) {
   const latestPublished = recentDraws[0];
   const settledForLatest = latestPublished ? (allocations ?? []).filter((a) => a.drawId === latestPublished.draw.id) : [];
 
+  const fee = feeOf(table);
+
   return (
-    <main className="velvet-backdrop min-h-screen">
-      <div className="wrap py-8 sm:py-10">
-        <Link href="/tables" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-gold/25 bg-black/30 px-4 text-base font-bold text-gold hover:border-gold">
-          <ArrowLeft size={18} /> Back to tables
-        </Link>
-
-        <header className="mt-5 flex flex-wrap items-end justify-between gap-4">
-          <div className="min-w-0">
-            <div className="flex flex-wrap gap-2">
-              <Badge tone={economy ? "gold" : "emerald"}>{economy ? "Demo credits" : "Free demo"}</Badge>
-              {table.category && <Badge tone="violet">{categoryLabel[table.category] ?? table.category}</Badge>}
-              {table.featured && <Badge tone="gold">Featured</Badge>}
-              {table.isSample && <Badge tone="slate">Sample</Badge>}
-              {isJoined && <Badge tone="emerald">You joined</Badge>}
-            </div>
-            <h1 className="mt-3 type-section wrap-anywhere">{table.name}</h1>
-            <p className="mt-2 max-w-2xl text-lg leading-relaxed text-mist">{table.summary}</p>
+    <main data-room={roomOf(table)} className="wrap pt-4 lg:pt-5">
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_20rem] 2xl:grid-cols-[minmax(0,1fr)_23rem]">
+        <section aria-label="Casino table" className="room-frame rounded-xl border border-gold/30">
+          <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
+            <RoomImage table={table} sizes="50vw" eager className="scale-125 opacity-45 blur-xl" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_45%,transparent,var(--room-deep))]" />
           </div>
-        </header>
-        <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {[
-            { label: "Entry Fee", icon: null, value: economy && Number(economy.joiningFee) ? <>{credits(economy.joiningFee)} <span className="text-base text-mist">credits</span></> : "Free", gold: true },
-            { label: "Players", icon: <Users className="size-4" aria-hidden />, value: <>{participantCount} <span className="text-mist">/ {table.maxParticipants}</span></> },
-            { label: "Winners", icon: <Trophy className="size-4" aria-hidden />, value: table.winnerCount, gold: true },
-            { label: "Draw", icon: <CalendarClock className="size-4" aria-hidden />, value: <FriendlyDate value={table.drawScheduledAt} className="text-lg sm:text-xl" /> },
-          ].map(({ label, icon, value, gold }) => (
-            <div key={label} className="rounded-2xl border-2 border-gold/25 bg-black/35 px-4 py-3">
-              <dt className="flex items-center gap-1.5 text-sm font-bold text-gold">{icon}{label}</dt>
-              <dd className={`font-display mt-1 text-2xl font-semibold tabular-nums ${gold ? "text-gold-bright" : "text-paper"}`}>{value}</dd>
+          <header className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3 p-4 sm:p-5">
+            <div className="min-w-0">
+              <Link href="/tables" className="inline-flex min-h-11 items-center gap-2 font-semibold text-gold-bright hover:text-paper">
+                <ArrowLeft className="size-4.5" aria-hidden /> All tables
+              </Link>
+              <h1 className="type-page wrap-anywhere">{table.name}</h1>
+              <p className="mt-1.5 max-w-2xl text-paper/80">{table.summary}</p>
             </div>
-          ))}
-        </dl>
-
-        <section aria-label="Casino table" className="relative mt-4 -mx-4 sm:mx-0">
+            <div className="flex flex-wrap gap-2">
+              <StatusBadge status={table.status} />
+              {table.category && <Badge tone={table.category === "vip" ? "gold" : "slate"}>{categoryLabels[table.category]}</Badge>}
+              {table.isSample && <Badge tone="slate">Sample</Badge>}
+              {isJoined && <Badge tone="gold">You joined</Badge>}
+            </div>
+          </header>
           <LiveCasinoTable
             table={table}
             participants={participants}
@@ -96,112 +104,105 @@ export default async function TableDetailPage({ params }: Props) {
             yourSeat={membership?.seatNumber ?? null}
             revealed={table.status === "completed" && Boolean(latestPublished)}
           />
+          <dl className="mt-4 grid grid-cols-2 border-t border-gold/25 bg-black/50 sm:grid-cols-4 sm:divide-x sm:divide-gold/15">
+            <Fact label="Entry fee">
+              <span className="flex items-center gap-2 text-gold-bright"><DigitalChip size={26} tone={fee ? "gold" : "emerald"} />{fee ? <span>{credits(fee)} <span className="text-sm font-semibold text-paper/75">credits</span></span> : "Free"}</span>
+            </Fact>
+            <Fact label="Players">{participantCount} of {table.maxParticipants}</Fact>
+            <Fact label="Winners">{table.winnerCount}</Fact>
+            <Fact label="Draw"><FriendlyDate value={table.drawScheduledAt} className="text-base sm:text-lg" /></Fact>
+          </dl>
         </section>
 
-        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(340px,1fr)]">
-          <div className="order-2 min-w-0 space-y-6 lg:order-1">
-            {economy && (
-              <div className="grid gap-4 md:grid-cols-2">
-                <PrizePoolCard economy={economy} stats={economyStats} />
-                <WinnerDistribution economy={economy} pool={economyStats?.estimatedPool}
-                  final={settledForLatest.length ? settledForLatest.map((a) => ({ winnerNumber: a.winnerNumber, tier: a.tier, amount: a.amount })) : undefined} />
-              </div>
-            )}
+        <aside className="space-y-4 lg:sticky lg:top-[calc(var(--topbar)+1.25rem)]">
+          {economy ? (
+            <LiveParticipants table={table} joined={isJoined} signedIn={!!user}
+              note="Demo credits only. No real money, crypto, deposits or withdrawals."
+              action={<ParticipationPanel table={table} economy={economy} membership={membership ?? null} signedIn={!!user} />} />
+          ) : (
+            <LiveParticipants table={table} joined={isJoined} signedIn={!!user} />
+          )}
+          {latestDraw && (
+            <ButtonLink href={`/draws/${latestDraw.id}`} variant="violet" size="lg" className="w-full">
+              <Tv className="size-5" aria-hidden /> Watch the draw
+            </ButtonLink>
+          )}
+        </aside>
+      </div>
 
-            <article className="casino-panel space-y-4 rounded-2xl p-5 sm:p-7">
-              {table.description && <p className="text-sm leading-6 whitespace-pre-line text-mist">{table.description}</p>}
-              <h2 className="text-2xl font-semibold">Table rules</h2>
-              <ul className="list-disc space-y-1.5 pl-5 text-base leading-7 text-mist marker:text-gold">
-                <li>One seat per player.</li>
-                <li>You can join or leave until joining closes.</li>
-                {economy ? <li>Your entry fee and bids are held from your demo credits. They only go into the prize pot after the draw.</li> : <li>This is a free demo table. Prizes have no cash value.</li>}
-                <li>Every seat has the same chance to win.</li>
-              </ul>
-              {table.eligibility && <p className="text-base leading-7 text-mist"><strong className="text-paper">Who can join:</strong> {table.eligibility}</p>}
-              {table.rules && <p className="text-sm leading-6 whitespace-pre-line text-mist">{table.rules}</p>}
-              <h2 className="flex items-center gap-2 border-t pt-5 font-semibold">
-                <CalendarClock size={20} className="text-gold" /> <span className="text-xl">Important times</span> <span className="text-xs text-mist">UTC</span>
-              </h2>
-              <dl className="space-y-2 text-base">
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt className="text-mist">Joining opens</dt>
-                  <dd>{table.registrationOpensAt ? utc(table.registrationOpensAt) : table.status === "upcoming" ? "To be announced" : "On publication"}</dd>
-                </div>
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt className="text-mist">Joining closes</dt>
-                  <dd>{utc(table.registrationClosesAt ?? table.drawScheduledAt)}</dd>
-                </div>
-                {economy?.bidding.enabled && economy.bidding.deadline && (
-                  <div className="flex flex-wrap justify-between gap-2">
-                    <dt className="text-mist">Bidding closes</dt><dd>{utc(economy.bidding.deadline)}</dd>
-                  </div>
-                )}
-                <div className="flex flex-wrap justify-between gap-2">
-                  <dt className="text-mist">Draw time</dt><dd>{utc(table.drawScheduledAt)}</dd>
-                </div>
-                {table.minParticipants ? (
-                  <div className="flex flex-wrap justify-between gap-2">
-                    <dt className="text-mist">Minimum players</dt><dd>{table.minParticipants} (if fewer join, the table is cancelled and you get your credits back)</dd>
-                  </div>
-                ) : null}
-              </dl>
-            </article>
-
-            <section className="casino-panel rounded-2xl p-5" aria-labelledby="seat-list">
-              <h2 id="seat-list" className="text-2xl font-semibold">Players at this table</h2>
-              <p className="mt-1 text-sm text-mist">We only show each player&apos;s seat number and first initial.</p>
-              <ul className="mt-4 flex flex-wrap items-center gap-3 text-sm text-mist">
-                {!participants ? <li>The player list isn&apos;t available right now.</li> : !participants.length ? <li>No one has joined yet. Be the first!</li> : (
-                  <>
-                    {participants.map((p, i) => (
-                      <li key={p.id} title={`Seat ${p.seatNumber ?? i + 1} · joined ${formatDate(p.joinedAt)}`} className="flex flex-col items-center gap-1">
-                        <PlayerAvatar initial={p.displayInitial} color={p.avatarColor} size="sm"
-                          ring={membership?.seatNumber === (p.seatNumber ?? i + 1) ? "accent" : null} />
-                        <span className="text-[10px]">#{p.seatNumber ?? i + 1}</span>
-                      </li>
-                    ))}
-                    {participantCount > participants.length && <li>+{participantCount - participants.length} more</li>}
-                  </>
-                )}
-              </ul>
-            </section>
+      {economy && (
+        <section aria-label="Prizes and fees" className="mt-4 grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <PrizePoolCard economy={economy} stats={economyStats} />
+          <WinnerDistribution economy={economy} pool={economyStats?.estimatedPool}
+            final={settledForLatest.length ? settledForLatest.map((a) => ({ winnerNumber: a.winnerNumber, tier: a.tier, amount: a.amount })) : undefined} />
+          <div className="space-y-4 md:max-xl:col-span-2">
+            <JoiningFeeCard economy={economy} />
+            <DemoCreditNotice />
           </div>
+        </section>
+      )}
 
-          <aside className="order-1 space-y-5 lg:sticky lg:top-24 lg:order-2">
-            {economy ? (
-              <>
-                <LiveParticipants table={table} joined={isJoined} signedIn={!!user}
-                  note="Demo credits only. No real money, crypto, deposits or withdrawals."
-                  action={<ParticipationPanel table={table} economy={economy} membership={membership ?? null} signedIn={!!user} />} />
-                <JoiningFeeCard economy={economy} />
-                <DemoCreditNotice />
-              </>
-            ) : (
-              <LiveParticipants table={table} joined={isJoined} signedIn={!!user} />
-            )}
-            <section className="casino-panel space-y-3 rounded-2xl p-5">
-              <h2 className="flex items-center gap-2 text-xl font-semibold"><Trophy size={20} className="text-gold" /> Draw &amp; results</h2>
-              {latestDraw && (
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+        <article className="casino-panel rounded-xl p-5 sm:p-6">
+          <h2 className="type-section">Table rules</h2>
+          {table.description && <p className="mt-3 max-w-prose leading-7 whitespace-pre-line text-mist">{table.description}</p>}
+          <ul className="mt-3 max-w-prose list-disc space-y-1.5 pl-5 leading-7 marker:text-gold">
+            <li>One seat per player.</li>
+            <li>You can join or leave until joining closes.</li>
+            {economy ? <li>Your entry fee and bids are held from your demo credits. They only go into the prize pot after the draw.</li> : <li>This is a free demo table. Prizes have no cash value.</li>}
+            <li>Every seat has the same chance to win.</li>
+          </ul>
+          {table.eligibility && <p className="mt-3 max-w-prose leading-7 text-mist"><strong className="text-paper">Who can join:</strong> {table.eligibility}</p>}
+          {table.rules && <p className="mt-3 max-w-prose leading-7 whitespace-pre-line text-mist">{table.rules}</p>}
+          <h2 className="mt-6 flex items-center gap-2 border-t pt-5 type-section">
+            <CalendarClock className="size-5 text-gold" aria-hidden /> Important times <span className="text-sm font-semibold text-mist">UTC</span>
+          </h2>
+          <dl className="mt-2 divide-y">
+            <When label="Joining opens">{table.registrationOpensAt ? utc(table.registrationOpensAt) : table.status === "upcoming" ? "To be announced" : "On publication"}</When>
+            <When label="Joining closes">{utc(table.registrationClosesAt ?? table.drawScheduledAt)}</When>
+            {economy?.bidding.enabled && economy.bidding.deadline && <When label="Bidding closes">{utc(economy.bidding.deadline)}</When>}
+            <When label="Draw time">{utc(table.drawScheduledAt)}</When>
+            {table.minParticipants ? <When label="Minimum players">{table.minParticipants} (if fewer join, the table is cancelled and you get your credits back)</When> : null}
+          </dl>
+        </article>
+
+        <div className="space-y-4">
+          <section className="casino-panel rounded-xl p-5 sm:p-6" aria-labelledby="seat-list">
+            <h2 id="seat-list" className="type-section">Players at this table</h2>
+            <p className="mt-1.5 text-mist">Only a seat number and first initial are shown.</p>
+            <ul className="mt-4 flex flex-wrap items-center gap-3 text-mist">
+              {!participants ? <li>The player list isn&apos;t available right now.</li> : !participants.length ? <li>No one has joined yet. Be the first!</li> : (
                 <>
-                  <Link href={`/draws/${latestDraw.id}`} className="flex min-h-11 items-center justify-center rounded-2xl border-2 border-accent/40 bg-accent/10 px-4 text-base font-bold text-accent hover:border-accent">
-                    Follow the draw →
-                  </Link>
-                  <details className="group rounded-xl border border-line-soft p-3 text-sm">
-                    <summary className="flex cursor-pointer items-center gap-2 font-semibold text-mist"><ShieldCheck size={16} className="text-accent" /> Fairness check (advanced)</summary>
-                    <p className="mt-2 text-xs text-mist">Draw {latestDraw.identifier}. This code is locked in before the draw so the result can be checked afterwards.</p>
-                    <code className="mt-2 block rounded-xl bg-ink-2 p-3 text-xs leading-5 break-all">{latestDraw.seedCommitment}</code>
-                  </details>
+                  {participants.map((p, i) => (
+                    <li key={p.id} title={`Seat ${p.seatNumber ?? i + 1}, joined ${formatDate(p.joinedAt)}`} className="flex flex-col items-center gap-1">
+                      <PlayerAvatar initial={p.displayInitial} color={p.avatarColor} size="sm"
+                        ring={membership?.seatNumber === (p.seatNumber ?? i + 1) ? "accent" : null} />
+                      <span className="text-xs">#{p.seatNumber ?? i + 1}</span>
+                    </li>
+                  ))}
+                  {participantCount > participants.length && <li>+{participantCount - participants.length} more</li>}
                 </>
               )}
-              {recentDraws.map(({ draw, winners }) => (
-                <div key={draw.id} className="border-t pt-3 text-base">
-                  <Link href={`/draws/${draw.id}`} className="flex items-center gap-1.5 font-bold text-gold hover:underline"><Trophy className="size-4" />See the winners →</Link>
-                  <p className="mt-1 text-sm text-mist">{winners.length} {winners.length === 1 ? "winner" : "winners"} · {draw.publishedAt && utc(draw.publishedAt)} UTC</p>
-                </div>
-              ))}
-              {!latestDraw && !recentDraws.length && <p className="text-base text-mist">No results yet. Check back after the draw.</p>}
-            </section>
-          </aside>
+            </ul>
+          </section>
+
+          <section className="casino-panel rounded-xl p-5 sm:p-6">
+            <h2 className="flex items-center gap-2 type-section"><Trophy className="size-5 text-gold" aria-hidden /> Draw and results</h2>
+            {recentDraws.map(({ draw, winners }) => (
+              <div key={draw.id} className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
+                <p className="text-mist">{winners.length} {winners.length === 1 ? "winner" : "winners"}, {draw.publishedAt && utc(draw.publishedAt)} UTC</p>
+                <Link href={`/draws/${draw.id}`} className="font-bold text-gold-bright hover:underline">See the winners</Link>
+              </div>
+            ))}
+            {!recentDraws.length && <p className="mt-3 text-mist">No results yet. Winners appear here after the draw.</p>}
+            {latestDraw && (
+              <details className="mt-4 rounded-lg border bg-black/25 px-4">
+                <summary className="flex min-h-12 items-center gap-2 font-semibold"><ShieldCheck className="size-5 text-accent" aria-hidden /> How this draw is kept fair</summary>
+                <p className="mt-1 text-mist">Draw {latestDraw.identifier}. This code is locked in before the draw so anyone can check the result afterwards.</p>
+                <code className="my-3 block rounded-lg bg-ink-2 p-3 text-xs leading-5 break-all">{latestDraw.seedCommitment}</code>
+              </details>
+            )}
+          </section>
         </div>
       </div>
     </main>

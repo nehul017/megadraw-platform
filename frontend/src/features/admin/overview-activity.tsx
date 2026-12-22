@@ -1,6 +1,5 @@
-import { CalendarClock, Server } from "lucide-react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
+import { DeskPanel } from "@/components/desk/board";
 import { formatDateTime } from "@/lib/format";
 import type { AdminDashboardData } from "@/types/admin";
 
@@ -37,29 +36,25 @@ export function SystemHealth({ health }: { health: AdminDashboardData["health"] 
     {
       label: "API uptime",
       value: uptimeLabel(health.uptimeSeconds),
-      dot: "bg-accent",
+      dot: "bg-[#4bcf96]",
     },
     {
       label: "MongoDB",
       value: health.databaseConnected ? "Connected" : "Offline",
-      dot: health.databaseConnected ? "bg-accent" : "bg-rose",
+      dot: health.databaseConnected ? "bg-[#4bcf96]" : "bg-rose",
     },
     {
       label: "Maintenance mode",
       value: health.maintenanceMode ? "On" : "Off",
-      dot: health.maintenanceMode ? "bg-gold" : "bg-accent",
+      dot: health.maintenanceMode ? "bg-gold" : "bg-[#4bcf96]",
     },
   ];
 
   return (
-    <section className="rounded-2xl border border-white/8 bg-[#111A2A] p-4 sm:p-5">
-      <h2 className="flex items-center gap-2 font-display text-base font-semibold text-paper">
-        <Server className="size-4 text-accent" aria-hidden />
-        System health
-      </h2>
-      <ul className="mt-3 divide-y divide-white/8">
+    <DeskPanel title="System health">
+      <ul className="divide-y divide-line-soft">
         {rows.map((row) => (
-          <li key={row.label} className="flex items-center justify-between gap-3 py-2.5 text-sm">
+          <li key={row.label} className="flex items-center justify-between gap-3 py-2.5">
             <span className="flex items-center gap-2 text-mist">
               <span className={`size-2 shrink-0 rounded-full ${row.dot}`} aria-hidden />
               {row.label}
@@ -68,52 +63,33 @@ export function SystemHealth({ health }: { health: AdminDashboardData["health"] 
           </li>
         ))}
       </ul>
-      <p className="mt-3 text-xs text-mist">
+      <p className="mt-3 text-[0.8125rem] text-mist">
         Last health check {formatDateTime(health.checkedAt)}
       </p>
-    </section>
+    </DeskPanel>
   );
 }
 
-export function UpcomingDraws({
-  draws,
-}: {
-  draws: AdminDashboardData["upcomingDraws"];
-}) {
+export function UpcomingDraws({ draws }: { draws: AdminDashboardData["upcomingDraws"] }) {
   return (
-    <section className="card-elevated rounded-2xl p-4 sm:p-5">
-      <h2 className="flex items-center gap-2 font-display text-base font-semibold text-paper">
-        <CalendarClock className="size-4 text-gold" aria-hidden />
-        Upcoming draws
-      </h2>
-      {draws.length === 0 ? (
-        <p className="mt-3 text-sm text-mist">No scheduled draws.</p>
-      ) : (
-        <ul className="mt-2 divide-y divide-white/8">
+    <DeskPanel title="Next draws" href="/admin/draws" linkLabel="All draws">
+      {draws.length === 0 ? <p className="text-mist">No scheduled draws.</p> : (
+        <ol className="grid gap-2">
           {draws.map((draw) => {
             const when = scheduleParts(draw.scheduledAt);
             return (
-              <li key={draw.id} className="py-2.5">
-                <div className="flex items-start justify-between gap-3">
-                  <p className="min-w-0 truncate text-sm font-medium text-paper">{draw.identifier}</p>
-                  <Badge tone="gold">Scheduled</Badge>
-                </div>
-                <div className="mt-1 flex items-center justify-between gap-3">
-                  <time dateTime={draw.scheduledAt} className="text-xs text-mist">
-                    {when.date} · {when.time}
-                  </time>
-                  <Link
-                    href={`/admin/draws/${draw.id}`}
-                    className="shrink-0 text-xs font-medium text-accent hover:underline"
-                  >
-                    View details
-                  </Link>
-                </div>
+              <li key={draw.id} className="ticket relative grid grid-cols-[6.5rem_minmax(0,1fr)] items-center rounded-lg transition hover:brightness-125">
+                <time dateTime={draw.scheduledAt} className="px-3 py-3">
+                  <span className="block text-lg leading-tight font-extrabold text-gold-bright">{when.time.replace(" UTC", "")}</span>
+                  <span className="text-[0.8125rem] text-mist">{when.date}</span>
+                </time>
+                <Link href={`/admin/draws/${draw.id}`} className="truncate px-4 font-semibold after:absolute after:inset-0">{draw.identifier}</Link>
               </li>
             );
           })}
-        </ul>
+        </ol>
       )}
-    </section>
+      <p className="mt-3 text-sm text-mist">Times are in UTC.</p>
+    </DeskPanel>
   );
 }

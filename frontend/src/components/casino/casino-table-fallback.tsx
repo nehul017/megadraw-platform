@@ -4,7 +4,7 @@ import { CasinoPlayerSeat } from "./casino-player-seat";
 import { seatPoint, tableGeometry, type SeatView } from "./seats";
 import { TableCenterPlaque, type CasinoTableInfo } from "./table-center-plaque";
 
-const ballColors = ["#18d69a", "#d9b46a", "#8555ef", "#27d8dc", "#f87171"];
+const ballColors = ["#4bcf96", "#e9bf69", "#a283ff", "#7fb0f5", "#f4827a"];
 
 // Pure CSS rendering of the casino table. Used before WebGL loads, when WebGL is
 // unavailable, and inside compact previews. Mirrors the 3D layout.
@@ -36,7 +36,7 @@ export function CasinoTableFallback({
       >
         <div className="gold-rail absolute inset-0" style={{ borderRadius: radius }} />
         {shape === "vip" && (
-          <div className="absolute -inset-[3%] -z-10 opacity-60 edge-glow" style={{ borderRadius: radius, boxShadow: "0 0 50px rgb(133 85 239 / 45%)" }} />
+          <div className="absolute -inset-[3%] -z-10 opacity-60 edge-glow" style={{ borderRadius: radius, boxShadow: "0 0 50px rgb(138 99 242 / 45%)" }} />
         )}
         <div className="wood-rim absolute inset-[2.2%]" style={{ borderRadius: radius }} />
         <div
@@ -58,7 +58,7 @@ export function CasinoTableFallback({
           </div>
         </div>
         {showPlaque && (
-          <div className="absolute inset-0 grid place-items-center pt-[8%]">
+          <div className="absolute inset-0 grid place-items-end justify-center pb-[13%]">
             <TableCenterPlaque info={info} compact={compact} />
           </div>
         )}

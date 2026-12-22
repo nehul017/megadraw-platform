@@ -1,62 +1,47 @@
-import { ArrowLeft, ShieldCheck } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
-import { LotteryHero } from "@/components/hero/lottery-hero";
 
-export function AuthShell({
-  title,
-  subtitle,
-  children,
-  scene = false,
-}: {
+/** The front door: the casino floor on one side, the form on the other. */
+export function AuthShell({ title, subtitle, children }: {
   title: string;
   subtitle: string;
   children: React.ReactNode;
-  scene?: boolean;
 }) {
   return (
-    <main className="mx-auto flex min-h-svh w-full max-w-[1160px] flex-col gap-6 px-4 py-5 sm:px-8 sm:py-7">
-      <header className="flex items-center justify-between gap-3">
-        <Logo />
-        <Link href="/" className="flex items-center gap-2 text-sm text-mist hover:text-paper">
-          <ArrowLeft size={16} aria-hidden="true" /> Back home
-        </Link>
-      </header>
-      <div className="my-auto grid w-full overflow-hidden rounded-3xl border border-line bg-ink-2 shadow-2xl max-lg:mx-auto max-lg:max-w-xl lg:grid-cols-[0.96fr_1.04fr]">
-        <aside className={`relative isolate flex-col items-center justify-center overflow-hidden border-line bg-gradient-to-b from-accent/10 via-ink-2 to-ink ${scene ? "flex border-b py-4 lg:border-r lg:border-b-0 lg:py-9" : "hidden border-r py-9 lg:flex"}`}>
-          <div className="surface-grid absolute inset-0 -z-10" />
-          <div className="absolute top-1/4 -z-10 h-64 w-64 rounded-full bg-accent/15 blur-3xl" />
-          {scene ? (
-            <div className="relative h-[230px] w-full sm:h-[280px] lg:h-[420px]">
-              <LotteryHero />
-            </div>
-          ) : (
-            <Image src="/art/orbit.svg" alt="" width={740} height={540} unoptimized className="w-full max-w-[470px]" />
-          )}
-          <div className="hidden px-10 text-center lg:block">
-            <p className="font-display text-[2.1rem] leading-tight font-bold">
-              Follow the draw.<br /><span className="text-accent">Verify the result.</span>
-            </p>
-            <p className="mx-auto mt-3 max-w-xs text-sm leading-relaxed text-mist">
-              Join free tables, track live countdowns and check every published result.
-            </p>
-          </div>
-        </aside>
-        <section className="my-auto w-full px-5 py-7 sm:px-10 sm:py-9 lg:px-12">
-          <h1 className="font-display text-3xl font-bold">{title}</h1>
-          <p className="mt-1.5 text-sm leading-relaxed text-mist">{subtitle}</p>
-          <div className="mt-5">{children}</div>
-        </section>
-      </div>
-      <footer className="flex flex-wrap items-center justify-between gap-3 text-xs text-mist">
-        <span className="flex items-center gap-2"><ShieldCheck size={16} className="text-accent" /> Free demo · No real money</span>
-        <div className="flex gap-4">
-          <Link href="/privacy" className="hover:text-paper">Privacy</Link>
-          <Link href="/terms" className="hover:text-paper">Terms</Link>
-          <Link href="/help" className="hover:text-paper">Help</Link>
+    <main className="grid min-h-svh bg-ink lg:grid-cols-[minmax(0,1.2fr)_minmax(30rem,1fr)]">
+      <aside className="lg:sticky lg:top-0 lg:h-svh">
+        <div className="relative isolate h-40 overflow-hidden sm:h-56 lg:h-full">
+        <Image src="/art/rooms/lobby.webp" alt="" fill sizes="(min-width: 1024px) 55vw, 100vw" loading="eager" className="slow-push -z-10 object-cover" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,transparent_60%,var(--color-ink)),linear-gradient(0deg,rgb(3_5_4/80%),transparent_55%)] max-lg:bg-[linear-gradient(0deg,var(--color-ink),transparent_70%)]" />
+        <div className="absolute inset-x-0 bottom-0 hidden p-10 lg:block">
+          <p className="type-marquee max-w-lg">Your seat is waiting</p>
+          <p className="mt-3 max-w-md text-lg text-paper/85">You play with demo credits. No real money, no crypto.</p>
         </div>
-      </footer>
+        </div>
+      </aside>
+      <div className="flex flex-col px-4 pb-6 sm:px-8 lg:px-12">
+        <header className="flex min-h-18 items-center justify-between gap-3">
+          <Logo />
+          <Link href="/" className="flex min-h-11 items-center gap-2 font-semibold text-mist hover:text-paper">
+            <ArrowLeft className="size-4.5" aria-hidden /> Lobby
+          </Link>
+        </header>
+        <section className="my-auto w-full max-w-xl py-6 lg:mx-auto">
+          <h1 className="type-page">{title}</h1>
+          <p className="mt-2 text-lg text-mist">{subtitle}</p>
+          <div className="mt-6">{children}</div>
+        </section>
+        <footer className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 text-[0.9375rem] text-mist">
+          <span>Demo credits only. No real money.</span>
+          <nav aria-label="Policies" className="flex gap-1">
+            {[["Privacy", "/privacy"], ["Terms", "/terms"], ["Help", "/help"]].map(([label, href]) => (
+              <Link key={href} href={href} className="flex min-h-11 items-center px-2 hover:text-paper">{label}</Link>
+            ))}
+          </nav>
+        </footer>
+      </div>
     </main>
   );
 }

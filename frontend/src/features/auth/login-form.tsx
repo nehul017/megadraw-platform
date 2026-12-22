@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, TextInput } from "@/components/ui/field";
 import { FormStatus } from "@/features/auth/form-status";
@@ -68,25 +67,25 @@ export function LoginForm() {
         label="Password"
         autoComplete="current-password"
       />
-      <div className="flex items-center justify-between gap-3 text-sm">
+      <div className="flex items-center justify-between gap-3">
         <label className="flex items-center gap-2 text-mist">
           <input
             type="checkbox"
             name="rememberMe"
-            className="h-4 w-4 rounded border-white/20 bg-ink accent-accent"
+            className="size-5 accent-gold"
           />
           Remember me
         </label>
-        <Link href="/forgot-password" className="text-accent hover:underline">
+        <Link href="/forgot-password" className="font-bold text-gold-bright hover:underline">
           Forgot password?
         </Link>
       </div>
-      <Button type="submit" className="w-full" disabled={pending}>
-        {pending ? "Signing in…" : "Sign in"} <ArrowRight size={17} aria-hidden="true" />
+      <Button type="submit" size="xl" className="w-full" disabled={pending}>
+        {pending ? "Signing in…" : "Sign in"} 
       </Button>
-      <p className="text-center text-sm text-mist">
+      <p className="text-center text-[0.9375rem] text-mist">
         New to MegaDraw?{" "}
-        <Link href="/signup" className="text-accent hover:underline">
+        <Link href="/signup" className="font-bold text-gold-bright hover:underline">
           Create an account
         </Link>
       </p>

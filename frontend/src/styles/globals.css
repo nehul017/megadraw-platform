@@ -1,535 +1,304 @@
 @import "tailwindcss";
 
+/*
+  MegaDraw "House" design system.
+  Customer side: green-black floor, brass, felt, and one coloured light per room.
+  Admin side: the same tokens re-lit as an aubergine pit desk (see [data-admin]).
+*/
+
 @theme {
-  --font-sans: "Nunito Variable", "Geist Variable", "Segoe UI", sans-serif;
-  --font-display: "Fredoka Variable", "Nunito Variable", sans-serif;
-  --font-pro: "Geist Variable", "Inter", "Segoe UI", sans-serif;
-  --color-cyan: #27d8dc;
-  --color-sky: #4aa8ff;
+  --font-sans: "Hanken Grotesk Variable", "Segoe UI", sans-serif;
+  --font-display: "Hanken Grotesk Variable", "Segoe UI", sans-serif;
+  --font-marquee: "Limelight", "Hanken Grotesk Variable", serif;
 
-  /* Primary surfaces: dark casino floor with an emerald tint */
-  --color-ink: #050c0a;
-  --color-ink-2: #08140f;
-  --color-surface: #0e1d17;
-  --color-surface-2: #153026;
-  --color-line: #24473a;
-  --color-line-soft: rgb(46 92 74 / 45%);
+  --color-ink: #060a08;
+  --color-ink-2: #0a110d;
+  --color-surface: #0f1914;
+  --color-surface-2: #17251e;
+  --color-line: #2c3c33;
+  --color-line-soft: rgb(212 169 85 / 14%);
 
-  /* Casino table identity */
-  --color-felt: #087c54;
-  --color-felt-deep: #04412d;
-  --color-wood: #2a1810;
+  --color-felt: #0b6b46;
+  --color-felt-deep: #052a1b;
+  --color-wood: #24140c;
 
-  /* Accents */
-  --color-accent: #18d69a;
-  --color-accent-soft: #35e5ad;
-  --color-accent-2: #8555ef;
-  --color-gold: #d9b46a;
-  --color-gold-bright: #f0d48f;
-  --color-rose: #f87171;
+  --color-accent: #4bcf96;
+  --color-accent-soft: #7ae3b6;
+  --color-accent-2: #8a63f2;
+  --color-gold: #d4a955;
+  --color-gold-bright: #f5d998;
+  --color-gold-deep: #7d5a1f;
+  --color-rose: #f4827a;
+  --color-cyan: #6fc6d6;
+  --color-sky: #6da8f0;
 
-  /* Text */
-  --color-paper: #fbf8ef;
-  --color-mist: #b3c4bb;
-  --color-muted: #94aa9f;
+  --color-paper: #f7f0e0;
+  --color-mist: #b9bfae;
+  --color-muted: #949c8b;
+
+  /* Machined edges instead of soft bubbles. */
+  --radius-lg: 0.4rem;
+  --radius-xl: 0.5rem;
+  --radius-2xl: 0.7rem;
+  --radius-3xl: 0.9rem;
+
+  --shadow-lift: 0 18px 50px rgb(0 0 0 / 50%);
+  --ease-house: cubic-bezier(.2, .9, .25, 1);
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
+:root {
+  --rail: 5.75rem;
+  --topbar: 4.25rem;
+  --dock: 4.75rem;
+  --room: #d4a955;
+  --room-felt: #0b6b46;
+  --room-deep: #04150d;
+  interpolate-size: allow-keywords;
+}
+@media (min-width: 1280px) { :root { --rail: 14.5rem; } }
+
+/* One coloured light per table theme. */
+[data-room="emerald"] { --room: #4bcf96; --room-felt: #0b6b46; --room-deep: #04180f; }
+[data-room="crimson"] { --room: #f0705f; --room-felt: #7d1a2b; --room-deep: #1b0509; }
+[data-room="gold"] { --room: #e9bf69; --room-felt: #123b2c; --room-deep: #120e05; }
+[data-room="midnight"] { --room: #7fb0f5; --room-felt: #173a78; --room-deep: #050c1c; }
+[data-room="royal"] { --room: #ad8bff; --room-felt: #4a2a8c; --room-deep: #10071f; }
+
+/* Layered so utilities can still override these defaults. */
+@layer base {
+  html { scroll-behavior: smooth; color-scheme: dark; scroll-padding-top: 6rem; }
+
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-synthesis: none;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(h1, h2, h3) { letter-spacing: -0.015em; text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-gold-bright); outline-offset: 3px; }
+  button:enabled, summary, select { cursor: pointer; }
+  main, section, article, form, fieldset { min-width: 0; }
+  * { border-color: var(--color-line-soft); }
+  ::selection { background: rgb(212 169 85 / 38%); color: #fff8e6; }
 }
 
-body {
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgb(212 169 85 / 26%); border-radius: 999px; border: 3px solid transparent; background-clip: padding-box; }
+
+/* --- Pit desk (admin) --- */
+
+[data-admin] {
+  --color-ink: #0c0a11;
+  --color-ink-2: #110e18;
+  --color-surface: #171321;
+  --color-surface-2: #211b2f;
+  --color-line: #352d47;
+  --color-line-soft: rgb(173 139 255 / 14%);
+  --color-mist: #b4adc2;
+  --color-muted: #8f88a0;
+  --color-paper: #f4f0fa;
+  --color-accent: #b79cff;
+  --color-accent-soft: #cdbaff;
+  --color-felt: #3a2a63;
+  --color-felt-deep: #17102a;
   background: var(--color-ink);
   color: var(--color-paper);
-  font-variant-numeric: tabular-nums;
-  -webkit-font-smoothing: antialiased;
 }
 
-:where(h1, h2, h3) { font-family: var(--font-display); letter-spacing: -0.01em; }
+/* Ledger tables at the desk. */
+.desk-table table { width: 100%; font-size: .9375rem; border-collapse: collapse; }
+.desk-table thead { background: rgb(0 0 0 / 28%); }
+.desk-table th { padding: .7rem 1rem; text-align: left; font-size: .8125rem; font-weight: 650; color: var(--color-mist); white-space: nowrap; }
+.desk-table td { padding: .75rem 1rem; }
+.desk-table tbody tr { transition: background 160ms; }
+.desk-table tbody tr:hover { background: rgb(173 139 255 / 6%); }
+.desk-table :is(th, td).text-right { text-align: right; }
 
-/* The admin console keeps a neutral, professional type system. */
-[data-admin] { font-family: var(--font-pro); }
-[data-admin] :where(h1, h2, h3), [data-admin] .font-display { font-family: var(--font-pro); letter-spacing: -0.03em; }
+/* --- Layout --- */
 
-:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 4px; }
-button:enabled, summary, select { cursor: pointer; }
-main, section, article, form, fieldset { min-width: 0; }
-.wrap { width: 100%; padding-inline: clamp(1rem, 3vw, 3rem); }
-.eyebrow { font-size: .73rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); }
-.section-title { font-size: clamp(1.55rem, 2.35vw, 2rem); font-weight: 680; line-height: 1.16; letter-spacing: -.042em; }
+.wrap, .home-wrap { width: 100%; max-width: 1640px; margin-inline: auto; padding-inline: clamp(1rem, 2.4vw, 2.25rem); }
 
-::selection {
-  background: rgb(24 214 154 / 32%);
-  color: #ecfdf5;
+/* --- Type --- */
+
+.font-display { font-family: var(--font-display); font-weight: 750; letter-spacing: -0.025em; }
+.font-marquee { font-family: var(--font-marquee); font-weight: 400; letter-spacing: 0; }
+.type-marquee { font-family: var(--font-marquee); font-weight: 400; font-size: clamp(2.35rem, 5.4vw, 5.25rem); line-height: .98; letter-spacing: 0; text-wrap: balance; }
+.type-page { font-family: var(--font-marquee); font-weight: 400; font-size: clamp(1.9rem, 3.3vw, 3rem); line-height: 1.04; letter-spacing: 0; }
+.type-section, .section-title { font-size: clamp(1.3rem, 1.9vw, 1.65rem); font-weight: 750; line-height: 1.15; letter-spacing: -.025em; }
+.type-table-title { font-family: var(--font-marquee); font-weight: 400; font-size: clamp(1.45rem, 2vw, 1.9rem); line-height: 1.05; letter-spacing: 0; }
+.type-stat { font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1; font-weight: 780; letter-spacing: -0.035em; }
+.type-money { font-weight: 750; letter-spacing: -0.02em; }
+.type-label { font-size: 0.8125rem; line-height: 1.3; font-weight: 650; letter-spacing: 0; }
+.type-meta { font-size: 0.8125rem; line-height: 1.4; color: var(--color-mist); }
+.eyebrow { font-size: .875rem; font-weight: 650; color: var(--color-gold); }
+
+/* --- Materials --- */
+
+.brass {
+  background: linear-gradient(180deg, #fbe6ae 0%, #e0b65f 34%, #b98a37 62%, #e6c274 100%);
+  color: #241503;
 }
+.brass-text { color: var(--color-gold-bright); }
+.gold-text { color: var(--color-gold-bright); }
+.gold-hairline { height: 1px; background: linear-gradient(90deg, transparent, rgb(212 169 85 / 60%), transparent); }
 
-* {
-  border-color: var(--color-line-soft);
+/* Panel: lacquer with a lit top edge. */
+.casino-panel, .card-elevated, .premium-card, .glass-panel {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-2) 70%, transparent), transparent 9rem), var(--color-surface);
+  border: 1px solid var(--color-line-soft);
+  box-shadow: inset 0 1px 0 rgb(255 238 200 / 7%), 0 14px 40px rgb(0 0 0 / 28%);
 }
-
-.font-display {
-  font-family: var(--font-display);
-  letter-spacing: -0.01em;
-}
-
-/* --- Surfaces & decorative patterns --- */
-
-.surface-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 3%) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 3%) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
-}
-
-.noise-grid {
-  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 5%) 1px, transparent 0);
-  background-size: 22px 22px;
-}
-
-.hero-glow {
-  background:
-    radial-gradient(ellipse 80% 55% at 50% -10%, rgb(24 214 154 / 20%), transparent 55%),
-    radial-gradient(ellipse 50% 50% at 92% 15%, rgb(139 92 246 / 22%), transparent 55%),
-    radial-gradient(ellipse 45% 45% at 5% 40%, rgb(245 199 106 / 12%), transparent 55%);
-}
-
-.aurora {
-  background:
-    conic-gradient(
-      from 180deg at 50% 50%,
-      rgba(24, 214, 154, 0) 0deg,
-      rgba(24, 214, 154, 0.25) 90deg,
-      rgba(139, 92, 246, 0.25) 180deg,
-      rgba(245, 199, 106, 0.2) 270deg,
-      rgba(24, 214, 154, 0) 360deg
-    );
-  filter: blur(80px);
-  opacity: 0.55;
-}
-
-.glass-panel {
-  background: linear-gradient(180deg, rgba(19, 41, 31, 0.72), rgba(9, 22, 17, 0.8));
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  box-shadow:
-    0 24px 80px rgb(0 0 0 / 45%),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(22px) saturate(140%);
-}
-
-.card-elevated {
-  background: linear-gradient(180deg, #13291f 0%, #0c1c16 100%);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.04) inset,
-    0 20px 60px rgba(0, 0, 0, 0.35);
-}
-
-.card-glow {
-  position: relative;
-}
-
-.card-glow::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  background: linear-gradient(
-    135deg,
-    rgba(24, 214, 154, 0.35),
-    rgba(139, 92, 246, 0.25) 45%,
-    transparent 70%
-  );
-  border-radius: inherit;
-  padding: 1px;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 320ms ease;
-}
-
-.card-glow:hover::before,
-.card-glow[data-active="true"]::before {
-  opacity: 1;
-}
-
-.ring-emerald {
-  box-shadow:
-    0 0 0 1px rgba(24, 214, 154, 0.25),
-    0 8px 32px rgba(24, 214, 154, 0.08);
-}
-
-.ring-violet {
-  box-shadow:
-    0 0 0 1px rgba(139, 92, 246, 0.25),
-    0 8px 32px rgba(139, 92, 246, 0.08);
-}
-
-.ring-gold {
-  box-shadow:
-    0 0 0 1px rgba(245, 199, 106, 0.25),
-    0 8px 32px rgba(245, 199, 106, 0.08);
-}
-
-/* Animated utilities */
-
-.pulse-dot {
-  position: relative;
-  display: inline-flex;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--color-accent);
-}
-
-.pulse-dot::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: inherit;
-  background: inherit;
-  opacity: 0.35;
-  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes pulse-ring {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.6;
-  }
-  80%,
-  100% {
-    transform: scale(1.8);
-    opacity: 0;
-  }
-}
-
-@keyframes hero-drift {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-1.5%, 2%, 0) scale(1.06);
-  }
-}
-
-.hero-drift {
-  animation: hero-drift 16s ease-in-out infinite;
-}
-
-@keyframes float-slow {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-6px) rotate(0.5deg);
-  }
-}
-
-.float-slow {
-  animation: float-slow 8s ease-in-out infinite;
-}
-
-@keyframes spin-slow {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.spin-slow {
-  animation: spin-slow 40s linear infinite;
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
-}
-
-.shimmer {
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.02) 0%,
-    rgba(255, 255, 255, 0.08) 50%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  background-size: 200% 100%;
-  animation: shimmer 2s linear infinite;
-}
-
-/* Gradient text */
-
-.gradient-text {
-  background: linear-gradient(135deg, #18d69a 0%, #8b5cf6 55%, #f5c76a 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.gradient-text-mint {
-  background: linear-gradient(135deg, #18d69a 0%, #5eead4 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-/* Scrollbar */
-
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(37, 50, 71, 0.6);
-  border-radius: 999px;
-  border: 2px solid transparent;
-  background-clip: padding-box;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(37, 50, 71, 0.9);
-  background-clip: padding-box;
-}
-
-/* --- Type scale --- */
-
-.type-hero { font-size: clamp(2.6rem, 5.4vw, 5.6rem); line-height: 1.02; font-weight: 760; letter-spacing: -0.058em; }
-.type-page { font-size: clamp(1.9rem, 3.2vw, 2.75rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.045em; }
-.type-table-title { font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.15; font-weight: 680; letter-spacing: -0.03em; }
-.type-stat { font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1; font-weight: 720; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.type-money { font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums slashed-zero; }
-.type-label { font-size: 0.78rem; line-height: 1.2; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
-.type-button { font-size: 0.875rem; font-weight: 650; letter-spacing: -0.01em; }
-.type-meta { font-size: 0.75rem; line-height: 1.35; color: var(--color-mist); }
-
-/* --- Casino materials --- */
 
 .felt {
   background:
-    radial-gradient(ellipse 70% 60% at 50% 42%, rgb(255 255 255 / 9%), transparent 70%),
-    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 22%) 1px, transparent 0) 0 0 / 3px 3px,
-    radial-gradient(ellipse at center, var(--color-felt) 0%, #066443 58%, var(--color-felt-deep) 100%);
+    radial-gradient(ellipse 60% 55% at 50% 40%, rgb(255 244 214 / 13%), transparent 72%),
+    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 24%) 1px, transparent 0) 0 0 / 3px 3px,
+    radial-gradient(ellipse at center, var(--color-felt) 0%, color-mix(in srgb, var(--color-felt) 70%, var(--color-felt-deep)) 55%, var(--color-felt-deep) 100%);
   box-shadow: inset 0 0 60px rgb(0 0 0 / 55%), inset 0 0 0 2px rgb(0 0 0 / 35%);
 }
-
+.felt[data-theme="emerald"] { --color-felt: #0b6b46; --color-felt-deep: #052a1b; }
 .felt[data-theme="royal"] { --color-felt: #4a2a8c; --color-felt-deep: #1d0f3d; }
-.felt[data-theme="midnight"] { --color-felt: #12406b; --color-felt-deep: #071a2e; }
-.felt[data-theme="gold"] { --color-felt: #0b6b4c; --color-felt-deep: #033324; }
+.felt[data-theme="midnight"] { --color-felt: #173a78; --color-felt-deep: #081531; }
+.felt[data-theme="gold"] { --color-felt: #123b2c; --color-felt-deep: #071a13; }
 .felt[data-theme="crimson"] { --color-felt: #7d1a2b; --color-felt-deep: #350810; }
 
-.gold-rail {
-  background: linear-gradient(145deg, #f6e2a8 0%, #d9b46a 22%, #8a6a2c 48%, #e9cc85 70%, #7a5a22 100%);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 45%), 0 18px 60px rgb(0 0 0 / 55%), 0 0 40px rgb(217 180 106 / 16%);
+.room-felt {
+  background:
+    radial-gradient(ellipse 70% 90% at 50% 0%, rgb(255 244 214 / 11%), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 22%) 1px, transparent 0) 0 0 / 3px 3px,
+    linear-gradient(180deg, var(--room-felt), color-mix(in srgb, var(--room-felt) 45%, #000));
 }
 
+.gold-rail {
+  background: linear-gradient(145deg, #f9e6b2 0%, #d4a955 22%, #7d5a1f 48%, #ecca7f 70%, #6f4f1b 100%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 45%), 0 18px 60px rgb(0 0 0 / 55%);
+}
 .wood-rim {
   background: linear-gradient(160deg, #4a2c1a, #1f120a 55%, #3a2314);
   box-shadow: inset 0 2px 0 rgb(255 255 255 / 8%), inset 0 -6px 18px rgb(0 0 0 / 60%);
 }
 
-.casino-panel {
-  background: linear-gradient(180deg, rgb(20 44 35 / 92%), rgb(10 24 19 / 96%));
-  border: 1px solid rgb(217 180 106 / 22%);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 24px 70px rgb(0 0 0 / 38%);
-}
-
-.gold-text {
-  background: linear-gradient(180deg, #f6e2a8 0%, #d9b46a 55%, #a7823c 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.velvet-backdrop {
+/* The floor under every customer page: violet and brass light on black. */
+.house-floor {
   background:
-    radial-gradient(ellipse 60% 50% at 50% 0%, rgb(8 124 84 / 30%), transparent 70%),
-    radial-gradient(ellipse 40% 40% at 100% 30%, rgb(133 85 239 / 16%), transparent 70%),
-    radial-gradient(ellipse 35% 35% at 0% 60%, rgb(217 180 106 / 10%), transparent 70%),
+    radial-gradient(ellipse 46% 40% at 100% 0%, rgb(110 70 220 / 24%), transparent 72%),
+    radial-gradient(ellipse 50% 38% at 22% 0%, rgb(212 169 85 / 10%), transparent 72%),
+    radial-gradient(ellipse 90% 50% at 50% 112%, rgb(11 107 70 / 34%), transparent 70%),
     var(--color-ink);
 }
 
-/* --- Homepage --- */
+/* Deco sunburst used behind page headers and empty states. */
+.sunburst {
+  background: repeating-conic-gradient(from 180deg at 50% 100%, rgb(212 169 85 / 13%) 0deg 1.2deg, transparent 1.2deg 7.5deg);
+  mask-image: radial-gradient(ellipse 60% 100% at 50% 100%, black 10%, transparent 72%);
+}
 
-:root { interpolate-size: allow-keywords; }
-
-.type-display { font-family: var(--font-display); font-size: clamp(2.6rem, 10.5vw, 4.6rem); line-height: .98; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
-.type-section { font-family: var(--font-display); font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.05; font-weight: 700; letter-spacing: 0; }
-@media (min-width: 1024px) { .type-display { font-size: clamp(2.6rem, 5.2vw, 5.9rem); } }
-.home-section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
-.home-wrap { width: 100%; max-width: 1680px; margin-inline: auto; padding-inline: clamp(1rem, 3.4vw, 3.5rem); }
-
-@keyframes hero-rise { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
-.hero-rise { animation: hero-rise 0.8s cubic-bezier(.22, 1, .36, 1) both; }
-
-.gold-hairline { background: linear-gradient(90deg, transparent, rgb(217 180 106 / 45%), transparent); height: 1px; }
-
-.velvet-panel {
+/* A room photograph with its own light spilling out of the bottom. */
+.room-frame { position: relative; isolation: isolate; overflow: hidden; background: var(--room-deep); }
+.room-frame > .room-shade {
+  position: absolute; inset: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 80% at 50% 0%, rgb(24 214 154 / 16%), transparent 65%),
-    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 28%) 1px, transparent 0) 0 0 / 4px 4px,
-    linear-gradient(165deg, #0a6a48 0%, #054b33 45%, #03301f 100%);
-  box-shadow: inset 0 0 90px rgb(0 0 0 / 55%), inset 0 1px 0 rgb(255 255 255 / 8%);
+    linear-gradient(180deg, rgb(0 0 0 / 28%) 0%, transparent 22%, color-mix(in srgb, var(--room-deep) 80%, transparent) 40%, var(--room-deep) 54%);
 }
 
-.premium-card {
-  background: linear-gradient(180deg, #13291f 0%, #0b1a14 100%);
-  border: 1px solid rgb(217 180 106 / 16%);
-  box-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 24px 60px rgb(0 0 0 / 32%);
-  transition: transform 320ms cubic-bezier(.22, 1, .36, 1), border-color 320ms ease, box-shadow 320ms ease;
+.poster {
+  border: 1px solid rgb(212 169 85 / 26%);
+  background: var(--room-deep);
+  transition: transform 420ms var(--ease-house), border-color 300ms ease, box-shadow 420ms ease;
 }
-.premium-card:hover { border-color: rgb(217 180 106 / 32%); box-shadow: 0 1px 0 rgb(255 255 255 / 5%) inset, 0 30px 80px rgb(0 0 0 / 45%), 0 0 40px rgb(217 180 106 / 8%); }
+.poster:hover, .poster:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--room);
+  box-shadow: 0 26px 60px rgb(0 0 0 / 60%), 0 0 60px color-mix(in srgb, var(--room) 24%, transparent);
+}
+.poster img { transition: scale 900ms var(--ease-house); }
+.poster:hover img { scale: 1.06; }
 
-.outline-number { color: transparent; -webkit-text-stroke: 1px rgb(217 180 106 / 55%); }
+/* Ticket stub for draws. */
+.ticket {
+  --notch: 9px;
+  background: linear-gradient(90deg, var(--color-surface-2), var(--color-surface));
+  mask:
+    radial-gradient(circle var(--notch) at var(--stub, 6.5rem) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub, 6.5rem) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+.ticket > :first-child { border-right: 2px dashed rgb(212 169 85 / 32%); }
 
-.snap-carousel { scrollbar-width: none; }
-.snap-carousel::-webkit-scrollbar { display: none; }
+/* Split-flap digits for every countdown. */
+.flap {
+  position: relative;
+  background: linear-gradient(180deg, #1b221d 0 49%, #0a0e0b 51% 100%);
+  border: 1px solid rgb(212 169 85 / 28%);
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 6px 14px rgb(0 0 0 / 40%);
+  color: var(--color-gold-bright);
+  font-weight: 800;
+}
+.flap::after { content: ""; position: absolute; inset: 50% 0 auto; height: 1px; background: rgb(0 0 0 / 45%); }
+@keyframes flap-in { from { transform: perspective(300px) rotateX(-70deg); opacity: .2; } to { transform: none; opacity: 1; } }
+.flap-digit { display: inline-block; transform-origin: 50% 0; animation: flap-in 260ms var(--ease-house); }
 
-.faq-item::details-content { block-size: 0; overflow: clip; transition: block-size 320ms cubic-bezier(.22, 1, .36, 1), content-visibility 320ms allow-discrete; }
+.lottery-ball {
+  display: grid; place-items: center; border-radius: 999px; font-weight: 800; color: #14100a;
+  background: radial-gradient(circle at 34% 28%, #fff 0 9%, var(--ball, #4bcf96) 44%, color-mix(in srgb, var(--ball, #4bcf96) 48%, #000));
+  box-shadow: inset 0 -5px 9px rgb(0 0 0 / 34%), 0 8px 18px rgb(0 0 0 / 45%);
+}
+.lottery-ball > span { display: grid; place-items: center; width: 60%; aspect-ratio: 1; border-radius: 999px; background: #fffaf0; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 10%); }
+
+.info-tile { border-radius: .5rem; border: 1px solid var(--color-line-soft); background: rgb(0 0 0 / 28%); }
+.gold-frame { border: 1px solid rgb(212 169 85 / 45%); background: linear-gradient(180deg, color-mix(in srgb, var(--color-surface-2) 80%, transparent), transparent 12rem), var(--color-surface); }
+.velvet-panel { background: radial-gradient(ellipse 70% 80% at 50% 0%, rgb(255 244 214 / 10%), transparent 65%), linear-gradient(165deg, #0b6b46, #052a1b); }
+
+.snap-carousel, .no-scrollbar { scrollbar-width: none; }
+.snap-carousel::-webkit-scrollbar, .no-scrollbar::-webkit-scrollbar { display: none; }
+
+.faq-item::details-content { block-size: 0; overflow: clip; transition: block-size 320ms var(--ease-house), content-visibility 320ms allow-discrete; }
 .faq-item[open]::details-content { block-size: auto; }
+
+/* --- Motion --- */
+
+.pulse-dot { position: relative; display: inline-flex; width: 7px; height: 7px; border-radius: 999px; background: currentColor; }
+.pulse-dot::after { content: ""; position: absolute; inset: -2px; border-radius: inherit; background: inherit; opacity: .35; animation: pulse-ring 1.8s ease-in-out infinite; }
+@keyframes pulse-ring { 0% { transform: scale(.6); opacity: .6; } 80%, 100% { transform: scale(1.8); opacity: 0; } }
+
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.shimmer { background: linear-gradient(90deg, rgb(255 255 255 / 2%), rgb(255 255 255 / 9%) 50%, rgb(255 255 255 / 2%)); background-size: 200% 100%; animation: shimmer 2s linear infinite; }
 
 @keyframes edge-glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
 .edge-glow { animation: edge-glow 3.2s ease-in-out infinite; }
 
-/* --- Casino look and feel --- */
+/* The room lights come up when a table is selected. */
+@keyframes lights-up { from { opacity: 0; filter: brightness(.2); } to { opacity: 1; filter: none; } }
+.lights-up { animation: lights-up 900ms ease-out both; }
+@keyframes slow-push { from { scale: 1.09; } to { scale: 1; } }
+.slow-push { animation: slow-push 9s var(--ease-house) both; }
 
-.casino-floor {
-  background:
-    radial-gradient(ellipse 60% 45% at 12% 0%, rgb(133 85 239 / 22%), transparent 70%),
-    radial-gradient(ellipse 55% 45% at 92% 8%, rgb(74 168 255 / 16%), transparent 70%),
-    radial-gradient(ellipse 80% 60% at 50% 110%, rgb(8 124 84 / 28%), transparent 70%),
-    var(--color-ink);
-}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.hero-rise, .rise { animation: rise .6s var(--ease-house) both; }
 
-.diamond-pattern {
-  background-image:
-    linear-gradient(45deg, rgb(217 180 106 / 5%) 25%, transparent 25%, transparent 75%, rgb(217 180 106 / 5%) 75%),
-    linear-gradient(45deg, rgb(217 180 106 / 5%) 25%, transparent 25%, transparent 75%, rgb(217 180 106 / 5%) 75%);
-  background-size: 44px 44px;
-  background-position: 0 0, 22px 22px;
-}
+/* Balls caught in the air stream of the draw globe. */
+@keyframes tumble { 0%, 100% { translate: var(--p0); } 20% { translate: var(--p1); } 40% { translate: var(--p2); } 60% { translate: var(--p3); } 80% { translate: var(--p4); } }
+.tumble { animation: tumble var(--spin, 1.2s) linear infinite; }
+@keyframes ball-drop { 0% { transform: translateY(-14rem) scale(.45); opacity: 0; } 20% { opacity: 1; } 58% { transform: none; } 74% { transform: translateY(-1.1rem); } 100% { transform: none; } }
+.ball-drop { animation: ball-drop 900ms cubic-bezier(.4, 0, .5, 1) both; }
 
-.game-card {
-  background:
-    radial-gradient(ellipse 90% 60% at 50% 0%, rgb(24 214 154 / 10%), transparent 70%),
-    linear-gradient(180deg, #123024 0%, #0a1d16 60%, #08160f 100%);
-  border: 2px solid rgb(217 180 106 / 38%);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 8%), 0 22px 60px rgb(0 0 0 / 45%);
-  transition: transform 320ms cubic-bezier(.22, 1, .36, 1), border-color 320ms ease, box-shadow 320ms ease;
-}
-.game-card:hover {
-  border-color: rgb(240 212 143 / 85%);
-  box-shadow: 0 0 0 1px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 10%), 0 30px 80px rgb(0 0 0 / 55%), 0 0 46px rgb(217 180 106 / 22%);
-}
-
-.info-tile {
-  border-radius: 1rem;
-  border: 1px solid rgb(217 180 106 / 16%);
-  background: rgb(0 0 0 / 28%);
-}
-
-.gold-frame {
-  border: 2px solid transparent;
-  background:
-    linear-gradient(var(--frame-fill, #0a1a14), var(--frame-fill, #0a1a14)) padding-box,
-    linear-gradient(145deg, #f6e2a8, #b8893a 35%, #f0d48f 60%, #7a5a22) border-box;
-}
-
-/* Casino marquee bulbs along the top edge of a panel. */
-.marquee-lights {
-  height: 10px;
-  background-image: radial-gradient(circle, #ffe7a3 0 2.5px, rgb(255 210 110 / 35%) 3.5px, transparent 5px);
-  background-size: 22px 10px;
-  animation: marquee-blink 1.4s steps(2) infinite;
-}
-@keyframes marquee-blink { 50% { background-position: 11px 0; } }
-
-@keyframes chip-float {
-  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--chip-rot, 0deg)); }
-  50% { transform: translate3d(0, -14px, 0) rotate(calc(var(--chip-rot, 0deg) + 14deg)); }
-}
+@keyframes chip-float { 0%, 100% { transform: translateY(0) rotate(var(--chip-rot, 0deg)); } 50% { transform: translateY(-10px) rotate(calc(var(--chip-rot, 0deg) + 10deg)); } }
 .chip-float { animation: chip-float 5.5s ease-in-out infinite; }
 
-@keyframes ball-bounce {
-  0%, 100% { transform: translateY(0); }
-  45% { transform: translateY(-16px); }
-  60% { transform: translateY(0) scaleY(.92); }
-}
-.ball-bounce { animation: ball-bounce 1.8s cubic-bezier(.5, 0, .5, 1) infinite; }
-
-@keyframes ball-roll { to { transform: rotate(360deg); } }
-.ball-roll { animation: ball-roll 9s linear infinite; }
-
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 10px 30px rgb(217 180 106 / 25%), 0 0 0 0 rgb(240 212 143 / 45%); }
-  50% { box-shadow: 0 10px 34px rgb(217 180 106 / 40%), 0 0 0 8px rgb(240 212 143 / 0%); }
-}
-.glow-pulse { animation: glow-pulse 2.4s ease-in-out infinite; }
-
-@keyframes shine-sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(220%) skewX(-20deg); } }
+@keyframes shine-sweep { 0%, 55% { transform: translateX(-140%) skewX(-20deg); } 85%, 100% { transform: translateX(320%) skewX(-20deg); } }
 .btn-shine { position: relative; overflow: hidden; isolation: isolate; }
-.btn-shine::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 40%;
-  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 45%), transparent);
-  animation: shine-sweep 3.6s ease-in-out infinite;
-  pointer-events: none;
-  z-index: 1;
-}
+.btn-shine::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 34%; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent, rgb(255 255 255 / 50%), transparent); animation: shine-sweep 4.6s ease-in-out infinite; }
 
-.lottery-ball {
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: #0b0b0b;
-  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--ball, #18d69a) 48%, color-mix(in srgb, var(--ball, #18d69a) 55%, #000));
-  box-shadow: inset 0 -4px 8px rgb(0 0 0 / 30%), 0 6px 14px rgb(0 0 0 / 40%);
-}
-.lottery-ball > span {
-  display: grid;
-  place-items: center;
-  width: 58%;
-  aspect-ratio: 1;
-  border-radius: 999px;
-  background: #fff;
-}
-
-/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .float-slow,
-  .spin-slow,
-  .hero-drift,
-  .pulse-dot::after,
-  .edge-glow,
-  .shimmer,
-  .marquee-lights,
-  .chip-float,
-  .ball-bounce,
-  .ball-roll,
-  .glow-pulse,
-  .btn-shine::before {
-    animation: none;
-  }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .pulse-dot::after, .edge-glow, .shimmer, .chip-float, .btn-shine::before, .slow-push, .tumble { animation: none; }
 }
+
+/* Primary action: brass on the casino floor, lit violet at the pit desk. */
+:root { --action: linear-gradient(180deg, #fbe6ae 0%, #e0b65f 38%, #c19240 100%); --action-ink: #221402; }
+[data-admin] { --action: linear-gradient(180deg, #cdbaff, #a98bfa); --action-ink: #150b2b; }
+.action { background: var(--action); color: var(--action-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / 55%), inset 0 -2px 0 rgb(0 0 0 / 18%), 0 8px 22px rgb(0 0 0 / 35%); }
+.action:hover { filter: brightness(1.08); }

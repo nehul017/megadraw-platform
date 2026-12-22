@@ -41,8 +41,8 @@ export function AllocateCreditsForm() {
   const [key, setKey] = useState(newIdempotencyKey);
   const [confirm, setConfirm] = useState(false);
   return (
-    <section className="casino-panel rounded-2xl p-5">
-      <h2 className="flex items-center gap-2 font-semibold"><Gift className="size-4 text-gold" />Allocate demo credits</h2>
+    <section className="casino-panel rounded-xl p-5">
+      <h2 className="flex items-center gap-2 text-lg font-bold"><Gift className="size-4 text-gold" />Allocate demo credits</h2>
       <p className="mt-1 text-sm text-mist">Super admin only. Posts an audited ADMIN_CREDIT_ALLOCATION journal from the demo issuance account. Members only.</p>
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         <Field label="Member user ID" htmlFor="alloc-user"><TextInput id="alloc-user" value={form.userId} onChange={(e) => setForm({ ...form, userId: e.target.value.trim() })} placeholder="24-character ID" /></Field>
@@ -83,7 +83,7 @@ export function ReverseTransactionButton({ tx }: { tx: LedgerTransaction }) {
   return (
     <>
       <Button size="xs" variant="outline" onClick={() => setOpen(true)}><Undo2 className="size-3.5" />Reverse</Button>
-      {message?.tone === "error" && <p className="mt-1 text-xs text-[#fca5a5]">{message.text}</p>}
+      {message?.tone === "error" && <p className="mt-1 text-[0.8125rem] text-rose">{message.text}</p>}
       {open && (
         <ConfirmationDialog title={`Reverse ${tx.reference}?`} confirmLabel="Post compensating entry" tone="danger" busy={busy}
           acknowledgement="I understand the original entry stays in the ledger and a new compensating entry is posted."
@@ -96,11 +96,11 @@ export function ReverseTransactionButton({ tx }: { tx: LedgerTransaction }) {
             });
             setOpen(false);
           }}>
-          <p>{ledgerTypeLabels[tx.type] ?? tx.type} · {credits(tx.amount)} {tx.asset}</p>
+          <p>{ledgerTypeLabels[tx.type] ?? tx.type}, {credits(tx.amount)} {tx.asset}</p>
           <Field label="Reason (required)" htmlFor={`reason-${tx.id}`}>
             <TextInput id={`reason-${tx.id}`} value={reason} maxLength={200} onChange={(e) => setReason(e.target.value)} />
           </Field>
-          <p className="text-xs">The reversal fails if the member has already used the credits, so no balance can go negative.</p>
+          <p className="text-[0.8125rem]">The reversal fails if the member has already used the credits, so no balance can go negative.</p>
         </ConfirmationDialog>
       )}
     </>
@@ -118,7 +118,7 @@ export function SettleDrawButton({ drawId, settled }: { drawId: string; settled:
         })}>
         <HandCoins className="size-4" />{busy ? "Settling…" : settled ? "Re-run settlement check" : "Run settlement"}
       </Button>
-      <p className="text-xs text-mist">Idempotent. Already-posted journals are skipped, so re-running never double-credits.</p>
+      <p className="text-[0.8125rem] text-mist">Idempotent. Already-posted journals are skipped, so re-running never double-credits.</p>
       {message && <FormStatus tone={message.tone} message={message.text} />}
     </div>
   );
@@ -128,21 +128,21 @@ export function SimulateDepositForm({ assets }: { assets: Array<{ key: string; s
   const { busy, message, run } = useAction();
   const [form, setForm] = useState({ userId: "", asset: assets[0]?.key ?? "", amount: "0.01" });
   return (
-    <section className="rounded-2xl border border-accent-2/30 bg-accent-2/5 p-5">
-      <h2 className="flex items-center gap-2 font-semibold"><Zap className="size-4 text-accent-2" />Simulated crypto transfer (development only)</h2>
+    <section className="rounded-xl border border-accent-2/30 bg-accent-2/5 p-5">
+      <h2 className="flex items-center gap-2 text-lg font-bold"><Zap className="size-4 text-accent-2" />Simulated crypto transfer (development only)</h2>
       <p className="mt-1 text-sm text-mist">Creates a pending transfer flagged as simulated. Refused by the server in production. No blockchain or provider is contacted.</p>
       <div className="mt-4 grid gap-4 md:grid-cols-3">
         <Field label="Member user ID" htmlFor="sim-user"><TextInput id="sim-user" value={form.userId} onChange={(e) => setForm({ ...form, userId: e.target.value.trim() })} /></Field>
         <Field label="Asset" htmlFor="sim-asset">
           <SelectInput id="sim-asset" value={form.asset} onChange={(e) => setForm({ ...form, asset: e.target.value })}>
-            {assets.map((a) => <option key={a.key} value={a.key}>{a.symbol} · {a.network}</option>)}
+            {assets.map((a) => <option key={a.key} value={a.key}>{a.symbol}, {a.network}</option>)}
           </SelectInput>
         </Field>
         <Field label="Amount" htmlFor="sim-amount"><TextInput id="sim-amount" inputMode="decimal" value={form.amount} onChange={(e) => setForm({ ...form, amount: e.target.value })} /></Field>
       </div>
       <div className="mt-4 flex items-center justify-end gap-3">
         {message && <FormStatus tone={message.tone} message={message.text} className="mr-auto" />}
-        <Button variant="violet" disabled={busy || !/^[a-f0-9]{24}$/i.test(form.userId)}
+        <Button disabled={busy || !/^[a-f0-9]{24}$/i.test(form.userId)}
           onClick={() => run(async () => { const t = await simulateDeposit(form); return `Pending simulated transfer ${t.reference} created.`; })}>
           Create simulated transfer
         </Button>
@@ -162,7 +162,7 @@ export function ConfirmTransferButton({ id, required, current }: { id: string; r
         })}>
         <CheckCircle2 className="size-3.5" />Add confirmations
       </Button>
-      {message && <span className={message.tone === "error" ? "text-xs text-[#fca5a5]" : "text-xs text-accent"}>{message.text}</span>}
+      {message && <span className={message.tone === "error" ? "text-[0.8125rem] text-rose" : "text-[0.8125rem] text-accent"}>{message.text}</span>}
     </div>
   );
 }

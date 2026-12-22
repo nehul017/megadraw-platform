@@ -14,7 +14,7 @@ export function ClaimCreditsButton({ amount, enabled }: { amount: string; enable
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ tone: "success" | "error"; text: string } | null>(null);
   const [, startTransition] = useTransition();
-  if (!enabled) return <p className="text-xs text-mist">Demo credit grants are turned off in this environment.</p>;
+  if (!enabled) return <p className="text-mist">Demo credit grants are turned off in this environment.</p>;
 
   async function claim() {
     setBusy(true);
@@ -32,7 +32,7 @@ export function ClaimCreditsButton({ amount, enabled }: { amount: string; enable
 
   return (
     <div className="space-y-2" aria-live="polite">
-      <Button variant="secondary" size="sm" disabled={busy} onClick={claim}>
+      <Button variant="gold" size="lg" disabled={busy} onClick={claim}>
         <Gift className="size-4" />{busy ? "Adding…" : `Claim ${credits(amount)} daily demo credits`}
       </Button>
       {message && <FormStatus tone={message.tone} message={message.text} />}

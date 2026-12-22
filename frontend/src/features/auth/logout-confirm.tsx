@@ -27,7 +27,7 @@ export function LogoutConfirm() {
   return (
     <div className="space-y-5">
       {error ? <FormStatus tone="error" message={error} /> : null}
-      <p className="text-sm text-mist">
+      <p className="text-[0.9375rem] text-mist">
         This ends the current session on this device. You can sign in again at any time.
       </p>
       <div className="flex flex-wrap gap-3">

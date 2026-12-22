@@ -23,11 +23,11 @@ export async function TicketInbox({ staff = false, params }: { staff?: boolean; 
     return next.size ? `${path}?${next}` : path;
   }
   const back = (
-    <ButtonLink href={href()} variant="outline" size="sm" className="mb-4">
+    <ButtonLink href={href()} variant="outline"  className="mb-4">
       <ArrowLeft className="size-4" aria-hidden />Back to tickets
     </ButtonLink>
   );
-  const panel = "rounded-xl border border-line bg-surface p-4 sm:p-6";
+  const panel = "rounded-xl casino-panel p-4 sm:p-6";
 
   if (!staff && params.new === "1") {
     return (
@@ -63,14 +63,14 @@ export async function TicketInbox({ staff = false, params }: { staff?: boolean; 
   const page = "pagination" in result ? result.pagination : null;
 
   return (
-    <section className="overflow-hidden rounded-xl border border-line bg-surface">
+    <section className="overflow-hidden rounded-xl casino-panel">
       <div className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
-        <h2 className="font-display text-xl font-semibold">
+        <h2 className="type-section">
           {staff ? "Ticket queue" : "My tickets"}
           {page && <span className="ml-2 text-base font-normal text-mist">{page.total}</span>}
         </h2>
         {!staff && (
-          <ButtonLink href={href("new", "1")} size="sm"><Plus className="size-4" aria-hidden />New ticket</ButtonLink>
+          <ButtonLink href={href("new", "1")} ><Plus className="size-4" aria-hidden />New ticket</ButtonLink>
         )}
       </div>
       <form action={path} method="get" className="flex flex-wrap items-center gap-2 border-b border-line px-4 pb-5 sm:px-5">
@@ -85,7 +85,7 @@ export async function TicketInbox({ staff = false, params }: { staff?: boolean; 
           </SelectInput>
         </div>
         <Button type="submit" variant="secondary"><SlidersHorizontal className="size-4" aria-hidden />Filter</Button>
-        {query.size > 0 && <ButtonLink href={path} variant="ghost" size="sm">Reset</ButtonLink>}
+        {query.size > 0 && <ButtonLink href={path} variant="ghost" >Reset</ButtonLink>}
       </form>
       {"error" in result ? (
         <FormStatus tone="error" className="m-4" message={result.error} />
@@ -93,7 +93,7 @@ export async function TicketInbox({ staff = false, params }: { staff?: boolean; 
         <div className="px-5 py-12 text-center">
           <Inbox className="mx-auto mb-4 size-8 text-mist" aria-hidden />
           <h3 className="font-semibold">{filtered || page?.page !== 1 ? "No matching tickets" : "No tickets yet"}</h3>
-          <p className="mt-1 text-sm text-mist">
+          <p className="mt-1 text-mist">
             {filtered || page?.page !== 1 ? "Reset the filters to see all tickets."
               : staff ? "New requests will appear here." : "Create a ticket to start a private conversation with support."}
           </p>
@@ -103,10 +103,10 @@ export async function TicketInbox({ staff = false, params }: { staff?: boolean; 
           {result.items.map((item) => (
             <li key={item.reference}>
               <Link prefetch={false} href={href("ticket", item.reference)}
-                className="group flex flex-wrap items-center gap-3 p-4 transition hover:bg-surface-2 focus-visible:-outline-offset-2 sm:p-5">
+                className="group flex flex-wrap items-center gap-3 p-4 transition hover:bg-gold/8 focus-visible:-outline-offset-2 sm:p-5">
                 <div className="min-w-0 grow basis-56">
-                  <p className="mb-1 text-xs text-mist">{item.reference} · {topics[item.topic]}{staff && ` · ${item.source}`}</p>
-                  <h3 className="mb-1 font-semibold text-paper group-hover:text-accent [overflow-wrap:anywhere]">{item.subject}</h3>
+                  <p className="mb-1 text-sm text-mist">{item.reference}, {topics[item.topic]}{staff && `, ${item.source}`}</p>
+                  <h3 className="mb-1 font-semibold text-paper group-hover:text-gold-bright [overflow-wrap:anywhere]">{item.subject}</h3>
                   <TicketTime date={item.updatedAt} />
                 </div>
                 <TicketBadge status={item.status} />
@@ -120,8 +120,8 @@ export async function TicketInbox({ staff = false, params }: { staff?: boolean; 
         <nav className="flex flex-wrap items-center justify-between gap-2 border-t border-line p-4 text-sm text-mist" aria-label="Tickets">
           <span>Page {page.page} of {page.totalPages}</span>
           <div className="flex gap-2">
-            {page.page > 1 && <ButtonLink variant="outline" size="sm" href={href("page", String(page.page - 1))}>Previous</ButtonLink>}
-            {page.page < page.totalPages && <ButtonLink variant="outline" size="sm" href={href("page", String(page.page + 1))}>Next</ButtonLink>}
+            {page.page > 1 && <ButtonLink variant="outline"  href={href("page", String(page.page - 1))}>Previous</ButtonLink>}
+            {page.page < page.totalPages && <ButtonLink variant="outline"  href={href("page", String(page.page + 1))}>Next</ButtonLink>}
           </div>
         </nav>
       )}

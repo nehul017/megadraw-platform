@@ -12,8 +12,8 @@ export default async function CreateTablePage() {
 
   return (
     <DashboardShell
-      title="Casino table builder"
-      description="Configure presentation, participation, bidding, winners and payouts. Save a private draft or publish a demo-credit table."
+      title="Build a table"
+      description="Five steps: look, seats, bids, winners and prizes. Save a private draft or publish it to the floor."
       badge="New"
       icon={Sparkles}
       items={adminSidebarFor(user.role)}

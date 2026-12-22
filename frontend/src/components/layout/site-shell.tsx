@@ -1,13 +1,15 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import { useSyncExternalStore } from "react";
 import { CloudOff, Construction } from "lucide-react";
-import { ButtonLink } from "@/components/ui/button";
+import { usePathname } from "next/navigation";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { Brand } from "@/components/brand/logo";
-import { AmbientBackground } from "@/components/layout/ambient-background";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { ButtonLink } from "@/components/ui/button";
+import { AppFooter } from "./app-footer";
+import { AppRail } from "./app-rail";
+import { MobileDock } from "./mobile-dock";
+import { SessionSync } from "./session";
+import { TopBar } from "./top-bar";
 
 function subscribe(listener: () => void) {
   window.addEventListener("online", listener);
@@ -18,67 +20,56 @@ function subscribe(listener: () => void) {
   };
 }
 
+// The pit desk and the front door bring their own full-screen layouts.
+const standalone = /^\/(admin|signup|login|logout|forgot-password|reset-password|verify-email|session-expired|account-locked)(\/|$)/;
+const openDuringMaintenance = /^\/(admin|login|logout|reset-password|forgot-password)(\/|$)/;
+
 export function SiteShell({
   children,
   maintenance,
   unavailable,
   brand,
 }: {
-  children: React.ReactNode;
+  children: ReactNode;
   maintenance: boolean;
   unavailable: boolean;
   brand: { name: string; logoUrl: string };
 }) {
   const path = usePathname();
-  const online = useSyncExternalStore(
-    subscribe,
-    () => navigator.onLine,
-    () => true,
+  const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
+  const paused = maintenance && !openDuringMaintenance.test(path);
+
+  const alert = (!online || unavailable) && (
+    <div role="alert" className="flex items-center justify-center gap-2 border-b border-gold/30 bg-[#33260d] p-3 text-center text-[0.9375rem] font-semibold text-gold-bright">
+      <CloudOff className="size-5 shrink-0" aria-hidden />
+      {online ? "Live services are unavailable." : "You’re offline. Reconnect for live updates."}
+      <button onClick={() => location.reload()} className="underline underline-offset-4">Retry</button>
+    </div>
   );
-  const privateShell =
-    /^\/(dashboard|admin|signup|login|logout|forgot-password|reset-password|verify-email|session-expired|account-locked)(\/|$)/.test(
-      path,
-    );
-  const paused =
-    maintenance &&
-    !/^\/(admin|login|logout|reset-password|forgot-password)(\/|$)/.test(path);
+
+  if (standalone.test(path) && !paused) {
+    return <Brand.Provider value={brand}>{alert}{children}</Brand.Provider>;
+  }
+
   return (
     <Brand.Provider value={brand}>
-      <div className="relative flex min-h-screen flex-col">
-        <AmbientBackground />
-        <div className="relative z-10 flex min-h-screen flex-col">
-          {(!privateShell || paused) && <SiteHeader key={path} />}
-          {(!online || unavailable) && (
-            <div
-              role="alert"
-              className="flex items-center justify-center gap-2 bg-gold/10 p-3 text-center text-sm text-gold"
-            >
-              <CloudOff size={18} />
-              {online
-                ? "Live services are unavailable."
-                : "You’re offline. Reconnect for live updates."}
-              <button onClick={() => location.reload()} className="underline">
-                Retry
-              </button>
-            </div>
-          )}
-          {paused ? (
-            <main className="m-auto max-w-xl px-6 py-24 text-center">
-              <Construction className="mx-auto mb-6 text-gold" size={44} />
-              <h1 className="section-title">Scheduled maintenance</h1>
-              <p className="my-5 text-mist">
-                Tables are temporarily paused. Check back shortly.
-              </p>
-              <ButtonLink href="/login" variant="outline">
-                Staff sign in
-              </ButtonLink>
-            </main>
-          ) : (
-            <div className="flex-1">{children}</div>
-          )}
-          {!privateShell && <SiteFooter />}
-        </div>
+      <SessionSync />
+      <div aria-hidden className="house-floor fixed inset-0" />
+      <AppRail />
+      <div className="relative flex min-h-dvh flex-col pb-(--dock) lg:pb-0 lg:pl-(--rail)">
+        <TopBar />
+        {alert}
+        {paused ? (
+          <main className="m-auto max-w-xl px-6 py-20 text-center">
+            <Construction className="mx-auto mb-6 text-gold" size={44} aria-hidden />
+            <h1 className="type-page">Scheduled maintenance</h1>
+            <p className="my-5 text-lg text-mist">Tables are temporarily paused. Check back shortly.</p>
+            <ButtonLink href="/login" variant="outline">Staff sign in</ButtonLink>
+          </main>
+        ) : <div className="flex-1">{children}</div>}
+        <AppFooter />
       </div>
+      <MobileDock />
     </Brand.Provider>
   );
 }

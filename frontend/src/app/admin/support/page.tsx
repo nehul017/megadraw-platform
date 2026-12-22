@@ -4,7 +4,7 @@ import { requireAdminUser } from "@/features/admin/admin-gate";
 import { adminSidebarFor } from "@/features/admin/admin-sidebar";
 import { TicketInbox, type InboxParams } from "@/features/support/ticket-inbox";
 
-export const metadata = { title: "Admin · Support" };
+export const metadata = { title: "Support" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminSupportPage({ searchParams }: { searchParams: Promise<InboxParams> }) {

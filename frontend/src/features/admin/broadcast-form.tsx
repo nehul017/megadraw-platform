@@ -40,7 +40,7 @@ export function BroadcastForm() {
   }
 
   return (
-    <><form ref={ref} onSubmit={event=>{event.preventDefault();setReview(true);}} className="card-elevated space-y-5 rounded-2xl p-6">
+    <><form ref={ref} onSubmit={event=>{event.preventDefault();setReview(true);}} className="casino-panel space-y-5 rounded-xl p-5">
       <Field label="Title" htmlFor="title">
         <TextInput id="title" name="title" required maxLength={140} />
       </Field>
@@ -53,7 +53,7 @@ export function BroadcastForm() {
       {error ? <FormStatus tone="error" message={error} /> : null}
       {success ? <FormStatus tone="success" message={success} /> : null}
       <div className="flex justify-end">
-        <Button type="submit" variant="violet" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? "Broadcasting…" : "Send to all users"}
         </Button>
       </div>

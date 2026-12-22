@@ -4,7 +4,7 @@ import { adminSidebarFor } from "@/features/admin/admin-sidebar";
 import { requireAdminUser } from "@/features/admin/admin-gate";
 import { BroadcastForm } from "@/features/admin/broadcast-form";
 
-export const metadata = { title: "Admin · Notifications" };
+export const metadata = { title: "Notifications" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminNotificationsPage() {

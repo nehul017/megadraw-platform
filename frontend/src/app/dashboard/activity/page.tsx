@@ -15,7 +15,7 @@ export default async function ActivityPage({ searchParams }: { searchParams: His
   return (
     <DashboardShell title="Activity" icon={Activity} badge="History" items={dashboardSidebarItems}
       description="Your recent sign-ins, table entries and account changes.">
-      <section className="rounded-xl border border-line bg-surface px-4 sm:px-6">
+      <section className="casino-panel rounded-xl px-4 sm:px-6">
         <ActivityList items={items} />
       </section>
       <HistoryPages page={page} hasMore={hasMore} path={path} />

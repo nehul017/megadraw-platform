@@ -26,35 +26,30 @@ const statusText: Record<TableStatus, string> = {
   cancelled: "Cancelled",
 };
 
+// A slim brass-edged plaque on the felt. The room header already carries the
+// name, so this shows only what changes: state, clock and the estimated pot.
 export function TableCenterPlaque({ info, compact = false }: { info: CasinoTableInfo; compact?: boolean }) {
   const live = info.status === "open" || info.status === "almost_full";
   const countdownTarget =
     info.status === "upcoming" || live ? info.closesAt : info.status === "full" || info.status === "closed" ? info.drawAt : null;
+  const pool = info.estimatedPool && Number(info.estimatedPool) > 0 ? info.estimatedPool : null;
   return (
     <div
       className={cn(
-        "pointer-events-none flex flex-col items-center rounded-2xl border border-gold/35 bg-[#05140e]/72 text-center shadow-[0_10px_40px_rgba(0,0,0,.45)] backdrop-blur-md",
-        compact ? "gap-0.5 px-3 py-1.5" : "gap-1 px-5 py-2.5",
+        "pointer-events-none flex items-center gap-3 rounded-lg border border-gold/50 bg-[#070c09]/90 font-bold whitespace-nowrap shadow-[0_8px_30px_rgb(0_0_0/50%)]",
+        compact ? "px-3 py-1.5 text-xs" : "px-4 py-2 text-sm",
       )}
     >
-      <p className={cn("flex items-center gap-1.5 whitespace-nowrap type-label", live ? "text-accent" : "text-gold")}>
-        {live && <span className="pulse-dot relative inline-block size-1.5 rounded-full bg-accent" />}
+      <p className={cn("flex items-center gap-1.5", live ? "text-accent" : "text-gold-bright")}>
+        {live && <span className="pulse-dot" />}
         {info.drawState === "drawing" ? "Drawing" : info.drawState === "revealed" ? "Winners revealed" : statusText[info.status]}
       </p>
-      <p className={cn("max-w-[14rem] truncate font-semibold text-paper", compact ? "text-xs" : "text-sm sm:text-base")}>
-        {info.name}
-      </p>
-      <div className={cn("flex items-center gap-3 text-mist", compact ? "text-[10px]" : "text-xs")}>
-        <span className="tabular-nums">
-          <strong className="text-paper">{info.participantCount}</strong>/{info.capacity} seats
+      {countdownTarget && !compact ? <Countdown target={countdownTarget} compact className="text-gold-bright" /> : null}
+      {pool ? (
+        <span title="Estimated demo-credit pool before deduction. Not a finalised payout.">
+          Est. pot <strong className="text-gold-bright">{credits(pool)}</strong>
         </span>
-        {info.estimatedPool && Number(info.estimatedPool) > 0 ? (
-          <span className="tabular-nums" title="Estimated demo-credit pool before deduction. Not a finalised payout.">
-            Est. pool <strong className="text-gold">{credits(info.estimatedPool)}</strong>
-          </span>
-        ) : null}
-      </div>
-      {countdownTarget && !compact ? <Countdown target={countdownTarget} compact className="text-xs text-paper" /> : null}
+      ) : null}
     </div>
   );
 }

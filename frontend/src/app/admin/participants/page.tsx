@@ -1,7 +1,7 @@
 import { UsersRound } from "lucide-react";
 import { AdminTableHub } from "@/features/admin/table-hub";
 
-export const metadata = { title: "Admin · Participants" };
+export const metadata = { title: "Participants" };
 export const dynamic = "force-dynamic";
 
 export default function AdminParticipantsPage() {

@@ -33,7 +33,7 @@ export function GuestContact() {
   if (thread) {
     return (
       <>
-        <Button variant="ghost" size="sm" className="mb-4" onClick={() => { setThread(undefined); setLookup(!created); }}>
+        <Button variant="ghost" className="mb-4" onClick={() => { setThread(undefined); setLookup(!created); }}>
           <ArrowLeft className="size-4" aria-hidden />{created ? "Back to receipt" : "Close ticket view"}
         </Button>
         <TicketThread initial={thread.ticket} receipt={thread.receipt} />
@@ -44,14 +44,14 @@ export function GuestContact() {
   if (created) {
     return (
       <section className="space-y-5" role="status">
-        <CheckCircle2 className="size-9 text-accent" aria-hidden />
+        <CheckCircle2 className="size-9 text-gold-bright" aria-hidden />
         <h2 className="font-display text-2xl font-semibold">Message received</h2>
-        <p className="text-sm leading-6 text-mist">
+        <p className="text-base leading-7 text-mist">
           Save both values before leaving. Return to Contact → Check a ticket to read replies.
           Anyone with both can access the conversation, and we can’t recover the key.
         </p>
         <dl className="space-y-4 rounded-xl border border-line bg-ink-2 p-4">
-          <div><dt className="text-sm text-mist">Reference</dt><dd className="mt-1 font-semibold text-accent select-all">{created.reference}</dd></div>
+          <div><dt className="text-sm text-mist">Reference</dt><dd className="mt-1 font-semibold text-gold-bright select-all">{created.reference}</dd></div>
           <div><dt className="text-sm text-mist">Private access key</dt><dd className="mt-1 font-mono text-sm break-all select-all">{created.accessKey}</dd></div>
         </dl>
         {error && <FormStatus tone="error" message={error} />}

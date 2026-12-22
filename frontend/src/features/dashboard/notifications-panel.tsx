@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, BellRing, CheckCheck, Mail } from "lucide-react";
+import { ArrowUpRight, BellRing, CheckCheck, CircleUserRound, Info, Mail, ShieldAlert, Spade, Trophy, Tv } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Badge } from "@/components/ui/badge";
@@ -25,6 +25,10 @@ const toneByCategory: Record<NotificationItem["category"], "emerald" | "violet" 
   result: "gold",
   security: "rose",
 };
+
+const iconByCategory = {
+  system: Info, account: CircleUserRound, table: Spade, draw: Tv, result: Trophy, security: ShieldAlert,
+} as const;
 
 function read(inbox: Inbox, id: string, unread?: number) {
   const readAt = new Date().toISOString();
@@ -102,7 +106,7 @@ export function NotificationsPanel() {
   }
 
   const warning = error && (
-    <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose/30 p-4 text-sm text-rose">
+    <div role="alert" className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose/30 p-4 text-rose">
       {error}
       <Button variant="ghost" size="xs" onClick={() => refresh()}>Refresh inbox</Button>
     </div>
@@ -119,21 +123,21 @@ export function NotificationsPanel() {
 
   const { unread, items, preferences } = inbox;
   return (
-    <div>
-      <section aria-label="Notification preferences" className="mb-6 rounded-xl border border-line bg-ink-2 p-4 sm:p-5">
+    <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_21rem]">
+      <section aria-label="Notification preferences" className="casino-panel order-2 rounded-xl p-5 xl:sticky xl:top-24">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-base font-semibold text-paper">Delivery preferences</h2>
+          <h2 className="type-section">How we reach you</h2>
           <div className="flex flex-wrap gap-4">
             {(["inApp", "email"] as const).map(channel => {
               const Icon = channel === "inApp" ? BellRing : Mail;
               return (
-                <label key={channel} className="flex min-h-10 cursor-pointer items-center gap-2 text-sm font-medium">
+                <label key={channel} className="flex min-h-11 cursor-pointer items-center gap-2.5 font-semibold">
                   <Icon aria-hidden className="size-4 text-mist" />
                   {channel === "inApp" ? "In-app" : "Email"}
                   <input
                     type="checkbox"
                     role="switch"
-                    className="size-4 cursor-pointer accent-accent"
+                    className="size-5 cursor-pointer accent-gold"
                     checked={preferences[channel]}
                     disabled={busy}
                     onChange={event => toggle(channel, event.target.checked)}
@@ -143,15 +147,16 @@ export function NotificationsPanel() {
             })}
           </div>
         </div>
-        <p className="mt-1 text-sm leading-relaxed text-mist">
+        <p className="mt-2 leading-relaxed text-mist">
           Choose where to receive alerts and draw reminders. Verification and password reset emails always go to your account address.
         </p>
-        <p role="status" className="text-sm text-accent">{feedback}</p>
+        <p role="status" className="mt-2 font-semibold text-accent">{feedback}</p>
       </section>
+      <div className="min-w-0">
       {warning}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <h2 aria-live="polite" className="font-semibold">{unread} unread</h2>
-        <Button variant="secondary" size="sm" onClick={() => markRead("all")} disabled={busy || unread === 0}>
+        <h2 aria-live="polite" className="type-section">{unread} unread</h2>
+        <Button variant="outline" onClick={() => markRead("all")} disabled={busy || unread === 0}>
           <CheckCheck className="h-4 w-4" />
           Mark all read
         </Button>
@@ -163,35 +168,33 @@ export function NotificationsPanel() {
           description={preferences.inApp ? "Account alerts, table updates and draw results will appear here." : "Turn on in-app delivery to see new alerts here."}
         />
       )}
-      <ul className="divide-y divide-line overflow-hidden rounded-xl bg-ink-2">
+      <ul className="space-y-3">
         {items.map((item) => (
           <li
             key={item.id}
-            className={`p-4 sm:p-5 ${item.readAt ? "" : "bg-accent/5"}`}
+            className={`rounded-xl p-4 sm:p-5 ${item.readAt ? "casino-panel" : "room-felt border border-gold/50"}`}
           >
             <div className="flex items-start gap-3">
-              <span
-                className={`mt-2 inline-flex size-2 shrink-0 rounded-full ${
-                  item.readAt ? "bg-mist/40" : "bg-accent"
-                }`}
-              />
+              {(() => { const Icon = iconByCategory[item.category]; return (
+                <span aria-hidden className={`grid size-11 shrink-0 place-items-center rounded-full ${item.readAt ? "border bg-black/30 text-mist" : "brass"}`}><Icon className="size-5" /></span>
+              ); })()}
               <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone={toneByCategory[item.category]}>{item.category}</Badge>
-                  <time dateTime={item.createdAt} className="text-xs text-mist">{formatDateTime(item.createdAt)}</time>
+                  <time dateTime={item.createdAt} className="text-sm text-paper/70">{formatDateTime(item.createdAt)}</time>
                 </div>
-                <h3 className="mt-2 text-base font-semibold text-paper">{item.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed whitespace-pre-line text-mist">{item.body}</p>
+                <h3 className="mt-2 text-lg leading-snug font-bold">{item.title}</h3>
+                <p className="mt-1 leading-relaxed whitespace-pre-line text-paper/80">{item.body}</p>
                 {(item.href || !item.readAt) && (
                   <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
                     {item.href && (
-                      <Link href={item.href} className="inline-flex min-h-9 items-center gap-1 text-sm font-medium text-accent hover:underline">
+                      <Link href={item.href} className="inline-flex min-h-11 items-center gap-1 font-bold text-gold-bright hover:underline">
                         Open <ArrowUpRight aria-hidden className="size-4" />
                         <span className="sr-only">{item.title}</span>
                       </Link>
                     )}
                     {!item.readAt && (
-                      <Button variant="ghost" size="xs" className="ml-auto" disabled={busy} onClick={() => markRead(item.id)}>
+                      <Button variant="ghost" size="sm" className="ml-auto" disabled={busy} onClick={() => markRead(item.id)}>
                         Mark read <span className="sr-only">{item.title}</span>
                       </Button>
                     )}
@@ -207,6 +210,7 @@ export function NotificationsPanel() {
           Load older notifications
         </Button>
       )}
+      </div>
     </div>
   );
 }

@@ -1,11 +1,11 @@
 import { cn } from "@/lib/cn";
 
 const chipTones = {
-  gold: ["#d9b46a", "#8a6a2c"],
-  emerald: ["#18d69a", "#087c54"],
-  violet: ["#8555ef", "#4a2a8c"],
-  cyan: ["#27d8dc", "#0f6f73"],
-  crimson: ["#f87171", "#7d1a2b"],
+  gold: ["#d4a955", "#7d5a1f"],
+  emerald: ["#23a36e", "#0b5a3c"],
+  violet: ["#7a50e6", "#3d2380"],
+  cyan: ["#3f7bd6", "#17366f"],
+  crimson: ["#cf3f4b", "#6d1522"],
 } as const;
 
 export type ChipTone = keyof typeof chipTones;

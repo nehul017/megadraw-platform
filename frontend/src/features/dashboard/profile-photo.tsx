@@ -59,12 +59,12 @@ export function ProfilePhoto({ user, photo }: { user: PublicUser; photo: string 
   }
 
   return (
-    <section className="mb-5 rounded-xl border border-line bg-surface p-5 sm:p-6">
+    <section className="casino-panel mb-4 rounded-xl p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-4">
         <MemberAvatar user={user} photo={photo} />
         <div className="min-w-0 flex-1 basis-52">
-          <h2 className="font-semibold">Profile photo</h2>
-          <p className="mt-1 text-sm text-mist">JPG, PNG or WebP up to 5 MB. Cropped to a square and saved immediately.</p>
+          <h2 className="type-section">Profile photo</h2>
+          <p className="mt-1 text-mist">JPG, PNG or WebP up to 5 MB. Cropped to a square and saved immediately.</p>
         </div>
         <input ref={input} type="file" hidden aria-label="Select profile photo"
           accept="image/jpeg,image/png,image/webp"
@@ -74,10 +74,10 @@ export function ProfilePhoto({ user, photo }: { user: PublicUser; photo: string 
             if (file) void save(file);
           }} />
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="secondary" disabled={pending} onClick={() => input.current?.click()}>
+          <Button variant="secondary" disabled={pending} onClick={() => input.current?.click()}>
             <Camera size={16} /> {pending ? "Saving…" : photo ? "Change photo" : "Upload photo"}
           </Button>
-          {photo && <Button size="sm" variant="ghost" disabled={pending} onClick={() => save(null)}>
+          {photo && <Button variant="ghost" disabled={pending} onClick={() => save(null)}>
             <Trash2 size={16} /> Remove
           </Button>}
         </div>

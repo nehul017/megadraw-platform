@@ -1,7 +1,7 @@
 import { Coins } from "lucide-react";
 import { AdminTableHub } from "@/features/admin/table-hub";
 
-export const metadata = { title: "Admin · Bids" };
+export const metadata = { title: "Bids" };
 export const dynamic = "force-dynamic";
 
 export default function AdminBidsPage() {

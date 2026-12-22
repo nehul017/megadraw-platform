@@ -4,7 +4,7 @@ export const metadata = { title: "Risk Disclosure" };
 
 export default function RiskDisclosurePage() {
   return (
-    <PageIntro placement="risk-disclosure" kicker="Legal" title="Risk Disclosure">
+    <PageIntro placement="risk-disclosure" title="Risk Disclosure">
       <p>
         MegaDraw currently operates in demo mode. Joining fees, bids and prizes are recorded in demo credits, an
         internal unit with no monetary value that cannot be bought, sold, withdrawn or converted.

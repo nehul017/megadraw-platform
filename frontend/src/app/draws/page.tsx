@@ -1,12 +1,18 @@
-import { CalendarClock, Hash, ShieldCheck, Trophy } from "lucide-react";
+import { CalendarClock, Trophy } from "lucide-react";
 import Link from "next/link";
+import { DrawTheatre } from "@/components/casino/draw-theatre";
+import { NumberBall } from "@/components/casino/number-ball";
+import { DrawBoard } from "@/components/lobby/draw-board";
 import { Badge } from "@/components/ui/badge";
-import { DrawClock } from "@/features/draws/draw-stage";
+import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
-import { formatDateTime } from "@/lib/format";
+import { FriendlyDate } from "@/components/ui/friendly-date";
+import { SectionHeader } from "@/components/ui/section-header";
+import { DrawClock } from "@/features/draws/draw-stage";
+import { requestTime } from "@/lib/request-time";
 import { getDrawHistory, getUpcomingDraws } from "@/services/tables";
 
-export const metadata = { title: "Draws" };
+export const metadata = { title: "Draw room" };
 export const dynamic = "force-dynamic";
 
 export default async function DrawsIndexPage() {
@@ -14,111 +20,64 @@ export default async function DrawsIndexPage() {
     getUpcomingDraws(12).catch(() => null),
     getDrawHistory(24).catch(() => null),
   ]);
+  const now = requestTime();
+  const next = upcoming?.find((draw) => draw.status === "scheduled" && Date.parse(draw.scheduledAt) > now);
 
   return (
-    <main className="wrap py-14">
-      <p className="eyebrow">MegaDraw · Demo draws</p>
-      <h1 className="font-display mt-3 text-4xl font-semibold tracking-tight text-paper">
-        Draw schedule &amp; results
-      </h1>
-      <p className="mt-3 max-w-2xl text-mist">
-        Follow a countdown or open a published draw to replay the placements in your browser.
-        All entries are free. There are no cash prizes.
-      </p>
+    <main className="wrap pt-4 lg:pt-5">
+      <DrawTheatre header={(
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h1 className="type-page">Draw room</h1>
+            <p className="mt-1 max-w-md text-paper/80">Watch the clock, then see the winners. Any prizes are demo credits.</p>
+          </div>
+          {next && <Badge tone="gold">Next up</Badge>}
+        </div>
+      )}>
+        {next ? (
+          <>
+            <p className="type-table-title mb-3 text-[clamp(1.5rem,3.4vw,2.6rem)] wrap-anywhere">{next.tableName}</p>
+            <DrawClock draw={next} size="lg" />
+            <ButtonLink href={`/draws/${next.id}`} variant="gold" size="lg" className="mt-4">Go to this draw</ButtonLink>
+          </>
+        ) : <p className="type-table-title">No draw on the clock right now</p>}
+      </DrawTheatre>
 
       <section className="mt-10">
-        <div className="flex items-center gap-2">
-          <CalendarClock className="h-4 w-4 text-accent" />
-          <h2 className="font-display text-xl text-paper">Upcoming</h2>
-        </div>
-        {!upcoming ? <p role="alert" className="mt-5 text-mist">The schedule is temporarily unavailable.</p> : upcoming.length === 0 ? (
-          <EmptyState
-            className="mt-5"
-            icon={CalendarClock}
-            title="No draws scheduled"
-            description="New tables publish their draw schedule automatically."
-          />
-        ) : (
-          <div className="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {upcoming.map((draw) => (
-              <Link
-                key={draw.id}
-                href={`/draws/${draw.id}`}
-                className="card-elevated card-glow group block min-w-0 rounded-xl p-5"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <p className="font-mono text-xs text-accent">{draw.identifier}</p>
-                  <Badge tone="gold">{draw.status}</Badge>
-                </div>
-                <p className="mt-4 break-words text-lg font-semibold text-paper">{draw.tableName}</p>
-                <p className="mt-1 text-xs text-mist">
-                  Draw {formatDateTime(draw.scheduledAt)}
-                </p>
-                <div className="mt-5"><DrawClock draw={draw} /></div>
-                <p className="mt-4 flex flex-wrap items-center gap-1 text-xs text-mist">
-                  <ShieldCheck className="size-3.5 text-accent" />
-                  {draw.seedCommitment ? `${draw.seedCommitment.slice(0, 12)}…` : "Commitment pending"} <span className="ml-auto text-gold">{draw.winnerCount} placements</span>
-                </p>
-              </Link>
-            ))}
-          </div>
-        )}
+        <SectionHeader title="Coming up" description="Every draw runs at its published time." />
+        {!upcoming ? <p role="alert" className="text-mist">The schedule isn&apos;t available right now. Please try again soon.</p>
+          : upcoming.length ? <DrawBoard draws={upcoming} now={now} />
+          : <EmptyState icon={CalendarClock} title="No draws scheduled" description="New draws appear here as soon as a table opens."
+              action={<ButtonLink href="/tables" variant="gold">See the tables</ButtonLink>} />}
       </section>
 
-      <section id="history" className="mt-14 scroll-mt-24">
-        <div className="flex items-center gap-2">
-          <Trophy className="h-4 w-4 text-gold" />
-          <h2 className="font-display text-xl text-paper">Published history</h2>
-        </div>
-        {!history ? <p role="alert" className="mt-5 text-mist">History is temporarily unavailable.</p> : history.length === 0 ? (
-          <EmptyState
-            className="mt-5"
-            icon={Trophy}
-            title="No draws published yet"
-            description="Once the first draw concludes, winners appear here."
-          />
-        ) : (
-          <div className="mt-5 overflow-x-auto rounded-xl border border-white/8 bg-surface/50">
-            <table className="w-full text-sm">
-              <thead className="bg-ink-2/80 text-[11px] uppercase tracking-[0.14em] text-mist">
-                <tr>
-                  <th className="px-4 py-3 text-left">Draw</th>
-                  <th className="px-4 py-3 text-left">Table</th>
-                  <th className="px-4 py-3 text-left">Winners</th>
-                  <th className="px-4 py-3 text-left">Published</th>
-                  <th className="px-4 py-3 text-left">Proof</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/5">
-                {history.map((draw) => (
-                  <tr key={draw.id} className="text-paper">
-                    <td className="px-4 py-3">
-                      <Link
-                        href={`/draws/${draw.id}`}
-                        className="font-mono whitespace-nowrap text-accent hover:underline"
-                      >
-                        <Hash className="mr-1 inline h-3 w-3" />
-                        {draw.identifier}
-                      </Link>
-                    </td>
-                    <td className="px-4 py-3">{draw.tableName}</td>
-                    <td className="px-4 py-3">{draw.winnerCount}</td>
-                    <td className="px-4 py-3 text-mist">
-                      {draw.publishedAt ? formatDateTime(draw.publishedAt) : "—"}
-                    </td>
-                    <td className="px-4 py-3">
-                      {draw.seedReveal ? (
-                        <Link className="text-accent hover:underline" href={`/draws/${draw.id}#verify`}>Verify</Link>
-                      ) : (
-                        <Badge tone="gold">Sealed</Badge>
-                      )}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        )}
+      <section id="history" className="mt-10 scroll-mt-24">
+        <SectionHeader title="Past draws" description="Open a draw to see its winners and check the result yourself."
+          action={<Link href="/winners" className="font-bold text-gold-bright hover:underline">All winners</Link>} />
+        {!history ? <p role="alert" className="text-mist">Past draws aren&apos;t available right now.</p>
+          : !history.length ? <EmptyState icon={Trophy} title="No results yet" description="Winners appear here after the first draw." />
+          : (
+            <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {history.map((draw) => (
+                <li key={draw.id} className="ticket relative grid grid-cols-[6.5rem_minmax(0,1fr)] rounded-xl transition hover:brightness-125">
+                  <div className="grid place-items-center gap-1 py-5 text-center">
+                    <NumberBall placement={draw.winnerCount} size={52} />
+                    <span className="text-sm text-mist">{draw.winnerCount === 1 ? "winner" : "winners"}</span>
+                  </div>
+                  <div className="min-w-0 p-5">
+                    <h3 className="type-table-title wrap-anywhere">
+                      <Link href={`/draws/${draw.id}`} className="after:absolute after:inset-0">{draw.tableName}</Link>
+                    </h3>
+                    <p className="mt-1.5 text-mist">{draw.publishedAt ? <FriendlyDate value={draw.publishedAt} /> : "Result pending"}</p>
+                    <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-mist">
+                      <Badge tone={draw.seedReveal ? "emerald" : "slate"}>{draw.seedReveal ? "Can be checked" : draw.isSample ? "Sample" : "Sealed"}</Badge>
+                      {draw.identifier}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
       </section>
     </main>
   );

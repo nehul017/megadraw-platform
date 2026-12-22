@@ -1,32 +1,23 @@
 import type { ReactNode } from "react";
 
 export function SectionHeader({
-  eyebrow,
   title,
   description,
   action,
+  id,
 }: {
-  eyebrow?: string;
-  title: string;
+  title: ReactNode;
   description?: string;
   action?: ReactNode;
+  id?: string;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div className="max-w-2xl">
-        {eyebrow ? (
-          <p className="text-xs font-medium uppercase tracking-[0.22em] text-accent">
-            {eyebrow}
-          </p>
-        ) : null}
-        <h2 className="section-title mt-3 text-paper">
-          {title}
-        </h2>
-        {description ? (
-          <p className="mt-3 text-mist">{description}</p>
-        ) : null}
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+      <div className="min-w-0">
+        <h2 id={id} className="type-section text-paper">{title}</h2>
+        {description ? <p className="mt-1 max-w-2xl text-base text-mist">{description}</p> : null}
       </div>
-      {action ? <div>{action}</div> : null}
+      {action}
     </div>
   );
 }

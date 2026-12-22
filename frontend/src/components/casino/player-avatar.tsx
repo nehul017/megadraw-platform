@@ -19,10 +19,10 @@ export function PlayerAvatar({
     <span
       aria-hidden
       className={cn(
-        "relative grid shrink-0 place-items-center rounded-full font-bold text-[#08110d] select-none",
+        "relative grid shrink-0 place-items-center rounded-full font-bold text-[#0b0f0c] select-none",
         size === "sm" ? "size-7 text-xs" : size === "lg" ? "size-14 text-xl" : "size-10 text-sm",
-        ring === "gold" && "ring-2 ring-gold ring-offset-2 ring-offset-[#0b1a13]",
-        ring === "accent" && "ring-2 ring-cyan ring-offset-2 ring-offset-[#0b1a13]",
+        ring === "gold" && "ring-2 ring-gold-bright ring-offset-2 ring-offset-black",
+        ring === "accent" && "ring-2 ring-accent ring-offset-2 ring-offset-black",
         className,
       )}
       style={{

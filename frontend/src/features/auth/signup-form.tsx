@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { AccountForm } from "./account-form";
-import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Field, SelectInput, TextInput } from "@/components/ui/field";
 import { FormStatus } from "@/features/auth/form-status";
@@ -80,24 +79,24 @@ export function SignupForm({ policy, countries }: {
         </Field>
         <PasswordField id="password" name="password" label="Password" autoComplete="new-password" />
         <PasswordField id="confirmPassword" name="confirmPassword" label="Confirm password" autoComplete="new-password" />
-        <p className="text-xs text-mist sm:col-span-2">Use 8–72 characters, including a letter and a number.</p>
+        <p className="text-[0.9375rem] text-mist sm:col-span-2">Use 8–72 characters, including a letter and a number.</p>
       </div>
-      <div className="space-y-2.5 text-sm text-mist">
+      <div className="space-y-2.5 text-[0.9375rem] text-mist">
         <label className="flex items-start gap-2.5">
-          <input type="checkbox" name="ageConfirmed" required className="mt-0.5 size-4 shrink-0 accent-accent" />
+          <input type="checkbox" name="ageConfirmed" required className="mt-0.5 size-5 shrink-0 accent-gold" />
           I’m at least {policy.minAge} and can participate where I live.
         </label>
         <label className="flex items-start gap-2.5">
-          <input type="checkbox" name="termsAccepted" required className="mt-0.5 size-4 shrink-0 accent-accent" />
-          <span>I accept the <Link href="/terms" className="text-accent hover:underline">Terms</Link> and <Link href="/privacy" className="text-accent hover:underline">Privacy Policy</Link>.</span>
+          <input type="checkbox" name="termsAccepted" required className="mt-0.5 size-5 shrink-0 accent-gold" />
+          <span>I accept the <Link href="/terms" className="font-bold text-gold-bright hover:underline">Terms</Link> and <Link href="/privacy" className="font-bold text-gold-bright hover:underline">Privacy Policy</Link>.</span>
         </label>
       </div>
-      <Button type="submit" className="w-full" disabled={pending}>
-        {pending ? "Creating account…" : "Create account"} <ArrowRight size={17} aria-hidden="true" />
+      <Button type="submit" size="xl" className="w-full" disabled={pending}>
+        {pending ? "Creating account…" : "Create account"} 
       </Button>
-      <p className="text-center text-sm text-mist">
+      <p className="text-center text-[0.9375rem] text-mist">
         Already registered?{" "}
-        <Link href="/login" className="text-accent hover:underline">
+        <Link href="/login" className="font-bold text-gold-bright hover:underline">
           Sign in
         </Link>
       </p>

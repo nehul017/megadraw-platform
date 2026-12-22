@@ -42,7 +42,7 @@ export function ResetForm({ token }: { token: string }) {
     return (
       <div className="space-y-4">
         <FormStatus tone="error" message="This reset link is missing a token." />
-        <Link href="/forgot-password" className="text-sm text-accent">
+        <Link href="/forgot-password" className="font-bold text-gold-bright">
           Request a new link
         </Link>
       </div>
@@ -71,10 +71,10 @@ export function ResetForm({ token }: { token: string }) {
         label="Confirm new password"
         autoComplete="new-password"
       />
-      <Button type="submit" className="w-full" disabled={pending}>
+      <Button type="submit" size="xl" className="w-full" disabled={pending}>
         {pending ? "Updating…" : "Reset password"}
       </Button>
-      {error && <Link href="/forgot-password" className="text-sm text-accent">Request a new link</Link>}
+      {error && <Link href="/forgot-password" className="font-bold text-gold-bright">Request a new link</Link>}
     </AccountForm>
   );
 }

@@ -60,7 +60,7 @@ export function TicketForm({ onReceipt }: { onReceipt?: (receipt: Receipt) => vo
             placeholder="What happened? Include the table name or draw date if relevant." />
         </Field>
         <p className="flex gap-2 text-sm leading-5 text-mist">
-          <ShieldCheck className="size-5 shrink-0 text-accent" aria-hidden />
+          <ShieldCheck className="size-5 shrink-0 text-gold-bright" aria-hidden />
           Never include passwords, verification codes or payment details.
         </p>
         {error && <FormStatus tone="error" message={error} />}

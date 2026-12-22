@@ -76,12 +76,12 @@ export function UserAdminActions({
   }
 
   return (
-    <div className="card-elevated space-y-4 rounded-2xl p-6">
+    <div className="casino-panel space-y-4 rounded-xl p-5">
       <div className="flex items-center gap-2">
         <UserCog className="h-4 w-4 text-accent-2" />
-        <h3 className="font-display text-base text-paper">Administration</h3>
+        <h3 className="text-lg font-bold">Administration</h3>
       </div>
-      <p className="text-xs text-mist">
+      <p className="text-[0.8125rem] text-mist">
         Suspending this account or changing its role signs it out on all devices.
       </p>
       {isActive && (
@@ -118,7 +118,7 @@ export function UserAdminActions({
       {canAssignRoles && (
         <div className="flex flex-wrap items-end gap-3 border-t border-line pt-4">
           <div className="min-w-[150px] flex-1">
-            <label className="text-xs text-mist" htmlFor="role">
+            <label className="text-[0.8125rem] text-mist" htmlFor="role">
               Role
             </label>
             <SelectInput
@@ -135,7 +135,7 @@ export function UserAdminActions({
             </SelectInput>
           </div>
           <Button
-            variant="violet"
+           
             size="sm"
             onClick={changeRole}
             disabled={pending || selectedRole === role}
@@ -143,7 +143,7 @@ export function UserAdminActions({
             Update role
           </Button>
           {!verified && (
-            <p className="text-xs text-mist">
+            <p className="text-[0.8125rem] text-mist">
               Only verified accounts can receive staff roles.
             </p>
           )}

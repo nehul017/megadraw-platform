@@ -62,7 +62,7 @@ export function NotificationCenter() {
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen((v) => !v)}
-        className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-paper transition-colors hover:border-gold/50 hover:text-gold"
+        className="relative inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-black/30 text-paper transition-colors hover:border-gold-bright hover:text-gold-bright"
       >
         <Bell className="size-5" aria-hidden />
         <span className="sr-only" aria-live="polite">Notifications, {unread} unread</span>
@@ -74,27 +74,27 @@ export function NotificationCenter() {
       </button>
       {open && (
         <div role="dialog" aria-label="Notifications"
-          className="casino-panel absolute right-0 z-50 mt-2 w-[min(92vw,22rem)] overflow-hidden rounded-2xl">
+          className="casino-panel absolute right-0 z-50 mt-2 w-[min(92vw,24rem)] max-sm:fixed max-sm:inset-x-3 max-sm:w-auto overflow-hidden rounded-xl border-gold/45 shadow-lift">
           <div className="flex items-center justify-between border-b border-line-soft px-4 py-3">
-            <p className="font-semibold">Notifications</p>
+            <p className="text-lg font-bold">Notifications</p>
             {unread > 0 && (
-              <button type="button" onClick={markAll} className="flex items-center gap-1 text-xs text-accent hover:underline">
-                <CheckCheck className="size-3.5" />Mark all read
+              <button type="button" onClick={markAll} className="flex items-center min-h-9 gap-1.5 text-sm font-bold text-gold-bright hover:underline">
+                <CheckCheck className="size-4" />Mark all read
               </button>
             )}
           </div>
           <ul className="max-h-96 divide-y divide-line-soft overflow-y-auto">
-            {!inbox && <li className="px-4 py-6 text-sm text-mist">Loading…</li>}
-            {inbox && !inbox.items.length && <li className="px-4 py-6 text-sm text-mist">You’re all caught up.</li>}
+            {!inbox && <li className="px-4 py-6 text-mist">Loading…</li>}
+            {inbox && !inbox.items.length && <li className="px-4 py-6 text-mist">You’re all caught up.</li>}
             {inbox?.items.slice(0, 8).map((item) => {
               const body = (
                 <>
                   <span className="flex items-start gap-2">
-                    <span className={cn("mt-1.5 size-1.5 shrink-0 rounded-full", item.readAt ? "bg-transparent" : "bg-gold")} />
+                    <span className={cn("mt-2 size-2 shrink-0 rounded-full", item.readAt ? "bg-transparent" : "bg-gold-bright")} />
                     <span className="min-w-0">
-                      <span className="block text-sm font-medium">{item.title}</span>
-                      <span className="line-clamp-2 block text-xs text-mist">{item.body}</span>
-                      <span className="mt-1 block text-[10px] text-mist/80">{formatDateTime(item.createdAt)}</span>
+                      <span className="block font-semibold">{item.title}</span>
+                      <span className="line-clamp-2 block text-[0.9375rem] text-mist">{item.body}</span>
+                      <span className="mt-1 block text-sm text-muted">{formatDateTime(item.createdAt)}</span>
                     </span>
                   </span>
                 </>
@@ -112,7 +112,7 @@ export function NotificationCenter() {
               );
             })}
           </ul>
-          <Link href="/dashboard/notifications" onClick={() => setOpen(false)} className="block border-t border-line-soft px-4 py-3 text-center text-sm text-accent hover:bg-white/4">
+          <Link href="/dashboard/notifications" onClick={() => setOpen(false)} className="block border-t border-line-soft px-4 py-3 text-center font-bold text-gold-bright hover:bg-white/4">
             View all notifications
           </Link>
         </div>

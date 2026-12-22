@@ -1,7 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="12" fill="#080b12"/>
-  <g transform="translate(4 4)">
-    <path fill="#18d69a" d="M0 34 9 6h8l4 13L31 6h9l-9 28h-8l5-15-10 12-5-12-5 15Z"/>
-    <path fill="#9affdf" d="m9 6 4 13 5 12 3-12-4-13Z"/>
+  <circle cx="24" cy="24" r="23" fill="#d4a955"/>
+  <circle cx="24" cy="24" r="21.4" fill="#0a3323"/>
+  <g fill="#f5d998">
+    <path id="n" d="M21.6 1.6h4.8v6h-4.8z"/>
+    <use href="#n" transform="rotate(45 24 24)"/><use href="#n" transform="rotate(90 24 24)"/><use href="#n" transform="rotate(135 24 24)"/><use href="#n" transform="rotate(180 24 24)"/><use href="#n" transform="rotate(225 24 24)"/><use href="#n" transform="rotate(270 24 24)"/><use href="#n" transform="rotate(315 24 24)"/>
   </g>
+  <circle cx="24" cy="24" r="14.6" fill="#0b6b46" stroke="#d4a955" stroke-width="1.2"/>
+  <path d="M15.5 31V17.4h3.6l4.9 7.4 4.9-7.4h3.6V31h-3.7v-7.6L24 30.6l-4.8-7.2V31Z" fill="#fbe6ae"/>
 </svg>

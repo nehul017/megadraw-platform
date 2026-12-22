@@ -40,13 +40,13 @@ export function PreferenceForm(props: Pick<MemberPreferences, "hideContactDetail
   }
 
   return (
-    <form onSubmit={submit} onChange={() => setStatus(undefined)} className="rounded-xl border border-line bg-surface px-5 pb-5 sm:px-6">
+    <form onSubmit={submit} onChange={() => setStatus(undefined)} className="casino-panel rounded-xl px-5 pb-5 sm:px-6">
       {options.map(({ name, title, label, icon: Icon }) => (
         <section key={name} className="py-5 first:border-b">
-          <h2 className="flex items-center gap-3 font-semibold"><Icon size={18} className="text-mist" />{title}</h2>
-          <label className="mt-3 flex cursor-pointer items-start gap-3 text-sm text-mist">
+          <h2 className="flex items-center gap-3 type-section"><Icon className="size-5 text-gold" aria-hidden />{title}</h2>
+          <label className="mt-3 flex cursor-pointer items-start gap-3 text-mist">
             <input type="checkbox" name={name} defaultChecked={props[name]} disabled={pending}
-              className="mt-0.5 size-4 shrink-0 accent-accent" />
+              className="mt-0.5 size-5 shrink-0 accent-gold" />
             {label}
           </label>
         </section>
@@ -81,13 +81,13 @@ export function ParticipationBreak({ pausedUntil }: { pausedUntil: string | null
   }
 
   return (
-    <section id="participation" className="rounded-xl border border-gold/25 bg-surface p-5 sm:p-6">
-      <h2 className="flex items-center gap-3 font-semibold">
-        <HeartHandshake size={19} className="shrink-0 text-gold" /> Responsible participation
+    <section id="participation" className="casino-panel scroll-mt-24 rounded-xl p-5 sm:p-6">
+      <h2 className="flex items-center gap-3 type-section">
+        <HeartHandshake className="size-5 shrink-0 text-gold" aria-hidden /> Take a break
       </h2>
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-mist">
+      <p className="mt-3 max-w-2xl leading-relaxed text-mist">
         Self-exclusion blocks new table entries. Existing entries stay in place, and you can still sign in, view results and contact support.{" "}
-        <Link href="/responsible-gaming" className="text-accent hover:underline">Learn more</Link>
+        <Link href="/responsible-gaming" className="font-bold text-gold-bright hover:underline">Learn more</Link>
       </p>
       {until ? (
         <FormStatus tone="info" className="mt-5" message={`Self-exclusion active until ${new Date(until).toUTCString()}. This break cannot be ended early.`} />
@@ -103,9 +103,9 @@ export function ParticipationBreak({ pausedUntil }: { pausedUntil: string | null
               </SelectInput>
             </Field>
           </div>
-          <label className="flex cursor-pointer items-start gap-3 text-sm">
+          <label className="flex cursor-pointer items-start gap-3">
             <input type="checkbox" required disabled={pending} checked={confirmed} onChange={(e) => setConfirmed(e.target.checked)}
-              className="mt-0.5 size-4 shrink-0 accent-accent" />
+              className="mt-0.5 size-5 shrink-0 accent-gold" />
             I understand this starts immediately and cannot be ended early.
           </label>
           {error && <FormStatus tone="error" message={error} />}

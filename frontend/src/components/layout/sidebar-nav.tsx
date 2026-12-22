@@ -10,53 +10,80 @@ export interface SidebarItem {
   href: string;
   label: string;
   icon: LucideIcon;
-  badge?: string | number;
 }
 
-export function SidebarNav({
-  items,
-  admin,
-}: {
-  items: (Omit<SidebarItem, "icon"> & { icon: ReactNode })[];
-  admin: boolean;
-}) {
-  const pathname = usePathname();
+export type RenderedItem = Omit<SidebarItem, "icon"> & { icon: ReactNode };
 
+const roots = ["/dashboard", "/admin"];
+const matches = (href: string, path: string) => path === href || (!roots.includes(href) && path.startsWith(`${href}/`));
+
+const deskGroups = [
+  { title: "The floor", paths: ["", "/tables", "/participants", "/bids", "/draws", "/results"] },
+  { title: "Players and credits", paths: ["/users", "/wallets", "/transactions", "/payouts"] },
+  { title: "Service", paths: ["/content", "/notifications", "/support"] },
+  { title: "Control", paths: ["/compliance", "/security", "/audit-logs", "/settings"] },
+];
+
+/** Pit-desk navigation, grouped by the job staff are doing. */
+export function AdminNav({ items }: { items: RenderedItem[] }) {
+  const path = usePathname();
   return (
-    <nav className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1" aria-label={admin ? "Admin navigation" : "Member navigation"}>
-      {items.map((item, index) => {
-        const active = pathname === item.href || (
-          !["/dashboard", "/admin"].includes(item.href) && pathname.startsWith(`${item.href}/`)
-        );
-        const startsGroup = admin && (item.href === "/admin/content" || item.href === "/admin/security");
+    <nav aria-label="Admin navigation" className="space-y-4">
+      {deskGroups.map((group) => {
+        const visible = items.filter((item) => group.paths.includes(item.href.slice("/admin".length)));
+        if (!visible.length) return null;
         return (
-          <Link
-            key={item.href}
-            href={item.href}
-            aria-current={active ? "page" : undefined}
-            onClick={(event) => {
-              const menu = event.currentTarget.closest("details");
-              if (menu) menu.open = false;
-            }}
+          <div key={group.title}>
+            <p className="px-3 pb-1 text-[0.8125rem] font-semibold text-gold">{group.title}</p>
+            <ul className="grid gap-0.5 max-lg:sm:grid-cols-2">
+              {visible.map((item) => {
+                const active = matches(item.href, path);
+                return (
+                  <li key={item.href}>
+                    <Link href={item.href} aria-current={active ? "page" : undefined}
+                      onClick={(event) => {
+                        const menu = event.currentTarget.closest("details");
+                        if (menu) menu.open = false;
+                      }}
+                      className={cn(
+                        "flex min-h-10 items-center gap-3 rounded-lg px-3 text-[0.9375rem] font-semibold transition",
+                        active ? "bg-accent text-[#150b2b]" : "text-paper/75 hover:bg-white/6 hover:text-paper",
+                      )}>
+                      {item.icon}{item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        );
+      })}
+    </nav>
+  );
+}
+
+const memberFamilies = [
+  ["/dashboard", "/dashboard/my-tables", "/dashboard/results", "/dashboard/activity"],
+  ["/dashboard/wallet", "/dashboard/transactions", "/dashboard/bids"],
+  ["/dashboard/profile", "/dashboard/security", "/dashboard/settings", "/dashboard/notifications", "/dashboard/support"],
+];
+
+/** Sibling pages for the member area, as a tab strip under the page title. */
+export function MemberTabs({ items }: { items: RenderedItem[] }) {
+  const path = usePathname();
+  const family = memberFamilies.find((paths) => paths.some((href) => matches(href, path)));
+  if (!family) return null;
+  return (
+    <nav aria-label="Section" className="no-scrollbar -mx-4 mt-5 flex gap-1 overflow-x-auto border-b border-gold/20 px-4 sm:mx-0 sm:px-0">
+      {items.filter((item) => family.includes(item.href)).map((item) => {
+        const active = matches(item.href, path);
+        return (
+          <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-xl border border-transparent px-3 transition",
-              admin ? "min-h-10 py-2 text-sm font-medium" : "min-h-12 py-2 text-base font-bold",
-              index === 5 && !admin && "lg:mt-4",
-              startsGroup && "mt-4",
-              active
-                ? admin
-                  ? "border-accent-2/30 bg-accent-2/15 text-violet-200 shadow-[inset_3px_0_0_#8B5CF6]"
-                  : "border-gold/40 bg-gold/15 text-gold-bright"
-                : "text-mist hover:bg-white/5 hover:text-paper",
-            )}
-          >
-            {item.icon}
-            <span className="flex-1">{item.label}</span>
-            {item.badge !== undefined ? (
-              <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs font-semibold">
-                {item.badge}
-              </span>
-            ) : null}
+              "flex min-h-12 shrink-0 items-center gap-2 border-b-[3px] px-3.5 font-bold transition",
+              active ? "border-gold text-gold-bright" : "border-transparent text-mist hover:text-paper",
+            )}>
+            {item.icon}{item.label}
           </Link>
         );
       })}

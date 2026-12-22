@@ -21,8 +21,8 @@ export default async function CryptoWalletPage({ searchParams }: { searchParams:
   return (
     <DashboardShell title="Crypto Balance" description="Your crypto, kept completely separate from demo credits." badge="Finance" icon={Bitcoin} items={dashboardSidebarItems}>
       <WalletTabs active={path} />
-      <div role="note" className="mb-6 flex gap-3 rounded-2xl border border-gold/30 bg-gold/8 p-4 text-sm text-gold">
-        <Lock className="mt-0.5 size-4 shrink-0" />
+      <div role="note" className="mb-6 flex gap-3 rounded-xl border border-gold/45 bg-[#33260d] p-4 leading-7 text-gold-bright">
+        <Lock className="mt-1.5 size-4 shrink-0" />
         <p>
           Adding, withdrawing and playing with crypto is switched off for now. It stays off until all the required legal approvals are in place.
           MegaDraw will never ask for your private keys or recovery phrase.
@@ -35,15 +35,15 @@ export default async function CryptoWalletPage({ searchParams }: { searchParams:
             footer={
               <div className="space-y-2">
                 <div className="flex gap-2">
-                  <Button size="sm" variant="outline" disabled title="Disabled until a provider is approved"><ArrowDownToLine className="size-4" />Deposit</Button>
-                  <Button size="sm" variant="outline" disabled title="Disabled until a provider is approved"><ArrowUpFromLine className="size-4" />Withdraw</Button>
+                  <Button variant="outline" disabled title="Disabled until a provider is approved"><ArrowDownToLine className="size-4" />Deposit</Button>
+                  <Button variant="outline" disabled title="Disabled until a provider is approved"><ArrowUpFromLine className="size-4" />Withdraw</Button>
                 </div>
-                <p className="text-sm text-mist">Coming later</p>
+                <p className="text-sm text-mist">Turned off</p>
               </div>
             } />
         ))}
       </div>
-      <h2 className="mt-8 mb-3 text-xl font-semibold">Crypto activity</h2>
+      <h2 className="mt-8 mb-3 type-section">Crypto activity</h2>
       <TransactionTable items={history.items} empty="No crypto activity yet." />
       <HistoryPages path={path} page={page} hasMore={page < history.pagination.pages} />
     </DashboardShell>

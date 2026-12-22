@@ -6,7 +6,7 @@ import { requireAdminUser } from "@/features/admin/admin-gate";
 import { formatDateTime } from "@/lib/format";
 import { listAdminDraws } from "@/services/admin";
 
-export const metadata = { title: "Admin · Results" };
+export const metadata = { title: "Results" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminResultsPage({ searchParams }: { searchParams: Promise<{ page?: string }> }) {
@@ -23,18 +23,18 @@ export default async function AdminResultsPage({ searchParams }: { searchParams:
       items={adminSidebarFor(user.role)}
       variant="admin"
     >
-      <div className="overflow-x-auto rounded-xl border border-line bg-surface/50">
+      <div className="desk-table casino-panel overflow-x-auto rounded-xl">
         <table className="w-full text-sm">
-          <thead className="bg-ink-2/80 text-[11px] uppercase tracking-[0.14em] text-mist">
+          <thead>
             <tr>
-              <th className="px-4 py-3 text-left">Draw</th>
-              <th className="px-4 py-3 text-left">Table</th>
-              <th className="px-4 py-3 text-left">Winners</th>
-              <th className="px-4 py-3 text-left">Published</th>
-              <th className="px-4 py-3 text-left">Proof</th>
+              <th>Draw</th>
+              <th>Table</th>
+              <th>Winners</th>
+              <th>Published</th>
+              <th>Proof</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-line-soft">
             {draws.length === 0 ? (
               <tr>
                 <td colSpan={5} className="px-4 py-6 text-center text-mist">
@@ -47,7 +47,7 @@ export default async function AdminResultsPage({ searchParams }: { searchParams:
                   <td className="px-4 py-3">
                     <Link
                       href={`/admin/draws/${draw.id}`}
-                      className="font-mono text-xs whitespace-nowrap text-accent hover:underline"
+                      className="font-mono text-[0.8125rem] whitespace-nowrap text-accent hover:underline"
                     >
                       {draw.identifier}
                     </Link>

@@ -16,11 +16,11 @@ export function AuditEvents({ entries }: { entries: AuditLogEntry[] }) {
             >
               {entry.action}
             </Link>
-            <time dateTime={entry.createdAt} className="text-xs text-mist">
+            <time dateTime={entry.createdAt} className="text-[0.8125rem] text-mist">
               {formatDateTime(entry.createdAt)}
             </time>
           </div>
-          <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-[1fr_1fr_0.6fr]">
+          <dl className="mt-3 grid gap-2 text-[0.8125rem] sm:grid-cols-[1fr_1fr_0.6fr]">
             <div>
               <dt className="text-mist">Actor</dt>
               <dd>
@@ -45,7 +45,7 @@ export function AuditEvents({ entries }: { entries: AuditLogEntry[] }) {
               <dd>{entry.ip || "—"}</dd>
             </div>
           </dl>
-          <details className="mt-3 text-xs text-mist">
+          <details className="mt-3 text-[0.8125rem] text-mist">
             <summary>Event details</summary>
             <p className="my-2">{entry.userAgent || "No user agent"}</p>
             <pre className="whitespace-pre-wrap rounded-lg bg-ink-2 p-3 text-paper">

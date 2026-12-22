@@ -5,15 +5,14 @@ export const metadata = { title: "About" };
 
 export default function AboutPage() {
   return (
-    <PageIntro placement="about" kicker="About" title={`What ${site.name} is`}>
+    <PageIntro placement="about" title={`What ${site.name} is`}>
       <p>
-        {site.name} is a table-based draw platform. Participants join rooms with a published
-        capacity. Administrators configure how many placements a draw will publish. Those
-        values live on the server and are written into an audit history.
+        {site.name} is an online draw room styled like a casino floor. You pick a table, take a seat and
+        wait for the draw. Each table has a set number of seats and winners, and both are shown before you join.
       </p>
       <p>
-        All tables are free demonstrations. It is not a licensed
-        gambling product and does not move money.
+        Everything runs on demo credits, which have no cash value. Some tables are free and others use demo credits
+        for entry fees and bids. {site.name} is not a licensed gambling product and does not move money.
       </p>
     </PageIntro>
   );

@@ -10,7 +10,7 @@ export const metadata = { title: "Transactions" };
 export const dynamic = "force-dynamic";
 
 const path = "/dashboard/transactions";
-const filters = { all: "All", internal: "Internal credits", crypto: "Crypto" };
+const filters = { all: "All", internal: "Demo credits", crypto: "Crypto" };
 
 export default async function TransactionsPage({ searchParams }: { searchParams: HistoryQuery }) {
   const query = await searchParams;
@@ -18,10 +18,10 @@ export default async function TransactionsPage({ searchParams }: { searchParams:
   const page = pageNumber(query.page);
   const history = await memberData(path, getMyTransactions({ page, kind: filter === "all" ? undefined : filter as "internal" | "crypto" }));
   return (
-    <DashboardShell title="Transactions" description="Your immutable ledger history. Amounts show the effect on your available and reserved balances." badge="Ledger" icon={ReceiptText} items={dashboardSidebarItems}>
+    <DashboardShell title="Credit history" description="Everything that went in or out of your balance. Held credits are set aside for your tables." badge="Ledger" icon={ReceiptText} items={dashboardSidebarItems}>
       <HistoryFilters filters={filters} active={filter} path={path} />
       <TransactionTable items={history.items} />
-      <p className="mt-3 text-xs text-mist">{history.pagination.total} committed entries. Corrections appear as separate compensating entries and never overwrite history.</p>
+      <p className="mt-3 text-mist">{history.pagination.total} entries. Mistakes are fixed with a new entry, so nothing is ever erased.</p>
       <HistoryPages path={path} page={page} filter={filter} hasMore={page < history.pagination.pages} />
     </DashboardShell>
   );

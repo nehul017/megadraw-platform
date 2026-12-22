@@ -15,7 +15,7 @@ export default async function NotificationsPage() {
   return (
     <DashboardShell
       title="Notifications"
-      description="Manage how MegaDraw sends account alerts, table updates and draw results."
+      description="Table updates, draw results and account alerts."
       badge="Inbox"
       icon={BellRing}
       items={dashboardSidebarItems}

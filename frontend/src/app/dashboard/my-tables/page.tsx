@@ -12,7 +12,7 @@ import { getMyParticipation } from "@/services/me";
 export const metadata = { title: "My tables" };
 const path = "/dashboard/my-tables";
 const filters = {
-  all: "All", active: "Active", completed: "Completed", cancelled: "Cancelled", withdrawn: "Withdrawn",
+  all: "All", active: "Active", completed: "Finished", cancelled: "Cancelled", withdrawn: "Left",
 };
 
 export default async function MyTablesPage({ searchParams }: { searchParams: HistoryQuery }) {
@@ -27,17 +27,17 @@ export default async function MyTablesPage({ searchParams }: { searchParams: His
   });
   const page = Math.min(pageNumber(query.page), Math.ceil(filtered.length / 12) || 1);
   return (
-    <DashboardShell title="My tables" description="Review your entries and open a table for live details."
+    <DashboardShell title="My tables" description="Every table you have joined. Open one to see it live."
       badge="Participation" icon={Table2} items={dashboardSidebarItems}>
       <HistoryFilters filters={filters} active={filter} path={path} />
       {filtered.length === 0 ? (
         <EmptyState icon={Table2} title={items.length ? "No matching tables" : "No tables yet"}
-          action={<ButtonLink href="/dashboard/tables" size="sm">Explore tables</ButtonLink>} />
+          action={<ButtonLink href="/dashboard/tables" variant="gold">Find a table</ButtonLink>} />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
+        <div className="grid gap-4 lg:grid-cols-2 2xl:grid-cols-3">
           {filtered.slice((page - 1) * 12, page * 12).map(({ id, table, joinedAt, status }) =>
             table ? <MemberTable key={id} table={table} joinedAt={joinedAt} withdrawn={status === "withdrawn"} /> :
-              <p key={id} className="rounded-xl border p-5 text-sm text-mist">Archived table · Joined {formatDateTime(joinedAt)}</p>,
+              <p key={id} className="casino-panel rounded-xl p-5 text-mist">Archived table, joined {formatDateTime(joinedAt)}</p>,
           )}
         </div>
       )}

@@ -50,8 +50,8 @@ export function ProfileForm({ user, mobileVerified }: { user: PublicUser; mobile
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-xl border border-line bg-surface p-5 sm:p-6">
-      <h2 className="mb-4 font-semibold">Personal details</h2>
+    <form onSubmit={onSubmit} className="casino-panel rounded-xl p-5 sm:p-6">
+      <h2 className="mb-5 type-section">Personal details</h2>
       <div className="grid gap-5 md:grid-cols-2">
         <Field label="Full name" htmlFor="fullName">
           <TextInput id="fullName" name="fullName" autoComplete="name" minLength={2} maxLength={120} defaultValue={user.fullName} required />
@@ -68,7 +68,7 @@ export function ProfileForm({ user, mobileVerified }: { user: PublicUser; mobile
           <TextInput id="mobileNumber" name="mobileNumber" type="tel" autoComplete="tel"
             minLength={8} maxLength={20} value={mobile} onChange={(e) => setMobile(e.target.value)} required />
         </Field>
-        <Field label="Avatar accent" htmlFor="avatarColor">
+        <Field label="Chip colour" htmlFor="avatarColor">
           <SelectInput id="avatarColor" name="avatarColor" defaultValue={user.avatarColor ?? "emerald"}>
             {colors.map((c) => (
               <option key={c.value} value={c.value}>
@@ -83,7 +83,7 @@ export function ProfileForm({ user, mobileVerified }: { user: PublicUser; mobile
       {success ? <FormStatus tone="success" message={success} className="mt-5" /> : null}
 
       <div className="mt-6 flex justify-end">
-        <Button type="submit" disabled={pending}>
+        <Button type="submit" size="lg" disabled={pending}>
           {pending ? "Saving…" : "Save changes"}
         </Button>
       </div>

@@ -1,13 +1,14 @@
 "use client";
 
-import { ContactShadows, Environment, Html, Lightformer, Sparkles } from "@react-three/drei";
+import { ContactShadows, Environment, Lightformer, Sparkles } from "@react-three/drei";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import {
   CanvasTexture,
   MathUtils,
   Shape,
   SRGBColorSpace,
+  Vector3,
   type Group,
   type MeshStandardMaterial,
   type Texture,
@@ -19,11 +20,11 @@ import { TableCenterPlaque, type CasinoTableInfo } from "./table-center-plaque";
 
 const FELT_TOP = 0.06;
 const DECOR_BALLS = [
-  { n: "7", color: "#18d69a" },
-  { n: "12", color: "#d9b46a" },
-  { n: "3", color: "#8555ef" },
-  { n: "24", color: "#27d8dc" },
-  { n: "9", color: "#f87171" },
+  { n: "7", color: "#23a36e" },
+  { n: "12", color: "#d4a955" },
+  { n: "3", color: "#7a50e6" },
+  { n: "24", color: "#3f7bd6" },
+  { n: "9", color: "#cf3f4b" },
 ];
 
 function outline(rx: number, rz: number, stadium: boolean, hole = false) {
@@ -74,7 +75,7 @@ function useFeltTexture(rx: number, rz: number, theme: TableTheme) {
       grain.data[i + 2] += n;
     }
     ctx.putImageData(grain, 0, 0);
-    ctx.strokeStyle = "rgba(217,180,106,.55)";
+    ctx.strokeStyle = "rgba(233,191,105,.6)";
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.ellipse(w / 2, h / 2, w * 0.4, h * 0.38, 0, 0, Math.PI * 2);
@@ -83,11 +84,11 @@ function useFeltTexture(rx: number, rz: number, theme: TableTheme) {
     ctx.beginPath();
     ctx.ellipse(w / 2, h / 2, w * 0.385, h * 0.36, 0, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.fillStyle = "rgba(217,180,106,.45)";
-    ctx.font = `700 ${Math.round(h * 0.05)}px ui-sans-serif, system-ui, sans-serif`;
+    ctx.fillStyle = "rgba(233,191,105,.62)";
+    ctx.font = `400 ${Math.round(h * 0.075)}px Limelight, serif`;
     ctx.textAlign = "center";
-    ctx.letterSpacing = "12px";
-    ctx.fillText("MEGADRAW", w / 2, h * 0.86);
+    ctx.letterSpacing = "6px";
+    ctx.fillText("MegaDraw", w / 2, h * 0.215);
     const texture = new CanvasTexture(canvas);
     texture.colorSpace = SRGBColorSpace;
     // Extrude cap UVs are in world units; map the canvas onto the table footprint.
@@ -159,7 +160,7 @@ function TableBody({ shape, theme, hovered }: { shape: TableShape; theme: TableT
       </mesh>
       <mesh castShadow>
         <extrudeGeometry args={[shapes.rail, { depth: 0.16, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.08, bevelSegments: 5, curveSegments: 64 }]} />
-        <meshStandardMaterial color="#2a1810" roughness={0.45} metalness={0.05} />
+        <meshStandardMaterial color="#2c130a" roughness={0.7} metalness={0} envMapIntensity={0.22} />
       </mesh>
       <mesh position={[0, 0, 0.02]}>
         <extrudeGeometry args={[shapes.outerTrim, { depth: 0.12, bevelEnabled: true, bevelSize: 0.02, bevelThickness: 0.02, bevelSegments: 2, curveSegments: 64 }]} />
@@ -194,7 +195,7 @@ function DrawDais({ shape, drawState, reduced }: { shape: TableShape; drawState:
     });
   });
   return (
-    <group position={[0, FELT_TOP, -rz * 0.42]}>
+    <group position={[0, FELT_TOP, rz * 0.02]} scale={1.4}>
       <mesh position={[0, 0.03, 0]} receiveShadow>
         <cylinderGeometry args={[0.62, 0.7, 0.06, 48]} />
         <meshStandardMaterial color="#f0cf86" metalness={0.85} roughness={0.28} emissive="#3a2a08" emissiveIntensity={0.35} />
@@ -202,6 +203,10 @@ function DrawDais({ shape, drawState, reduced }: { shape: TableShape; drawState:
       <mesh position={[0, 0.07, 0]}>
         <cylinderGeometry args={[0.55, 0.55, 0.02, 48]} />
         <meshStandardMaterial color="#05140e" roughness={0.4} metalness={0.3} />
+      </mesh>
+      <mesh position={[0, 0.34, 0]}>
+        <sphereGeometry args={[0.6, 48, 32]} />
+        <meshPhysicalMaterial color="#fff6e0" transparent opacity={0.13} roughness={0.04} metalness={0} clearcoat={1} depthWrite={false} />
       </mesh>
       <group ref={group}>
         {DECOR_BALLS.map((ball, i) => {
@@ -224,21 +229,51 @@ function DrawDais({ shape, drawState, reduced }: { shape: TableShape; drawState:
   );
 }
 
+// Clay chips: coloured edge, eight pale edge spots and a pale inlay.
 function ChipStack({ position, count, color }: { position: [number, number, number]; count: number; color: string }) {
   return (
     <group position={position}>
       {Array.from({ length: count }, (_, i) => (
-        <group key={i} position={[(i % 2) * 0.012, 0.022 + i * 0.034, 0]} rotation={[0, i * 0.6, 0]}>
+        <group key={i} position={[(i % 2) * 0.014, 0.024 + i * 0.044, (i % 3) * 0.008]} rotation={[0, i * 0.6, 0]}>
           <mesh castShadow>
-            <cylinderGeometry args={[0.13, 0.13, 0.03, 28]} />
-            <meshStandardMaterial color={color} roughness={0.35} metalness={0.15} />
+            <cylinderGeometry args={[0.15, 0.15, 0.038, 32]} />
+            <meshStandardMaterial color={color} roughness={0.42} metalness={0.05} />
           </mesh>
-          <mesh position={[0, 0.0155, 0]}>
-            <cylinderGeometry args={[0.085, 0.085, 0.002, 28]} />
-            <meshStandardMaterial color="#f8fafc" roughness={0.4} />
+          {Array.from({ length: 6 }, (_, spot) => {
+            const angle = (spot / 6) * Math.PI * 2;
+            return (
+              <mesh key={spot} position={[Math.cos(angle) * 0.139, 0, Math.sin(angle) * 0.139]} rotation={[0, -angle, 0]}>
+                <boxGeometry args={[0.028, 0.0395, 0.05]} />
+                <meshStandardMaterial color="#f7f0e0" roughness={0.5} />
+              </mesh>
+            );
+          })}
+          <mesh position={[0, 0.0196, 0]}>
+            <cylinderGeometry args={[0.092, 0.092, 0.002, 32]} />
+            <meshStandardMaterial color="#f7f0e0" roughness={0.45} />
           </mesh>
         </group>
       ))}
+    </group>
+  );
+}
+
+// A padded club chair facing the table.
+function Chair({ x, z, color, lit }: { x: number; z: number; color: string; lit: boolean }) {
+  return (
+    <group position={[x, -0.5, z]} rotation={[0, Math.atan2(x, z), 0]}>
+      <mesh castShadow receiveShadow>
+        <cylinderGeometry args={[0.38, 0.4, 0.2, 32]} />
+        <meshStandardMaterial color={color} roughness={0.85} envMapIntensity={0.35} />
+      </mesh>
+      <mesh position={[0, 0.3, 0]} rotation={[Math.PI / 2, 0, Math.PI * 0.08]} castShadow>
+        <torusGeometry args={[0.45, 0.13, 14, 36, Math.PI * 0.84]} />
+        <meshStandardMaterial color={color} roughness={0.6} envMapIntensity={0.9} />
+      </mesh>
+      <mesh position={[0, 0.42, 0]} rotation={[Math.PI / 2, 0, Math.PI * 0.08]}>
+        <torusGeometry args={[0.47, 0.018, 8, 36, Math.PI * 0.84]} />
+        <meshStandardMaterial color="#e9c06c" metalness={0.9} roughness={0.25} emissive={lit ? "#f5d998" : "#3a2a08"} emissiveIntensity={lit ? 1.6 : 0.3} />
+      </mesh>
     </group>
   );
 }
@@ -251,8 +286,8 @@ function CameraRig({ shape, drawState, reduced, compact }: { shape: TableShape; 
     const aspect = size.width / Math.max(1, size.height);
     const elevation = MathUtils.degToRad(compact ? 62 : 54);
     const hfov = 2 * Math.atan(Math.tan(fov / 2) * aspect);
-    const byWidth = (rx + 1.05) / Math.tan(hfov / 2);
-    const byHeight = ((rz + 1.05) * Math.sin(elevation) + 0.7) / Math.tan(fov / 2);
+    const byWidth = (rx + 1.35) / Math.tan(hfov / 2);
+    const byHeight = ((rz + 1.3) * Math.sin(elevation) + 0.25) / Math.tan(fov / 2);
     const zoom = drawState === "drawing" ? 0.86 : 1;
     const distance = Math.max(byWidth, byHeight) * 1.02 * zoom;
     return { y: distance * Math.sin(elevation), z: distance * Math.cos(elevation) };
@@ -270,7 +305,7 @@ function CameraRig({ shape, drawState, reduced, compact }: { shape: TableShape; 
       camera.position.y = MathUtils.damp(camera.position.y, target.y, 2.2, delta);
       camera.position.z = MathUtils.damp(camera.position.z, target.z, 2.2, delta);
     }
-    camera.lookAt(0, 0, 0);
+    camera.lookAt(0, 0, 0.45);
   });
   return null;
 }
@@ -282,6 +317,28 @@ function Invalidate({ deps }: { deps: unknown[] }) {
     // Re-render on demand when inputs change in reduced-motion mode.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [invalidate, ...deps]);
+  return null;
+}
+
+type Anchor = [number, number, number];
+
+// Keeps the DOM seat markers glued to their places on the 3D rail.
+function Projector({ anchors, layer }: { anchors: Anchor[]; layer: RefObject<HTMLDivElement | null> }) {
+  const point = useMemo(() => new Vector3(), []);
+  useFrame(({ camera, size }) => {
+    const nodes = layer.current?.children;
+    if (!nodes) return;
+    camera.updateMatrixWorld();
+    anchors.forEach((anchor, i) => {
+      const node = nodes[i] as HTMLElement | undefined;
+      if (!node) return;
+      point.set(...anchor).project(camera);
+      const x = ((point.x + 1) / 2) * size.width;
+      const y = ((1 - point.y) / 2) * size.height;
+      node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%)`;
+      node.style.visibility = "visible";
+    });
+  });
   return null;
 }
 
@@ -301,9 +358,16 @@ export function CasinoTableScene({ shape, theme, seats, info, reduced, compact, 
   const colors = themeColors[theme];
   const drawState = info.drawState ?? "idle";
   const winners = seats.filter((s) => s.winnerRank);
+  const layer = useRef<HTMLDivElement>(null);
+  const anchors = seats.map((_, index): Anchor => {
+    const p = seatPoint(index, seats.length, shape);
+    return [p.x * (rx + 0.62), 0.32, p.y * (rz + 0.62)];
+  });
+  if (showPlaque) anchors.push([0, FELT_TOP + 0.02, rz * 0.6]);
   useEffect(() => () => { document.body.style.cursor = ""; }, []);
 
   return (
+    <div className="absolute inset-0">
     <Canvas
       dpr={compact ? [1, 1.25] : [1, 1.75]}
       shadows={!compact}
@@ -333,13 +397,13 @@ export function CasinoTableScene({ shape, theme, seats, info, reduced, compact, 
         shadow-mapSize-height={1024}
         shadow-bias={-0.0004}
       />
-      <pointLight position={[-rx - 1, 1.2, 0]} color="#8555ef" intensity={8} distance={7} />
-      <pointLight position={[rx + 1, 1.2, 0]} color="#27d8dc" intensity={6} distance={7} />
+      <pointLight position={[-rx - 1, 1.2, 0]} color="#8a63f2" intensity={14} distance={8} />
+      <pointLight position={[rx + 1, 1.2, 0]} color="#f0b75a" intensity={11} distance={8} />
       <Environment resolution={compact ? 64 : 128} frames={1} environmentIntensity={1.35}>
         <Lightformer form="rect" intensity={3} color="#fff7e6" position={[0, 5, 0]} rotation-x={Math.PI / 2} scale={[6, 3, 1]} />
         <Lightformer form="ring" intensity={2.6} color="#ffe2a0" position={[-4, 2, 3]} scale={[3, 3, 1]} />
         <Lightformer form="rect" intensity={2.2} color="#fff1d0" position={[0, 1.5, 6]} scale={[10, 1.2, 1]} />
-        <Lightformer form="circle" intensity={1.4} color="#18d69a" position={[4, 2, -2]} scale={[2, 2, 1]} />
+        <Lightformer form="circle" intensity={1.4} color="#8a63f2" position={[4, 2, -2]} scale={[2, 2, 1]} />
       </Environment>
 
       <group
@@ -355,18 +419,10 @@ export function CasinoTableScene({ shape, theme, seats, info, reduced, compact, 
         const chip: [number, number, number] = [p.x * (rx - 0.55), FELT_TOP, p.y * (rz - 0.5)];
         return (
           <group key={seat.seatNumber}>
+            <Chair x={p.x * (rx + 1.02)} z={p.y * (rz + 1.02)} color={colors.leather} lit={Boolean(seat.isYou || seat.winnerRank)} />
             {seat.occupied && (
-              <ChipStack position={chip} count={seat.hasBid ? 4 : 1} color={seat.hasBid ? "#d9b46a" : colors.chip} />
+              <ChipStack position={chip} count={seat.hasBid ? 4 : 1} color={seat.hasBid ? "#c3923c" : colors.chip} />
             )}
-            <Html
-              center
-              position={[p.x * (rx + 0.62), 0.32, p.y * (rz + 0.62)]}
-              zIndexRange={[30, 10]}
-              aria-hidden
-              style={{ pointerEvents: "auto" }}
-            >
-              <CasinoPlayerSeat seat={seat} compact={compact} />
-            </Html>
             {seat.winnerRank && !reduced ? (
               <Sparkles
                 position={[p.x * (rx + 0.4), 0.5, p.y * (rz + 0.4)]}
@@ -381,11 +437,7 @@ export function CasinoTableScene({ shape, theme, seats, info, reduced, compact, 
         );
       })}
 
-      {showPlaque && (
-        <Html center position={[0, FELT_TOP + 0.02, rz * 0.18]} zIndexRange={[25, 5]} aria-hidden>
-          <TableCenterPlaque info={info} compact={compact} />
-        </Html>
-      )}
+      <Projector anchors={anchors} layer={layer} />
 
       {!reduced && (
         <Sparkles
@@ -402,5 +454,16 @@ export function CasinoTableScene({ shape, theme, seats, info, reduced, compact, 
         <ContactShadows position={[0, -2.25, 0]} opacity={0.55} scale={rx * 3.2} blur={2.6} far={3} color="#000000" />
       )}
     </Canvas>
+    <div ref={layer} role="list" aria-label="Seats" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {seats.map((seat) => (
+        <div key={seat.seatNumber} className="pointer-events-auto invisible absolute top-0 left-0">
+          <CasinoPlayerSeat seat={seat} compact={compact} />
+        </div>
+      ))}
+      {showPlaque && (
+        <div role="presentation" className="invisible absolute top-0 left-0"><TableCenterPlaque info={info} compact={compact} /></div>
+      )}
+    </div>
+    </div>
   );
 }

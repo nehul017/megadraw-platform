@@ -7,46 +7,7 @@ export const site = {
   supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? "",
 } as const;
 
-export const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/tables", label: "Play Tables" },
-  { href: "/dashboard/my-tables", label: "My Tables" },
-  { href: "/draws", label: "Results" },
-  { href: "/dashboard/wallet", label: "Wallet" },
-  { href: "/help", label: "Help" },
-] as const;
-
-export const dashboardNavLinks = [
-  { href: "/dashboard", label: "Overview" },
-  { href: "/dashboard/tables", label: "Explore Tables" },
-  { href: "/dashboard/my-tables", label: "My Tables" },
-  { href: "/dashboard/results", label: "Results" },
-  { href: "/dashboard/notifications", label: "Notifications" },
-  { href: "/dashboard/profile", label: "Profile" },
-  { href: "/dashboard/security", label: "Security" },
-  { href: "/dashboard/support", label: "Support" },
-] as const;
-
-export const adminNavLinks = [
-  { href: "/admin", label: "Overview" },
-  { href: "/admin/tables", label: "Tables" },
-  { href: "/admin/draws", label: "Draws" },
-  { href: "/admin/results", label: "Results" },
-  { href: "/admin/users", label: "Users" },
-  { href: "/admin/notifications", label: "Notifications" },
-  { href: "/admin/audit-logs", label: "Audit Log" },
-  { href: "/admin/settings", label: "Settings" },
-] as const;
-
 export const footerLinks = {
-  explore: [
-    { href: "/", label: "Home" },
-    { href: "/tables", label: "Play Tables" },
-    { href: "/draws", label: "Upcoming Draws" },
-    { href: "/draws#history", label: "Results" },
-    { href: "/winners", label: "Winners" },
-    { href: "/how-it-works", label: "How to Play" },
-  ],
   platform: [
     { href: "/about", label: "About Us" },
     { href: "/faq", label: "Questions" },

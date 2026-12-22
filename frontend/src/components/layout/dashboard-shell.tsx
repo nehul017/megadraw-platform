@@ -1,21 +1,11 @@
-import { ChevronDown, LogOut, PanelLeft, type LucideIcon } from "lucide-react";
+import { ChevronDown, LogOut, Menu, SquareArrowOutUpRight, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/logo";
-import { SidebarNav, type SidebarItem } from "@/components/layout/sidebar-nav";
 import { NotificationCenter } from "@/components/casino/notification-center";
-import { cn } from "@/lib/cn";
+import { AdminNav, MemberTabs, type SidebarItem } from "@/components/layout/sidebar-nav";
 
-export function DashboardShell({
-  title,
-  description,
-  badge,
-  icon: Icon,
-  items,
-  action,
-  children,
-  variant = "user",
-}: {
+interface ShellProps {
   title: string;
   description?: string;
   badge?: string;
@@ -24,88 +14,77 @@ export function DashboardShell({
   action?: ReactNode;
   children: ReactNode;
   variant?: "user" | "admin";
-}) {
-  const admin = variant === "admin";
-  const accent = admin ? "text-violet-300" : "text-accent";
-  const label = admin ? "Admin console" : "Member dashboard";
-  const adminPad = "px-4 sm:px-7 lg:px-8 xl:px-9";
-  const navigation = (
-    <SidebarNav
-      admin={admin}
-      items={items.map(({ icon: NavIcon, ...item }) => ({
-        ...item,
-        icon: <NavIcon aria-hidden className="size-[17px] shrink-0" />,
-      }))}
-    />
-  );
+}
 
+const rendered = (items: SidebarItem[]) =>
+  items.map(({ icon: Icon, ...item }) => ({ ...item, icon: <Icon aria-hidden className="size-4.5 shrink-0" /> }));
+
+export function DashboardShell({ variant = "user", ...props }: ShellProps) {
+  return variant === "admin" ? <PitDesk {...props} /> : <MemberPage {...props} />;
+}
+
+/** Member pages live inside the casino shell, so they only add a title and sibling tabs. */
+function MemberPage({ title, description, items, action, children }: ShellProps) {
   return (
-    <div className="min-h-screen" data-admin={admin ? "" : undefined}>
-    {!admin && <div aria-hidden className="marquee-lights opacity-80" />}
-    <header className={cn("border-b", admin ? "sticky top-0 z-30 border-line bg-[#080B12]/95 backdrop-blur" : "border-gold/20 bg-[linear-gradient(180deg,#0f261d,#08140f)]")}>
-      <div className={cn(admin ? adminPad : "wrap", "flex min-h-16 items-center gap-2 sm:gap-5")}>
-        <Logo className="mr-auto max-sm:scale-90 max-sm:origin-left" />
-        <Link href={admin ? "/dashboard" : "/tables"} className="hidden text-sm font-medium text-mist hover:text-paper sm:block">
-          {admin ? "Member dashboard" : "Browse tables"}
-        </Link>
-        <NotificationCenter />
-        <Link href="/logout" className="flex min-h-11 items-center gap-2 px-2 text-sm text-mist hover:text-paper" aria-label="Sign out">
-          <LogOut className="size-[18px]" /><span className="hidden sm:inline">Sign out</span>
-        </Link>
-      </div>
-    </header>
-    <main className={cn(
-      "grid items-start gap-5",
-      admin
-        ? `${adminPad} pt-5 pb-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-6 lg:pt-6`
-        : "wrap pt-5 pb-16 lg:grid-cols-[216px_minmax(0,1fr)] lg:gap-7 lg:pt-9",
-    )}>
-      <aside className={cn(
-        "hidden self-start overflow-auto p-2 lg:sticky lg:block",
-        admin
-          ? "max-h-[calc(100dvh-5.5rem)] rounded-2xl border border-line bg-[#111A2A] lg:top-20"
-          : "max-h-[calc(100dvh-7rem)] rounded-xl border border-line bg-ink-2 lg:top-24",
-      )}>
-        <p className={cn("px-3 text-[11px] font-bold tracking-[.13em] uppercase", accent, admin ? "pt-2 pb-2" : "pt-3 pb-4")}>
-          {label}
-        </p>
-        {navigation}
-      </aside>
-      <div className="min-w-0">
-        <details className="group mb-5 rounded-xl border border-line bg-ink-2 p-2 lg:hidden">
-          <summary className="flex min-h-10 list-none items-center gap-3 px-3 text-sm font-semibold [&::-webkit-details-marker]:hidden">
-            <PanelLeft className={cn("size-4", accent)} />
-            {label}
-            <ChevronDown className="ml-auto size-4 text-mist transition-transform group-open:rotate-180" />
-          </summary>
-          <div className="mt-2 border-t pt-2">
-            {navigation}
-            {admin && <Link href="/dashboard" className="mt-2 block border-t p-3 text-sm text-violet-300 sm:hidden">Member dashboard</Link>}
-          </div>
-        </details>
-        <header className={cn("flex flex-wrap items-center justify-between gap-x-4 gap-y-3", admin ? "mb-5" : "mb-6")}>
-          <div className="min-w-0 flex-1 basis-56">
-            <p className={cn("flex items-center gap-2 text-xs font-semibold tracking-[.12em] uppercase", accent, admin ? "mb-1.5" : "mb-2")}>
-              {Icon && <Icon className="size-4" aria-hidden />}
-              {badge || label}
-            </p>
-            <h1 className={cn(
-              "font-display leading-tight font-semibold [overflow-wrap:anywhere]",
-              admin ? "text-2xl sm:text-[1.75rem]" : "text-3xl sm:text-4xl",
-            )}>
-              {title}
-            </h1>
+    <main className="wrap pt-7 lg:pt-9">
+      <header>
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+          <div className="min-w-0">
+            <h1 className="type-page wrap-anywhere">{title}</h1>
+            {description && <p className="mt-2 max-w-3xl text-lg leading-relaxed text-mist">{description}</p>}
           </div>
           {action && <div className="flex max-w-full flex-wrap gap-2">{action}</div>}
-          {description && (
-            <p className={cn("w-full text-sm leading-relaxed text-mist", !admin && "sm:text-base")}>
-              {description}
-            </p>
-          )}
-        </header>
-        {children}
-      </div>
+        </div>
+        <MemberTabs items={rendered(items)} />
+      </header>
+      <div className="pt-6">{children}</div>
     </main>
+  );
+}
+
+/** Staff get a separate desk: own colours, own rail, denser type. */
+function PitDesk({ title, description, items, action, children }: ShellProps) {
+  const nav = <AdminNav items={rendered(items)} />;
+  return (
+    <div data-admin="" className="min-h-dvh lg:grid lg:grid-cols-[15.5rem_minmax(0,1fr)]">
+      <aside className="sticky top-0 hidden h-dvh flex-col border-r border-gold/20 bg-ink-2 lg:flex">
+        <div className="flex h-16 shrink-0 items-center border-b border-gold/20 px-5"><Logo /></div>
+        <div className="flex-1 overflow-y-auto px-2.5 py-4">{nav}</div>
+      </aside>
+      <div className="min-w-0">
+        <header className="sticky top-0 z-30 border-b border-gold/20 bg-ink-2">
+          <div className="flex h-16 items-center gap-2 px-4 sm:px-6 lg:px-8">
+            <Logo className="lg:hidden" />
+            <p className="hidden font-marquee text-xl text-gold lg:block">Pit desk</p>
+            <div className="ml-auto flex items-center gap-1 sm:gap-3">
+              <Link href="/" className="hidden min-h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold text-mist hover:text-paper sm:flex">
+                <SquareArrowOutUpRight className="size-4" aria-hidden /> Casino floor
+              </Link>
+              <NotificationCenter />
+              <Link href="/logout" aria-label="Sign out" className="flex min-h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold text-mist hover:text-paper">
+                <LogOut className="size-4.5" aria-hidden /><span className="hidden sm:inline">Sign out</span>
+              </Link>
+            </div>
+          </div>
+          <details className="group border-t border-gold/15 lg:hidden">
+            <summary className="flex min-h-12 list-none items-center gap-3 px-4 font-bold sm:px-6 [&::-webkit-details-marker]:hidden">
+              <Menu className="size-5 text-gold" aria-hidden /> Desk menu
+              <ChevronDown className="ml-auto size-5 text-mist transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <div className="max-h-[70dvh] overflow-y-auto border-t border-gold/15 px-2 py-4 sm:px-4">{nav}</div>
+          </details>
+        </header>
+        <main className="px-4 pt-6 pb-14 sm:px-6 lg:px-8">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-x-5 gap-y-3">
+            <div className="min-w-0">
+              <h1 className="text-[1.75rem] leading-tight font-extrabold wrap-anywhere sm:text-[2rem]">{title}</h1>
+              {description && <p className="mt-1 max-w-3xl text-[0.9375rem] leading-relaxed text-mist">{description}</p>}
+            </div>
+            {action && <div className="flex max-w-full flex-wrap gap-2">{action}</div>}
+          </div>
+          {children}
+        </main>
+      </div>
     </div>
   );
 }

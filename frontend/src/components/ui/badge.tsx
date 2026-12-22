@@ -1,12 +1,12 @@
 import { cn } from "@/lib/cn";
 
 const tones = {
-  emerald: "bg-accent/15 text-accent border-accent/30",
-  violet: "bg-accent-2/15 text-[#c4b1ff] border-accent-2/30",
-  gold: "bg-gold/15 text-gold border-gold/30",
-  slate: "bg-white/5 text-mist border-white/10",
-  rose: "bg-[#f87171]/10 text-[#fca5a5] border-[#f87171]/25",
-  sky: "bg-[#38bdf8]/10 text-[#7dd3fc] border-[#38bdf8]/25",
+  emerald: "bg-[#0d3524] text-[#8df0c2] border-[#4bcf96]/35",
+  violet: "bg-[#261947] text-[#d3c2ff] border-[#8a63f2]/45",
+  gold: "bg-[#33260d] text-gold-bright border-gold/40",
+  slate: "bg-black/45 text-mist border-white/12",
+  rose: "bg-[#3a151b] text-[#ffc2bc] border-rose/40",
+  sky: "bg-[#10294a] text-[#b5d6ff] border-sky/40",
 } as const;
 
 export type BadgeTone = keyof typeof tones;
@@ -25,13 +25,13 @@ export function Badge({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.06em]",
+        "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-[0.8125rem] leading-none font-bold whitespace-nowrap",
         tones[tone],
         className,
       )}
     >
       {pulse ? <span className="pulse-dot" /> : null}
-      {children}
+      {typeof children === "string" ? children.charAt(0).toUpperCase() + children.slice(1) : children}
     </span>
   );
 }

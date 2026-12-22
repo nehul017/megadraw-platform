@@ -1,15 +1,17 @@
-import { Hash, ShieldCheck, Trophy, Users } from "lucide-react";
+import { ArrowLeft, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DrawAnimation } from "@/components/casino/draw-animation";
+import { DrawTheatre } from "@/components/casino/draw-theatre";
 import { PrizePoolCard, WinnerDistribution } from "@/components/casino/finance-cards";
+import { drawStatusLabels } from "@/components/lobby/draw-board";
 import { Badge } from "@/components/ui/badge";
-import { credits } from "@/types/finance";
 import { DrawClock, WinnerReveal } from "@/features/draws/draw-stage";
-import { ApiError } from "@/services/api";
 import { VerificationBlock } from "@/features/draws/verification-report";
 import { formatDateTime } from "@/lib/format";
+import { ApiError } from "@/services/api";
 import { getDraw } from "@/services/tables";
+import { credits } from "@/types/finance";
 
 export async function generateMetadata({
   params,
@@ -20,7 +22,7 @@ export async function generateMetadata({
   if (!/^[a-f0-9]{24}$/i.test(id)) return { title: "Draw" };
   try {
     const { draw } = await getDraw(id);
-    return { title: `${draw.identifier} · Draw` };
+    return { title: `Draw ${draw.identifier}` };
   } catch {
     return { title: "Draw" };
   }
@@ -49,164 +51,104 @@ export default async function DrawDetailPage({
     ? results.map((r, i) => ({ placement: r.placement ?? i + 1, label: r.displayName, amount: amountByPlacement.get(r.placement ?? i + 1) }))
     : [];
 
-  return (
-    <main className="mx-auto w-full max-w-5xl px-5 py-14 sm:px-8">
-      <nav className="text-xs text-mist">
-        <Link href="/draws" className="hover:text-accent">
-          Draws
+  const status = drawStatusLabels[draw.status];
+  const facts: [string, React.ReactNode][] = [
+    ["Draw time", formatDateTime(draw.scheduledAt)],
+    ["Result posted", draw.publishedAt ? formatDateTime(draw.publishedAt) : draw.status === "cancelled" ? "Cancelled" : "Not yet"],
+    ["Winners", draw.winnerCount],
+    ["Players in the draw", draw.participantsSnapshotCount || "Counted when seats lock"],
+    ["Draw number", <span key="id" className="break-all">{draw.identifier}</span>],
+  ];
+  const header = (
+    <div className="flex flex-wrap items-start justify-between gap-3">
+      <div className="min-w-0">
+        <Link href="/draws" className="inline-flex min-h-11 items-center gap-2 font-semibold text-gold-bright hover:text-paper">
+          <ArrowLeft className="size-4.5" aria-hidden /> Draw room
         </Link>
-        <span className="mx-2">/</span>
-        <span className="text-paper">{draw.identifier}</span>
-      </nav>
-
-      <div className="mt-6 flex flex-wrap items-start justify-between gap-6">
-        <div className="min-w-0">
-          <p className="eyebrow">MegaDraw · {draw.isSample ? "Sample draw" : "Demo draw"}</p>
-          <h1 className="font-display mt-3 flex items-center gap-2 break-all text-2xl font-semibold tracking-tight text-paper sm:text-4xl">
-            <Hash className="h-6 w-6 text-accent" />
-            {draw.identifier}
-          </h1>
-          {table ? (
-            <p className="mt-2 text-sm text-mist">
-              For{" "}
-              <Link
-                href={`/tables/${table.slug}`}
-                className="text-paper hover:text-accent"
-              >
-                {table.name}
-              </Link>
-            </p>
-          ) : null}
-        </div>
-        <Badge
-          tone={
-            draw.status === "published"
-              ? "emerald"
-              : draw.status === "scheduled"
-                ? "gold"
-                : draw.status === "cancelled"
-                  ? "rose"
-                  : "violet"
-          }
-        >
-          {draw.status}
-        </Badge>
+        <h1 className="type-page wrap-anywhere">
+          {table ? <Link href={`/tables/${table.slug}`} className="hover:text-gold-bright">{table.name}</Link> : draw.tableName}
+        </h1>
       </div>
+      <div className="flex gap-2 pt-2">
+        <Badge tone={status.tone}>{status.label}</Badge>
+        {draw.isSample && <Badge tone="slate">Sample</Badge>}
+      </div>
+    </div>
+  );
 
-      {reveal.length > 0 && (
-        <div className="mt-8">
-          <DrawAnimation items={reveal} title={`${table?.name ?? draw.tableName} · verified result`} />
-        </div>
+  return (
+    <main className="wrap pt-4 lg:pt-5">
+      {reveal.length > 0 ? <DrawAnimation items={reveal} header={header} /> : (
+        <DrawTheatre header={header}>
+          {published ? <p className="type-table-title">Winners have been posted</p> : <DrawClock draw={draw} live size="lg" />}
+        </DrawTheatre>
       )}
 
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <section className="casino-panel rounded-xl p-5 sm:p-6">
+          <h2 className="mb-4 type-section">{published ? "Winners" : "What happens next"}</h2>
+          {published ? <WinnerReveal draw={draw} results={results} amounts={amountByPlacement} /> : (
+            <p className="max-w-prose leading-7 text-mist">{draw.status === "cancelled"
+              ? "This draw was cancelled, so there are no winners."
+              : "When the clock reaches zero, seats lock and the draw runs on our server. Winners appear here once the result has been checked and posted."}</p>
+          )}
+        </section>
+        <section className="casino-panel rounded-xl p-5 sm:p-6">
+          <h2 className="type-section">Draw details</h2>
+          <dl className="mt-2 divide-y">
+            {facts.map(([label, value]) => (
+              <div key={label} className="flex flex-wrap justify-between gap-x-6 gap-y-1 py-2.5">
+                <dt className="text-mist">{label}</dt><dd className="text-right font-bold">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      </div>
+
       {economy?.enabled && (
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        <div className="mt-4 grid items-start gap-4 md:grid-cols-2 xl:grid-cols-3">
           {settlement ? <PrizePoolCard economy={economy} final={settlement} /> : (
-            <section className="casino-panel rounded-2xl p-5">
-              <p className="type-label text-gold">Prize pool</p>
-              <p className="mt-3 text-sm text-mist">
-                {draw.status === "cancelled" ? "The draw was cancelled. Reserved joining fees and bids were returned to members’ wallets."
-                  : "The pool is settled by the server after the result is verified and published. No amounts are final until then."}
+            <section className="room-felt rounded-xl border border-gold/45 p-5 sm:p-6">
+              <h2 className="type-section">Prize pot</h2>
+              <p className="mt-3 leading-7 text-paper/85">
+                {draw.status === "cancelled" ? "The draw was cancelled. Reserved entry fees and bids were returned to members’ wallets."
+                  : "The pot is worked out by the server after the result is checked and posted. No amounts are final until then."}
               </p>
             </section>
           )}
           <WinnerDistribution economy={economy}
             final={(allocations ?? []).map((a) => ({ winnerNumber: a.winnerNumber, tier: a.tier, amount: a.amount }))} />
           {settlement && (
-            <section className="casino-panel rounded-2xl p-5 md:col-span-2">
-              <h2 className="type-label text-mist">Settlement record</h2>
-              <dl className="mt-3 grid gap-3 text-sm sm:grid-cols-4">
-                <div><dt className="text-mist">Entries captured</dt><dd className="font-semibold">{settlement.capturedEntries}</dd></div>
-                <div><dt className="text-mist">Entries released</dt><dd className="font-semibold">{settlement.releasedEntries}</dd></div>
-                <div><dt className="text-mist">Allocated</dt><dd className="font-semibold">{credits(settlement.allocated)}</dd></div>
-                <div><dt className="text-mist">Rounding remainder</dt><dd className="font-semibold">{credits(settlement.roundingRemainder)}</dd></div>
+            <section className="casino-panel rounded-xl p-5 sm:p-6 md:max-xl:col-span-2">
+              <h2 className="type-section">Settlement record</h2>
+              <dl className="mt-2 divide-y">
+                {([["Entries captured", settlement.capturedEntries], ["Entries released", settlement.releasedEntries],
+                  ["Allocated", credits(settlement.allocated)], ["Rounding remainder", credits(settlement.roundingRemainder)]] as const).map(([label, value]) => (
+                  <div key={label} className="flex justify-between gap-4 py-2.5"><dt className="text-mist">{label}</dt><dd className="font-bold">{value}</dd></div>
+                ))}
               </dl>
-              <p className="mt-3 break-all font-mono text-[11px] text-mist">Settlement hash {settlement.verificationHash}</p>
-              <p className="mt-2 text-xs text-mist">Demo credits only. Amounts were credited to internal demo wallets; no money or crypto was paid out.</p>
+              <p className="mt-3 text-xs break-all text-mist">Settlement hash {settlement.verificationHash}</p>
+              <p className="mt-3 text-sm text-mist">Demo credits only. Amounts were credited to internal demo wallets; no money or crypto was paid out.</p>
             </section>
           )}
         </div>
       )}
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.3fr_1fr]">
-        <section className="card-elevated space-y-6 rounded-xl p-5 sm:p-6">
-          <div className="grid gap-5 sm:grid-cols-2">
-            <div>
-              <p className="text-xs uppercase tracking-[0.14em] text-mist">Scheduled</p>
-              <p className="mt-1 text-base text-paper">
-                {formatDateTime(draw.scheduledAt)}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.14em] text-mist">Published</p>
-              <p className="mt-1 text-base text-paper">
-                {draw.publishedAt ? formatDateTime(draw.publishedAt) : draw.status === "cancelled" ? "Cancelled" : "Pending"}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.14em] text-mist">Winners</p>
-              <p className="mt-1 flex items-center gap-1 text-base text-paper">
-                <Trophy className="h-3.5 w-3.5 text-gold" />
-                {draw.winnerCount}
-              </p>
-            </div>
-            <div>
-              <p className="text-xs uppercase tracking-[0.14em] text-mist">Participants</p>
-              <p className="mt-1 flex items-center gap-1 text-base text-paper">
-                <Users className="h-3.5 w-3.5 text-accent" />
-                {draw.participantsSnapshotCount || "—"}
-              </p>
-            </div>
-          </div>
-
-          {!published && <DrawClock draw={draw} live />}
-
-          <div className="rounded-xl border border-white/8 bg-ink-2/40 p-5">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-accent" />
-              <h3 className="font-display text-sm text-paper">Commitment</h3>
-            </div>
-            <p className="mt-2 break-all font-mono text-xs text-paper">
-              {draw.seedCommitment}
-            </p>
-            <p className="mt-2 text-xs text-mist">
-              Save this SHA-256 commitment. After publication, the revealed seed must hash to this value.
-            </p>
-          </div>
-
-          {published && draw.seedReveal ? (
-            <div className="rounded-xl border border-accent/30 bg-accent/5 p-5">
-              <h3 className="font-display text-sm text-accent">Seed reveal</h3>
-              <p className="mt-2 break-all font-mono text-xs text-paper">
-                {draw.seedReveal}
-              </p>
-            </div>
-          ) : (
-            <div className="rounded-xl border border-gold/30 bg-gold/5 p-5">
-              <h3 className="font-display text-sm text-gold">Seed sealed</h3>
-              <p className="mt-2 text-xs text-mist">
-                {draw.status === "cancelled" ? "This seed will stay sealed." : "The seed remains private until publication."}
-              </p>
-            </div>
-          )}
+      <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
+        {published && <VerificationBlock draw={draw} results={results} />}
+        <section className="casino-panel rounded-xl p-5 sm:p-6">
+          <h2 className="flex items-center gap-2 type-section"><ShieldCheck className="size-6 text-accent" aria-hidden /> Locked before the draw</h2>
+          <p className="mt-3 max-w-prose leading-7 text-mist">
+            We publish this code before the draw. Afterwards the secret behind it is revealed, so anyone can confirm nothing was changed.
+          </p>
+          <p className="mt-4 font-semibold">Public code</p>
+          <code className="mt-1 block rounded-lg border bg-black/40 p-3 text-xs leading-5 break-all">{draw.seedCommitment || "Not available for this draw"}</code>
+          <p className="mt-4 font-semibold">{published && draw.seedReveal ? "Revealed secret" : "Secret is sealed"}</p>
+          {published && draw.seedReveal
+            ? <code className="mt-1 block rounded-lg border border-accent/35 bg-black/40 p-3 text-xs leading-5 break-all">{draw.seedReveal}</code>
+            : <p className="mt-1 text-mist">{draw.status === "cancelled" ? "It will stay sealed." : published ? "This sample draw has no published secret." : "It stays private until the result is posted."}</p>}
         </section>
-
-        <aside className="card-elevated min-w-0 space-y-4 rounded-xl p-5 sm:p-6">
-          <h2 className="text-lg font-semibold text-paper">Final placements</h2>
-          {!published ? (
-            <p className="text-sm text-mist">{draw.status === "cancelled" ? "No placements." :
-              "Placements appear only after the draw is verified and published."}</p>
-          ) : (
-            <WinnerReveal draw={draw} results={results} />
-          )}
-        </aside>
       </div>
-
-      {published ? (
-        <section className="mt-8">
-          <VerificationBlock draw={draw} results={results} />
-        </section>
-      ) : null}
     </main>
   );
 }

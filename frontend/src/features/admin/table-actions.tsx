@@ -55,8 +55,8 @@ export function TableActions({ table }: { table: PublicTable }) {
 
   return (
     <div className="space-y-5">
-      {!draft && <div className="rounded-xl border border-line bg-surface p-5">
-        <h3 className="text-base font-semibold text-paper">Registration</h3>
+      {!draft && <div className="casino-panel rounded-xl p-5">
+        <h3 className="text-lg font-bold">Registration</h3>
         <p className="mt-1 text-sm text-mist">
           Open or close registration without changing the schedule. Both actions are audited.
         </p>

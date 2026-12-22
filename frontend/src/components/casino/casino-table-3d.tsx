@@ -124,7 +124,7 @@ export function CasinoTable3D({
       </figcaption>
       {hiddenSeats > 0 && (
         <p className="mt-1 text-center type-meta">
-          Showing {seats.length} of {capacity} seats · {Math.max(0, occupied - seats.length)} more seated players are listed below
+          Showing {seats.length} of {capacity} seats{occupied > seats.length ? `. ${occupied - seats.length} more players are seated.` : ""}
         </p>
       )}
     </figure>

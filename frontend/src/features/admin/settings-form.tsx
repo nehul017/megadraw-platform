@@ -129,8 +129,8 @@ export function SettingsForm({ initial }: { initial: PlatformSettings }) {
       className="space-y-5"
     >
       <fieldset disabled={pending} className="space-y-5">
-        <section className="card-elevated space-y-5 rounded-2xl p-6">
-          <h2 className="font-semibold">Brand & general settings</h2>
+        <section className="casino-panel space-y-5 rounded-xl p-5">
+          <h2 className="text-lg font-bold">Brand & general settings</h2>
           <div className="grid gap-5 md:grid-cols-2">
             <Field label="Platform name" htmlFor="platformName">
               <TextInput
@@ -183,9 +183,9 @@ export function SettingsForm({ initial }: { initial: PlatformSettings }) {
           </Field>
         </section>
 
-        <section className="card-elevated space-y-4 rounded-2xl p-6">
-          <h2 className="font-semibold">Email identity</h2>
-          <p className="text-xs text-mist">
+        <section className="casino-panel space-y-4 rounded-xl p-5">
+          <h2 className="text-lg font-bold">Email identity</h2>
+          <p className="text-[0.8125rem] text-mist">
             Mail provider credentials and sending addresses are configured on the server.
           </p>
           <div className="grid gap-5 md:grid-cols-2">
@@ -214,9 +214,9 @@ export function SettingsForm({ initial }: { initial: PlatformSettings }) {
           <section
             id={id}
             key={id}
-            className="card-elevated scroll-mt-24 rounded-2xl p-6"
+            className="casino-panel scroll-mt-24 rounded-xl p-5"
           >
-            <h2 className="font-semibold">{title}</h2>
+            <h2 className="text-lg font-bold">{title}</h2>
             <div className="mt-2 divide-y divide-line">
               {fields.map(([key, label, hint]) => (
                 <label
@@ -225,13 +225,13 @@ export function SettingsForm({ initial }: { initial: PlatformSettings }) {
                 >
                   <span className="text-sm">
                     {label}
-                    <span className="mt-1 block text-xs text-mist">{hint}</span>
+                    <span className="mt-1 block text-[0.8125rem] text-mist">{hint}</span>
                   </span>
                   <input
                     type="checkbox"
                     name={key}
                     defaultChecked={initial[key]}
-                    className="size-5 shrink-0 accent-accent-2"
+                    className="size-5 shrink-0 accent-accent"
                   />
                 </label>
               ))}
@@ -239,8 +239,8 @@ export function SettingsForm({ initial }: { initial: PlatformSettings }) {
           </section>
         ))}
 
-        <section className="card-elevated space-y-4 rounded-2xl p-6">
-          <h2 className="font-semibold">Compliance</h2>
+        <section className="casino-panel space-y-4 rounded-xl p-5">
+          <h2 className="text-lg font-bold">Compliance</h2>
           <div className="grid gap-5 md:grid-cols-2">
             <Field label="Minimum age" htmlFor="minAge">
               <TextInput
@@ -278,8 +278,8 @@ export function SettingsForm({ initial }: { initial: PlatformSettings }) {
           </div>
           <p className="rounded-xl border border-accent-2/25 bg-accent-2/10 p-4 text-sm text-paper">
             <LockKeyhole className="mr-2 inline size-4" />
-            Free participation only. Paid entry, wallets, deposits, withdrawals, monetary
-            prizes, gateways, cash-out and payouts are locked off.
+            Demo credits only. Real-money entry, deposits, withdrawals, monetary prizes, payment
+            gateways and cash payouts are locked off and cannot be switched on here.
           </p>
         </section>
       </fieldset>
@@ -287,7 +287,7 @@ export function SettingsForm({ initial }: { initial: PlatformSettings }) {
       {error ? <FormStatus tone="error" message={error} /> : null}
       {success ? <FormStatus tone="success" message={success} /> : null}
       <div className="flex justify-end">
-        <Button variant="violet" type="submit" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? "Saving…" : "Save settings"}
         </Button>
       </div>

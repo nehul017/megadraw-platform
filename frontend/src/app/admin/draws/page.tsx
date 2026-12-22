@@ -8,7 +8,7 @@ import { DrawActions } from "@/features/admin/draw-actions";
 import { formatDateTime } from "@/lib/format";
 import { listAdminDraws } from "@/services/admin";
 
-export const metadata = { title: "Admin · Draws" };
+export const metadata = { title: "Draws" };
 export const dynamic = "force-dynamic";
 
 const toneByStatus: Record<string, "emerald" | "violet" | "gold" | "slate" | "rose"> = {
@@ -41,24 +41,24 @@ export default async function AdminDrawsPage({ searchParams }: {
         {["", "scheduled", "processing", "locked", "published", "cancelled"].map(value => (
           <Link key={value} href={value ? `/admin/draws?status=${value}` : "/admin/draws"}
             aria-current={status === value ? "page" : undefined}
-            className={`rounded-xl border px-3 py-2 text-xs font-medium capitalize ${status === value ? "border-accent/30 bg-accent/10 text-accent" : "border-line text-mist hover:text-paper"}`}>
+            className={`rounded-xl border px-3 py-2 text-[0.8125rem] font-medium capitalize ${status === value ? "border-accent/30 bg-accent/10 text-accent" : "border-line text-mist hover:text-paper"}`}>
             {value === "processing" ? "Awaiting publication" : value || "All"}
           </Link>
         ))}
       </nav>
-      <div className="overflow-x-auto rounded-xl border border-line bg-surface/50">
+      <div className="desk-table casino-panel overflow-x-auto rounded-xl">
         <table className="w-full text-sm">
-          <thead className="bg-ink-2/80 text-[11px] uppercase tracking-[0.14em] text-mist">
+          <thead>
             <tr>
-              <th className="px-4 py-3 text-left">Draw</th>
-              <th className="px-4 py-3 text-left">Table</th>
-              <th className="px-4 py-3 text-left">Status</th>
-              <th className="px-4 py-3 text-left">Scheduled</th>
-              <th className="px-4 py-3 text-left">Winners</th>
-              <th className="px-4 py-3 text-left">Actions</th>
+              <th>Draw</th>
+              <th>Table</th>
+              <th>Status</th>
+              <th>Scheduled</th>
+              <th>Winners</th>
+              <th>Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-white/5">
+          <tbody className="divide-y divide-line-soft">
             {data.items.length === 0 ? (
               <tr>
                 <td colSpan={6} className="px-4 py-6 text-center text-mist">
@@ -71,7 +71,7 @@ export default async function AdminDrawsPage({ searchParams }: {
                   <td className="px-4 py-3">
                     <Link
                       href={`/admin/draws/${draw.id}`}
-                      className="font-mono text-xs whitespace-nowrap text-accent hover:underline"
+                      className="font-mono text-[0.8125rem] whitespace-nowrap text-accent hover:underline"
                     >
                       {draw.identifier}
                     </Link>

@@ -1,1 +1,1 @@
-export { CasinoTableCard as TableCard } from "@/components/casino/casino-table-card";
+export { TablePoster as TableCard } from "@/components/casino/table-poster";

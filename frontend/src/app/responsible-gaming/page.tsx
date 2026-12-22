@@ -4,10 +4,10 @@ export const metadata = { title: "Responsible Participation" };
 
 export default function ResponsibleGamingPage() {
   return (
-    <PageIntro placement="responsible-participation" kicker="Care" title="Responsible participation">
+    <PageIntro placement="responsible-participation" title="Responsible participation">
       <p>
-        MegaDraw has no wagers, deposits, or prizes. Treat occupancy and winner lists as a
-        product demonstration.
+        MegaDraw uses demo credits only. Entry fees, bids and prizes are play money with no cash value, and there are
+        no real-money or crypto wagers, deposits or withdrawals.
       </p>
       <p>
         If real-money play is introduced later, MegaDraw will require age checks, spending

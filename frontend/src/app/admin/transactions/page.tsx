@@ -8,7 +8,7 @@ import { ReverseTransactionButton } from "@/features/admin/finance-actions";
 import { getLedger } from "@/services/finance";
 import { ledgerTypeLabels } from "@/types/finance";
 
-export const metadata = { title: "Admin · Ledger" };
+export const metadata = { title: "Ledger" };
 export const dynamic = "force-dynamic";
 
 type Query = Promise<{ page?: string; type?: string; kind?: string; userId?: string; tableId?: string }>;
@@ -33,22 +33,22 @@ export default async function AdminTransactionsPage({ searchParams }: { searchPa
 
   return (
     <DashboardShell title="Ledger" description="Immutable double-entry journal across both wallet systems. Corrections are compensating entries only." badge="Finance" icon={ReceiptText} items={adminSidebarFor(user.role)} variant="admin">
-      <form className="mb-5 flex flex-wrap items-end gap-3 rounded-2xl border border-line bg-surface p-4 text-sm" action="/admin/transactions">
-        <label className="flex flex-col gap-1"><span className="text-xs text-mist">Type</span>
+      <form className="mb-5 flex flex-wrap items-end gap-3 casino-panel rounded-xl p-5 text-sm" action="/admin/transactions">
+        <label className="flex flex-col gap-1"><span className="text-[0.8125rem] text-mist">Type</span>
           <select name="type" defaultValue={filters.type ?? ""} className="h-10 rounded-xl border border-line bg-ink-2 px-3">
             <option value="">All types</option>
             {ledger.types.map((t) => <option key={t} value={t}>{ledgerTypeLabels[t] ?? t}</option>)}
           </select>
         </label>
-        <label className="flex flex-col gap-1"><span className="text-xs text-mist">Ledger</span>
+        <label className="flex flex-col gap-1"><span className="text-[0.8125rem] text-mist">Ledger</span>
           <select name="kind" defaultValue={filters.kind ?? ""} className="h-10 rounded-xl border border-line bg-ink-2 px-3">
             <option value="">Both</option><option value="internal">Internal credits</option><option value="crypto">Crypto</option>
           </select>
         </label>
-        <label className="flex flex-col gap-1"><span className="text-xs text-mist">User ID</span>
+        <label className="flex flex-col gap-1"><span className="text-[0.8125rem] text-mist">User ID</span>
           <input name="userId" defaultValue={filters.userId ?? ""} className="h-10 w-56 rounded-xl border border-line bg-ink-2 px-3" />
         </label>
-        <label className="flex flex-col gap-1"><span className="text-xs text-mist">Table ID</span>
+        <label className="flex flex-col gap-1"><span className="text-[0.8125rem] text-mist">Table ID</span>
           <input name="tableId" defaultValue={filters.tableId ?? ""} className="h-10 w-56 rounded-xl border border-line bg-ink-2 px-3" />
         </label>
         <button className="h-10 rounded-xl bg-accent px-4 font-semibold text-ink">Filter</button>
@@ -57,9 +57,9 @@ export default async function AdminTransactionsPage({ searchParams }: { searchPa
       <TransactionTable items={ledger.items} perspective="staff"
         actions={user.role === "super_admin" ? (tx) => <ReverseTransactionButton tx={tx} /> : undefined} />
       <nav className="mt-4 flex items-center justify-center gap-4 text-sm text-mist" aria-label="Pages">
-        {page > 1 && <Link className="text-accent" href={url({ page: page - 1 })}>← Previous</Link>}
-        <span>Page {page} of {Math.max(1, ledger.pagination.pages)} · {ledger.pagination.total} entries</span>
-        {page < ledger.pagination.pages && <Link className="text-accent" href={url({ page: page + 1 })}>Next →</Link>}
+        {page > 1 && <Link className="text-accent" href={url({ page: page - 1 })}>Previous</Link>}
+        <span>Page {page} of {Math.max(1, ledger.pagination.pages)}, {ledger.pagination.total} entries</span>
+        {page < ledger.pagination.pages && <Link className="text-accent" href={url({ page: page + 1 })}>Next</Link>}
       </nav>
     </DashboardShell>
   );

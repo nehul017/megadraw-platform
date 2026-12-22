@@ -72,11 +72,11 @@ export function DrawActions({ drawId, status, canWrite, verified, ready }: Props
         <div className="space-y-3 rounded-xl border border-line bg-ink-2 p-4 text-sm">
           {confirm === "cancel" ? (
             <label className="block">
-              Cancellation reason · visible in the audit log
+              Cancellation reason, visible in the audit log
               <textarea value={reason} onChange={event => setReason(event.target.value)} minLength={3}
                 maxLength={240} rows={3} required placeholder="Why must this draw be cancelled?"
                 className="mt-2 block w-full rounded-xl border border-line bg-ink p-3" />
-              <span className="text-xs text-mist">This also cancels the table. You cannot undo this.</span>
+              <span className="text-[0.8125rem] text-mist">This also cancels the table. You cannot undo this.</span>
             </label>
           ) : (
             <p>Publish the final placements and reveal the seed? Results cannot be changed or withdrawn.</p>

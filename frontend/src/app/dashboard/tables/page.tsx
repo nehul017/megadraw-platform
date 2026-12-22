@@ -11,7 +11,7 @@ export const metadata = { title: "Explore tables" };
 export const dynamic = "force-dynamic";
 
 const path = "/dashboard/tables";
-const filters = { available: "Available", upcoming: "Upcoming", all: "All tables" };
+const filters = { available: "Open seats now", upcoming: "Opening soon", all: "All tables" };
 
 export default async function DashboardTablesPage({ searchParams }: { searchParams: HistoryQuery }) {
   const [query, preferences] = await Promise.all([searchParams, memberData(path, memberPreferences())]);
@@ -26,13 +26,13 @@ export default async function DashboardTablesPage({ searchParams }: { searchPara
 
   return (
     <DashboardShell
-      title="Explore tables"
-      description="Compare capacity and draw times. Open a table to see its live participant list."
+      title="Play tables"
+      description="Check the fee and seats, then sit down."
       badge="Discover"
       icon={Sparkles}
       items={dashboardSidebarItems}
     >
-      {preferences.pausedUntil && <p className="mb-5 rounded-xl border border-gold/25 bg-gold/5 p-4 text-sm text-gold">
+      {preferences.pausedUntil && <p className="mb-5 rounded-xl border border-gold/50 bg-[#33260d] p-4 text-gold-bright">
         New entries are paused until {new Date(preferences.pausedUntil).toUTCString()}.
       </p>}
       <HistoryFilters filters={filters} active={filter} path={path} />
@@ -43,7 +43,7 @@ export default async function DashboardTablesPage({ searchParams }: { searchPara
           description="Try a different filter or check back later."
         />
       ) : (
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {tables.map((table) => (
             <TableCard key={table.id} table={table} />
           ))}

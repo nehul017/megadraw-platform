@@ -68,14 +68,14 @@ export function ContentEditor({
   return (
     <>
       <div className="mb-5 flex flex-wrap gap-3">
-        <Button onClick={() => edit(blank)} variant="violet">
+        <Button onClick={() => edit(blank)}>
           <Plus size={16} /> New entry
         </Button>
         <ButtonLink href="/admin/tables" variant="outline">
           Manage featured tables
         </ButtonLink>
       </div>
-      <div className="divide-y divide-line rounded-2xl border bg-surface">
+      <div className="divide-y divide-line rounded-xl border bg-surface">
         {!entries.length && (
           <p className="p-6 text-mist">
             Create an entry to customize your site. Drafts stay private.
@@ -88,7 +88,7 @@ export function ContentEditor({
             onClick={() => edit(item)}
           >
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-xs text-mist">
+              <span className="block truncate text-[0.8125rem] text-mist">
                 {item.kind} / {item.key}
               </span>
               <span className="block truncate font-medium">{item.title}</span>
@@ -198,7 +198,7 @@ export function ContentEditor({
             </Field>
             <label className="flex items-center gap-3">
               <input
-                className="size-5 accent-violet-500"
+                className="size-5 accent-accent"
                 type="checkbox"
                 checked={draft.published}
                 onChange={(e) => edit({ ...draft, published: e.target.checked })}
@@ -210,7 +210,7 @@ export function ContentEditor({
                 {error}
               </p>
             )}
-            <Button variant="violet" type="submit">
+            <Button type="submit">
               Review changes
             </Button>
           </form>

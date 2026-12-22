@@ -20,7 +20,7 @@ export default async function SupportPage({ searchParams }: { searchParams: Prom
       badge="Member help"
       icon={LifeBuoy}
       items={dashboardSidebarItems}
-      action={<ButtonLink href="/help" size="sm" variant="outline"><CircleHelp className="size-4" aria-hidden />Help center</ButtonLink>}
+      action={<ButtonLink href="/help" size="sm" variant="outline"><CircleHelp className="size-4" aria-hidden />Help desk</ButtonLink>}
     >
       <TicketInbox params={await searchParams} />
     </DashboardShell>

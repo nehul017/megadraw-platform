@@ -5,12 +5,23 @@ import { AccountForm } from "@/features/auth/account-form";
 import { LogOut, ShieldCheck } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { formatDateTime } from "@/lib/format";
 import { Button } from "@/components/ui/button";
 import { PasswordField } from "@/features/auth/password-field";
 import { FormStatus } from "@/features/auth/form-status";
 import { ApiError } from "@/services/api-error";
 import { changePassword, revokeOtherSessions } from "@/services/me";
 import type { SessionItem } from "@/types/auth";
+
+/** "Chrome on Mac" instead of the raw browser string (kept as the tooltip). */
+function deviceName(agent?: string) {
+  if (!agent) return "Unknown device";
+  const browser = /Edg/.test(agent) ? "Edge" : /OPR/.test(agent) ? "Opera" : /Firefox|FxiOS/.test(agent) ? "Firefox"
+    : /Chrome|CriOS/.test(agent) ? "Chrome" : /Safari/.test(agent) ? "Safari" : null;
+  const system = /iPhone/.test(agent) ? "iPhone" : /iPad/.test(agent) ? "iPad" : /Android/.test(agent) ? "Android"
+    : /Mac OS/.test(agent) ? "Mac" : /Windows/.test(agent) ? "Windows" : /Linux/.test(agent) ? "Linux" : null;
+  return browser && system ? `${browser} on ${system}` : agent;
+}
 
 export function SecurityPanel({ sessions }: { sessions: SessionItem[] }) {
   const router = useRouter();
@@ -58,14 +69,14 @@ export function SecurityPanel({ sessions }: { sessions: SessionItem[] }) {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="grid items-start gap-4 lg:grid-cols-2">
       {/* Change password */}
-      <section className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+      <section className="casino-panel rounded-xl p-5 sm:p-6">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="h-4 w-4 text-accent" />
-          <h2 className="font-display text-base text-paper">Change password</h2>
+          <ShieldCheck className="size-5 text-gold" />
+          <h2 className="type-section">Change password</h2>
         </div>
-        <p className="mt-1 text-sm text-mist">
+        <p className="mt-1.5 text-mist">
           Changing your password signs you out on all devices, including this one.
         </p>
         <AccountForm onSubmit={onChangePassword} className="mt-5 space-y-5">
@@ -99,15 +110,14 @@ export function SecurityPanel({ sessions }: { sessions: SessionItem[] }) {
       </section>
 
       {/* Sessions */}
-      <section className="rounded-xl border border-line bg-surface p-5 sm:p-6">
+      <section className="casino-panel rounded-xl p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <LogOut className="h-4 w-4 text-accent" />
-            <h2 className="font-display text-base text-paper">Active sessions</h2>
+            <LogOut className="size-5 text-gold" />
+            <h2 className="type-section">Active sessions</h2>
           </div>
           <Button
             variant="secondary"
-            size="sm"
             onClick={onRevokeOthers}
             disabled={revokePending || sessions.filter((s) => !s.isCurrent).length === 0}
           >
@@ -115,27 +125,27 @@ export function SecurityPanel({ sessions }: { sessions: SessionItem[] }) {
           </Button>
         </div>
         {status && <FormStatus {...status} className="mt-4" />}
-        <ul className="mt-5 divide-y divide-white/8">
+        <ul className="mt-5 divide-y divide-line-soft">
           {sessions.length === 0 ? (
-            <li className="py-4 text-sm text-mist">No active sessions.</li>
+            <li className="py-4 text-mist">No active sessions.</li>
           ) : (
             sessions.map((session) => (
               <li key={session.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
-                <div className="min-w-0 flex-1 basis-72 [overflow-wrap:anywhere]">
-                  <p className="text-sm text-paper">
-                    {session.userAgent || "Unknown device"}
+                <div className="min-w-0 flex-1 basis-60 [overflow-wrap:anywhere]">
+                  <p className="font-semibold">
+                    <span title={session.userAgent}>{deviceName(session.userAgent)}</span>
                     {session.isCurrent ? (
-                      <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 text-[10px] uppercase tracking-[0.14em] text-accent">
+                      <span className="ml-2 rounded-md bg-accent/20 px-2 py-0.5 text-sm font-bold text-accent-soft">
                         This device
                       </span>
                     ) : null}
                   </p>
-                  <p className="text-xs text-mist">
-                    IP {session.ip || "—"} · Started {new Date(session.createdAt).toUTCString()}
+                  <p className="text-sm text-mist">
+                    IP {session.ip || "unknown"}. Signed in {formatDateTime(session.createdAt)}
                   </p>
                 </div>
-                <p className="text-xs text-mist">
-                  Expires {new Date(session.expiresAt).toUTCString()}
+                <p className="text-sm text-mist">
+                  Expires {formatDateTime(session.expiresAt)}
                 </p>
               </li>
             ))

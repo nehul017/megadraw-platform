@@ -5,7 +5,7 @@ import { requireAdminUser } from "@/features/admin/admin-gate";
 import { SettingsForm } from "@/features/admin/settings-form";
 import { getAdminSettings } from "@/services/admin";
 
-export const metadata = { title: "Admin · Settings" };
+export const metadata = { title: "Settings" };
 export const dynamic = "force-dynamic";
 
 export default async function AdminSettingsPage() {

@@ -9,7 +9,7 @@ export const metadata = {
 
 export default function LoginPage() {
   return (
-    <AuthShell scene title="Welcome back" subtitle="Sign in to your MegaDraw account.">
+    <AuthShell title="Welcome back" subtitle="Sign in to your MegaDraw account.">
       <Suspense fallback={<p role="status">Loading sign-in…</p>}>
         <GuestOnly><LoginForm /></GuestOnly>
       </Suspense>
