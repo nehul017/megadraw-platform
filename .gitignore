@@ -1,0 +1,20 @@
+node_modules/
+dist/
+.next/
+out/
+coverage/
+.DS_Store
+*.log
+
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
+
+# Playwright
+/e2e/.app/
+.next-e2e/
+/test-results/
+/playwright-report/

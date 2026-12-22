@@ -1,0 +1,535 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito Variable", "Geist Variable", "Segoe UI", sans-serif;
+  --font-display: "Fredoka Variable", "Nunito Variable", sans-serif;
+  --font-pro: "Geist Variable", "Inter", "Segoe UI", sans-serif;
+  --color-cyan: #27d8dc;
+  --color-sky: #4aa8ff;
+
+  /* Primary surfaces: dark casino floor with an emerald tint */
+  --color-ink: #050c0a;
+  --color-ink-2: #08140f;
+  --color-surface: #0e1d17;
+  --color-surface-2: #153026;
+  --color-line: #24473a;
+  --color-line-soft: rgb(46 92 74 / 45%);
+
+  /* Casino table identity */
+  --color-felt: #087c54;
+  --color-felt-deep: #04412d;
+  --color-wood: #2a1810;
+
+  /* Accents */
+  --color-accent: #18d69a;
+  --color-accent-soft: #35e5ad;
+  --color-accent-2: #8555ef;
+  --color-gold: #d9b46a;
+  --color-gold-bright: #f0d48f;
+  --color-rose: #f87171;
+
+  /* Text */
+  --color-paper: #fbf8ef;
+  --color-mist: #b3c4bb;
+  --color-muted: #94aa9f;
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(h1, h2, h3) { font-family: var(--font-display); letter-spacing: -0.01em; }
+
+/* The admin console keeps a neutral, professional type system. */
+[data-admin] { font-family: var(--font-pro); }
+[data-admin] :where(h1, h2, h3), [data-admin] .font-display { font-family: var(--font-pro); letter-spacing: -0.03em; }
+
+:focus-visible { outline: 2px solid var(--color-cyan); outline-offset: 4px; }
+button:enabled, summary, select { cursor: pointer; }
+main, section, article, form, fieldset { min-width: 0; }
+.wrap { width: 100%; padding-inline: clamp(1rem, 3vw, 3rem); }
+.eyebrow { font-size: .73rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--color-accent); }
+.section-title { font-size: clamp(1.55rem, 2.35vw, 2rem); font-weight: 680; line-height: 1.16; letter-spacing: -.042em; }
+
+::selection {
+  background: rgb(24 214 154 / 32%);
+  color: #ecfdf5;
+}
+
+* {
+  border-color: var(--color-line-soft);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* --- Surfaces & decorative patterns --- */
+
+.surface-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 3%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 3%) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 85%);
+}
+
+.noise-grid {
+  background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / 5%) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -10%, rgb(24 214 154 / 20%), transparent 55%),
+    radial-gradient(ellipse 50% 50% at 92% 15%, rgb(139 92 246 / 22%), transparent 55%),
+    radial-gradient(ellipse 45% 45% at 5% 40%, rgb(245 199 106 / 12%), transparent 55%);
+}
+
+.aurora {
+  background:
+    conic-gradient(
+      from 180deg at 50% 50%,
+      rgba(24, 214, 154, 0) 0deg,
+      rgba(24, 214, 154, 0.25) 90deg,
+      rgba(139, 92, 246, 0.25) 180deg,
+      rgba(245, 199, 106, 0.2) 270deg,
+      rgba(24, 214, 154, 0) 360deg
+    );
+  filter: blur(80px);
+  opacity: 0.55;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(19, 41, 31, 0.72), rgba(9, 22, 17, 0.8));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    0 24px 80px rgb(0 0 0 / 45%),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+
+.card-elevated {
+  background: linear-gradient(180deg, #13291f 0%, #0c1c16 100%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.04) inset,
+    0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+.card-glow {
+  position: relative;
+}
+
+.card-glow::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(
+    135deg,
+    rgba(24, 214, 154, 0.35),
+    rgba(139, 92, 246, 0.25) 45%,
+    transparent 70%
+  );
+  border-radius: inherit;
+  padding: 1px;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+
+.card-glow:hover::before,
+.card-glow[data-active="true"]::before {
+  opacity: 1;
+}
+
+.ring-emerald {
+  box-shadow:
+    0 0 0 1px rgba(24, 214, 154, 0.25),
+    0 8px 32px rgba(24, 214, 154, 0.08);
+}
+
+.ring-violet {
+  box-shadow:
+    0 0 0 1px rgba(139, 92, 246, 0.25),
+    0 8px 32px rgba(139, 92, 246, 0.08);
+}
+
+.ring-gold {
+  box-shadow:
+    0 0 0 1px rgba(245, 199, 106, 0.25),
+    0 8px 32px rgba(245, 199, 106, 0.08);
+}
+
+/* Animated utilities */
+
+.pulse-dot {
+  position: relative;
+  display: inline-flex;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-accent);
+}
+
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  background: inherit;
+  opacity: 0.35;
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.6;
+  }
+  80%,
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.5%, 2%, 0) scale(1.06);
+  }
+}
+
+.hero-drift {
+  animation: hero-drift 16s ease-in-out infinite;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.5deg);
+  }
+}
+
+.float-slow {
+  animation: float-slow 8s ease-in-out infinite;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.02) 0%,
+    rgba(255, 255, 255, 0.08) 50%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Gradient text */
+
+.gradient-text {
+  background: linear-gradient(135deg, #18d69a 0%, #8b5cf6 55%, #f5c76a 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.gradient-text-mint {
+  background: linear-gradient(135deg, #18d69a 0%, #5eead4 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(37, 50, 71, 0.6);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(37, 50, 71, 0.9);
+  background-clip: padding-box;
+}
+
+/* --- Type scale --- */
+
+.type-hero { font-size: clamp(2.6rem, 5.4vw, 5.6rem); line-height: 1.02; font-weight: 760; letter-spacing: -0.058em; }
+.type-page { font-size: clamp(1.9rem, 3.2vw, 2.75rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.045em; }
+.type-table-title { font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.15; font-weight: 680; letter-spacing: -0.03em; }
+.type-stat { font-size: clamp(1.6rem, 2.4vw, 2.2rem); line-height: 1; font-weight: 720; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.type-money { font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums slashed-zero; }
+.type-label { font-size: 0.78rem; line-height: 1.2; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.type-button { font-size: 0.875rem; font-weight: 650; letter-spacing: -0.01em; }
+.type-meta { font-size: 0.75rem; line-height: 1.35; color: var(--color-mist); }
+
+/* --- Casino materials --- */
+
+.felt {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 42%, rgb(255 255 255 / 9%), transparent 70%),
+    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 22%) 1px, transparent 0) 0 0 / 3px 3px,
+    radial-gradient(ellipse at center, var(--color-felt) 0%, #066443 58%, var(--color-felt-deep) 100%);
+  box-shadow: inset 0 0 60px rgb(0 0 0 / 55%), inset 0 0 0 2px rgb(0 0 0 / 35%);
+}
+
+.felt[data-theme="royal"] { --color-felt: #4a2a8c; --color-felt-deep: #1d0f3d; }
+.felt[data-theme="midnight"] { --color-felt: #12406b; --color-felt-deep: #071a2e; }
+.felt[data-theme="gold"] { --color-felt: #0b6b4c; --color-felt-deep: #033324; }
+.felt[data-theme="crimson"] { --color-felt: #7d1a2b; --color-felt-deep: #350810; }
+
+.gold-rail {
+  background: linear-gradient(145deg, #f6e2a8 0%, #d9b46a 22%, #8a6a2c 48%, #e9cc85 70%, #7a5a22 100%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 45%), 0 18px 60px rgb(0 0 0 / 55%), 0 0 40px rgb(217 180 106 / 16%);
+}
+
+.wood-rim {
+  background: linear-gradient(160deg, #4a2c1a, #1f120a 55%, #3a2314);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 8%), inset 0 -6px 18px rgb(0 0 0 / 60%);
+}
+
+.casino-panel {
+  background: linear-gradient(180deg, rgb(20 44 35 / 92%), rgb(10 24 19 / 96%));
+  border: 1px solid rgb(217 180 106 / 22%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 24px 70px rgb(0 0 0 / 38%);
+}
+
+.gold-text {
+  background: linear-gradient(180deg, #f6e2a8 0%, #d9b46a 55%, #a7823c 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.velvet-backdrop {
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 0%, rgb(8 124 84 / 30%), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 100% 30%, rgb(133 85 239 / 16%), transparent 70%),
+    radial-gradient(ellipse 35% 35% at 0% 60%, rgb(217 180 106 / 10%), transparent 70%),
+    var(--color-ink);
+}
+
+/* --- Homepage --- */
+
+:root { interpolate-size: allow-keywords; }
+
+.type-display { font-family: var(--font-display); font-size: clamp(2.6rem, 10.5vw, 4.6rem); line-height: .98; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+.type-section { font-family: var(--font-display); font-size: clamp(2rem, 3.6vw, 3.3rem); line-height: 1.05; font-weight: 700; letter-spacing: 0; }
+@media (min-width: 1024px) { .type-display { font-size: clamp(2.6rem, 5.2vw, 5.9rem); } }
+.home-section { padding-block: clamp(4.5rem, 8vw, 7.5rem); }
+.home-wrap { width: 100%; max-width: 1680px; margin-inline: auto; padding-inline: clamp(1rem, 3.4vw, 3.5rem); }
+
+@keyframes hero-rise { from { opacity: 0; transform: translate3d(0, 24px, 0); } to { opacity: 1; transform: none; } }
+.hero-rise { animation: hero-rise 0.8s cubic-bezier(.22, 1, .36, 1) both; }
+
+.gold-hairline { background: linear-gradient(90deg, transparent, rgb(217 180 106 / 45%), transparent); height: 1px; }
+
+.velvet-panel {
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 0%, rgb(24 214 154 / 16%), transparent 65%),
+    radial-gradient(circle at 1px 1px, rgb(0 0 0 / 28%) 1px, transparent 0) 0 0 / 4px 4px,
+    linear-gradient(165deg, #0a6a48 0%, #054b33 45%, #03301f 100%);
+  box-shadow: inset 0 0 90px rgb(0 0 0 / 55%), inset 0 1px 0 rgb(255 255 255 / 8%);
+}
+
+.premium-card {
+  background: linear-gradient(180deg, #13291f 0%, #0b1a14 100%);
+  border: 1px solid rgb(217 180 106 / 16%);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 4%) inset, 0 24px 60px rgb(0 0 0 / 32%);
+  transition: transform 320ms cubic-bezier(.22, 1, .36, 1), border-color 320ms ease, box-shadow 320ms ease;
+}
+.premium-card:hover { border-color: rgb(217 180 106 / 32%); box-shadow: 0 1px 0 rgb(255 255 255 / 5%) inset, 0 30px 80px rgb(0 0 0 / 45%), 0 0 40px rgb(217 180 106 / 8%); }
+
+.outline-number { color: transparent; -webkit-text-stroke: 1px rgb(217 180 106 / 55%); }
+
+.snap-carousel { scrollbar-width: none; }
+.snap-carousel::-webkit-scrollbar { display: none; }
+
+.faq-item::details-content { block-size: 0; overflow: clip; transition: block-size 320ms cubic-bezier(.22, 1, .36, 1), content-visibility 320ms allow-discrete; }
+.faq-item[open]::details-content { block-size: auto; }
+
+@keyframes edge-glow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+.edge-glow { animation: edge-glow 3.2s ease-in-out infinite; }
+
+/* --- Casino look and feel --- */
+
+.casino-floor {
+  background:
+    radial-gradient(ellipse 60% 45% at 12% 0%, rgb(133 85 239 / 22%), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 92% 8%, rgb(74 168 255 / 16%), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgb(8 124 84 / 28%), transparent 70%),
+    var(--color-ink);
+}
+
+.diamond-pattern {
+  background-image:
+    linear-gradient(45deg, rgb(217 180 106 / 5%) 25%, transparent 25%, transparent 75%, rgb(217 180 106 / 5%) 75%),
+    linear-gradient(45deg, rgb(217 180 106 / 5%) 25%, transparent 25%, transparent 75%, rgb(217 180 106 / 5%) 75%);
+  background-size: 44px 44px;
+  background-position: 0 0, 22px 22px;
+}
+
+.game-card {
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%, rgb(24 214 154 / 10%), transparent 70%),
+    linear-gradient(180deg, #123024 0%, #0a1d16 60%, #08160f 100%);
+  border: 2px solid rgb(217 180 106 / 38%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 8%), 0 22px 60px rgb(0 0 0 / 45%);
+  transition: transform 320ms cubic-bezier(.22, 1, .36, 1), border-color 320ms ease, box-shadow 320ms ease;
+}
+.game-card:hover {
+  border-color: rgb(240 212 143 / 85%);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 50%), inset 0 1px 0 rgb(255 255 255 / 10%), 0 30px 80px rgb(0 0 0 / 55%), 0 0 46px rgb(217 180 106 / 22%);
+}
+
+.info-tile {
+  border-radius: 1rem;
+  border: 1px solid rgb(217 180 106 / 16%);
+  background: rgb(0 0 0 / 28%);
+}
+
+.gold-frame {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(var(--frame-fill, #0a1a14), var(--frame-fill, #0a1a14)) padding-box,
+    linear-gradient(145deg, #f6e2a8, #b8893a 35%, #f0d48f 60%, #7a5a22) border-box;
+}
+
+/* Casino marquee bulbs along the top edge of a panel. */
+.marquee-lights {
+  height: 10px;
+  background-image: radial-gradient(circle, #ffe7a3 0 2.5px, rgb(255 210 110 / 35%) 3.5px, transparent 5px);
+  background-size: 22px 10px;
+  animation: marquee-blink 1.4s steps(2) infinite;
+}
+@keyframes marquee-blink { 50% { background-position: 11px 0; } }
+
+@keyframes chip-float {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(var(--chip-rot, 0deg)); }
+  50% { transform: translate3d(0, -14px, 0) rotate(calc(var(--chip-rot, 0deg) + 14deg)); }
+}
+.chip-float { animation: chip-float 5.5s ease-in-out infinite; }
+
+@keyframes ball-bounce {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-16px); }
+  60% { transform: translateY(0) scaleY(.92); }
+}
+.ball-bounce { animation: ball-bounce 1.8s cubic-bezier(.5, 0, .5, 1) infinite; }
+
+@keyframes ball-roll { to { transform: rotate(360deg); } }
+.ball-roll { animation: ball-roll 9s linear infinite; }
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 10px 30px rgb(217 180 106 / 25%), 0 0 0 0 rgb(240 212 143 / 45%); }
+  50% { box-shadow: 0 10px 34px rgb(217 180 106 / 40%), 0 0 0 8px rgb(240 212 143 / 0%); }
+}
+.glow-pulse { animation: glow-pulse 2.4s ease-in-out infinite; }
+
+@keyframes shine-sweep { 0% { transform: translateX(-120%) skewX(-20deg); } 60%, 100% { transform: translateX(220%) skewX(-20deg); } }
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 45%), transparent);
+  animation: shine-sweep 3.6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lottery-ball {
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: #0b0b0b;
+  background: radial-gradient(circle at 35% 30%, #fff 0 12%, var(--ball, #18d69a) 48%, color-mix(in srgb, var(--ball, #18d69a) 55%, #000));
+  box-shadow: inset 0 -4px 8px rgb(0 0 0 / 30%), 0 6px 14px rgb(0 0 0 / 40%);
+}
+.lottery-ball > span {
+  display: grid;
+  place-items: center;
+  width: 58%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  background: #fff;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .float-slow,
+  .spin-slow,
+  .hero-drift,
+  .pulse-dot::after,
+  .edge-glow,
+  .shimmer,
+  .marquee-lights,
+  .chip-float,
+  .ball-bounce,
+  .ball-roll,
+  .glow-pulse,
+  .btn-shine::before {
+    animation: none;
+  }
+}
