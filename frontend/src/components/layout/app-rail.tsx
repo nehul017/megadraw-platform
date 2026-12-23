@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { Logo } from "@/components/brand/logo";
 import { cn } from "@/lib/cn";
 import { appNav, isActive } from "./app-nav";
@@ -9,6 +9,7 @@ import { appNav, isActive } from "./app-nav";
 /** Persistent casino rail: icon rail from 1024px, full rail from 1280px. */
 export function AppRail() {
   const path = usePathname();
+  const search = useSearchParams().toString();
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-(--rail) flex-col border-r border-gold/20 bg-[linear-gradient(180deg,#0d1712,#070c09_40%)] lg:flex">
       <div aria-hidden className="absolute inset-y-0 -right-px w-px bg-[linear-gradient(180deg,transparent,var(--color-gold)_18%,transparent_60%)]" />

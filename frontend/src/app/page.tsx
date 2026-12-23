@@ -9,8 +9,8 @@ import { HowToPlay } from "@/components/guide/how-to-play";
 import { DrawBoard } from "@/components/lobby/draw-board";
 import { Notices } from "@/components/lobby/notices";
 import { WinnersWall } from "@/components/lobby/winners-wall";
+import { TablePoster } from "@/components/casino/table-poster";
 import { Entrance } from "@/components/public/entrance";
-import { TableDoors } from "@/components/public/table-doors";
 import { ButtonLink } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { requestTime } from "@/lib/request-time";
@@ -78,6 +78,10 @@ export default async function HomePage() {
         </section>
       </div>
 
+      <section className="relative isolate mt-16 overflow-hidden border-y border-gold/25 bg-black lg:mt-24">
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-72 lg:inset-y-0 lg:left-[38%] lg:h-auto">
+          <Image src="/art/rooms/stage-draw.webp" alt="" fill sizes="(min-width: 1024px) 62vw, 100vw" className="object-cover object-[50%_40%]" />
+          <div className="absolute inset-0 bg-[linear-gradient(0deg,#000,transparent_60%)] lg:bg-[linear-gradient(90deg,#000,transparent_42%)]" />
         </div>
         <div className="wrap pt-60 pb-10 lg:grid lg:min-h-[38rem] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:py-16">
           <div>
@@ -123,10 +127,6 @@ export default async function HomePage() {
         </section>
 
         <section className="relative isolate mt-16 overflow-hidden rounded-xl border border-gold/45 bg-black lg:mt-24">
-          <Image src="/art/rooms/gold.webp" alt="" fill sizes="(min-width: 1640px) 1600px, 100vw" className="-z-10 object-cover object-[50%_62%] opacity-80" />
-          <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#050403_12%,rgb(5_4_3/72%)_50%,transparent)]" />
-          <div className="max-w-xl px-6 py-14 sm:px-10 lg:py-20">
-            <h2 className="type-marquee">Your seat is waiting</h2>
           <Image src="/art/rooms/gold.webp" alt="" fill sizes="(min-width: 1640px) 1600px, 100vw" className="-z-10 object-cover object-[50%_62%] opacity-80" />
           <div aria-hidden className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#050403_12%,rgb(5_4_3/72%)_50%,transparent)]" />
           <div className="max-w-xl px-6 py-14 sm:px-10 lg:py-20">
