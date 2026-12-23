@@ -17,7 +17,7 @@ import type { SidebarItem } from "@/components/layout/sidebar-nav";
 
 export const dashboardSidebarItems: SidebarItem[] = [
   { href: "/dashboard", label: "My Lobby", icon: LayoutGrid },
-  { href: "/dashboard/tables", label: "Play Tables", icon: Sparkles },
+  { href: "/dashboard/tables", label: "All Tables", icon: Sparkles },
   { href: "/dashboard/my-tables", label: "My Tables", icon: Table2 },
   { href: "/dashboard/results", label: "My Results", icon: Trophy },
   { href: "/dashboard/wallet", label: "Wallet", icon: Wallet },

@@ -14,8 +14,8 @@ async function expectLobby(page: Page) {
   await expect(page).toHaveURL("/lobby");
   const casino = page.getByRole("navigation", { name: "Casino" });
   for (const name of [
-    "Lobby", "Play Tables", "Draw Room", "Winners", "My Lobby",
-    "My Tables", "My Results", "Wallet", "How to Play", "Help Desk",
+    "Lobby", "All Tables", "Live Tables", "Upcoming Draws", "Draw Room",
+    "My Tables", "My Results", "Winners", "Wallet", "How to Play", "Help Desk",
   ])
     await expect(casino.getByRole("link", { name, exact: true })).toBeVisible();
   const bar = page.getByRole("banner");

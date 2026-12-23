@@ -11,7 +11,7 @@ test("the server renders the catalog without JavaScript", async ({ request }) =>
   expect(html).toContain('href="/tables/discovery-circle"');
 });
 
-test("mobile menu opens, navigates to Play Tables and closes", async ({ page }) => {
+test("mobile menu opens, navigates to All Tables and closes", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const toggle = page.getByRole("button", { name: "Toggle menu" });
@@ -20,7 +20,7 @@ test("mobile menu opens, navigates to Play Tables and closes", async ({ page }) 
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await page
     .getByRole("navigation", { name: "Mobile" })
-    .getByRole("link", { name: "Play Tables" })
+    .getByRole("link", { name: "All Tables" })
     .click();
   await expect(page).toHaveURL("/tables");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");

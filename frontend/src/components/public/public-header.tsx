@@ -9,7 +9,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
 const links = [
-  { href: "/tables", label: "Play Tables" },
+  { href: "/tables", label: "All Tables" },
   { href: "/draws", label: "Draw Room" },
   { href: "/winners", label: "Winners" },
   { href: "/how-it-works", label: "How to Play" },

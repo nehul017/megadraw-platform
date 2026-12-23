@@ -26,11 +26,15 @@ export function PremiumModal({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
+  const pathname = usePathname();
   useEffect(() => {
-    const dialog = ref.current!;
-    dialog.showModal();
-    return () => dialog.close();
-  }, []);
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (!dialog.open) dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, [pathname]);
   return (
     <dialog
       ref={ref}

@@ -5,13 +5,14 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { dashboardSidebarItems } from "@/features/dashboard/dashboard-sidebar";
 import { HistoryFilters, HistoryPages, type HistoryQuery } from "@/features/dashboard/history-nav";
 import { memberData, memberPreferences, pageNumber } from "@/features/dashboard/member";
+import { floorOrder } from "@/lib/rooms";
 import { getTables } from "@/services/tables";
 
 export const metadata = { title: "Explore tables" };
 export const dynamic = "force-dynamic";
 
 const path = "/dashboard/tables";
-const filters = { available: "Open seats now", upcoming: "Opening soon", all: "All tables" };
+const filters = { available: "Open to Join", upcoming: "Opening soon", all: "All Tables" };
 
 export default async function DashboardTablesPage({ searchParams }: { searchParams: HistoryQuery }) {
   const [query, preferences] = await Promise.all([searchParams, memberData(path, memberPreferences())]);
@@ -22,7 +23,7 @@ export default async function DashboardTablesPage({ searchParams }: { searchPara
     available: filter === "available" || undefined,
     status: filter === "upcoming" ? "upcoming" : undefined,
   });
-  const tables = data.items.filter((table) => !table.isSample);
+  const tables = floorOrder(data.items.filter((table) => !table.isSample));
 
   return (
     <DashboardShell

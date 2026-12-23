@@ -22,9 +22,9 @@ export function AppRail() {
             <p className="hidden px-3 pb-1.5 text-[0.8125rem] font-semibold text-muted xl:block">{group.title}</p>
             <ul className="space-y-1">
               {group.items.map((item) => {
-                const active = isActive(item, path);
+                const active = isActive(item, path, search);
                 return (
-                  <li key={item.href}>
+                  <li key={`${item.href}-${item.label}`}>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}

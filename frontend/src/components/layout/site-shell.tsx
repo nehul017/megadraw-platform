@@ -2,7 +2,7 @@
 
 import { CloudOff, Construction } from "lucide-react";
 import { usePathname } from "next/navigation";
-import { useSyncExternalStore, type ReactNode } from "react";
+import { Suspense, useSyncExternalStore, type ReactNode } from "react";
 import { Brand } from "@/components/brand/logo";
 import { PublicFooter } from "@/components/public/public-footer";
 import { PublicHeader } from "@/components/public/public-header";
@@ -84,14 +84,14 @@ export function SiteShell({
     <Brand.Provider value={brand}>
       <SessionSync />
       <div aria-hidden className="house-floor fixed inset-0" />
-      <AppRail />
+      <Suspense fallback={null}><AppRail /></Suspense>
       <div className="relative flex min-h-dvh flex-col pb-(--dock) lg:pb-0 lg:pl-(--rail)">
         <TopBar />
         {alert}
         {page}
         <AppFooter />
       </div>
-      <MobileDock />
+      <Suspense fallback={null}><MobileDock /></Suspense>
     </Brand.Provider>
   );
 }

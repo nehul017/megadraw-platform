@@ -11,6 +11,7 @@ import { useShellSession } from "./session";
 /** Thumb-reach dock for phones and tablets, with the full menu as a sheet above it. */
 export function MobileDock() {
   const path = usePathname();
+  const search = useSearchParams().toString();
   // Remember where the sheet was opened so navigating closes it.
   const [openAt, setOpenAt] = useState<string | null>(null);
   const open = openAt === path;
@@ -51,9 +52,9 @@ export function MobileDock() {
                 <p className="mb-2 text-sm font-semibold text-muted">{group.title}</p>
                 <ul className="grid grid-cols-2 gap-2">
                   {group.items.map((item) => {
-                    const active = isActive(item, path);
+                    const active = isActive(item, path, search);
                     return (
-                      <li key={item.href}>
+                      <li key={`${item.href}-${item.label}`}>
                         <Link href={item.href} onClick={close} aria-current={active ? "page" : undefined}
                           className={cn("flex min-h-13 items-center gap-3 rounded-lg px-3.5 font-bold", active ? "brass" : "border border-gold/15 bg-black/30 text-paper")}>
                           <item.icon aria-hidden className={cn("size-5 shrink-0", !active && "text-gold")} />{item.label}
@@ -79,7 +80,7 @@ export function MobileDock() {
       <div className="fixed inset-x-0 bottom-0 z-50 h-(--dock) border-t border-gold/35 bg-[linear-gradient(180deg,#121c16,#070c09)] pb-[env(safe-area-inset-bottom)]">
         <div className="mx-auto grid h-full max-w-xl grid-cols-5 items-center">
           {dockNav.map((item) => {
-            const active = !open && isActive(item, path);
+            const active = !open && isActive(item, path, search);
             const play = item.href === "/tables";
             return (
               <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined}
